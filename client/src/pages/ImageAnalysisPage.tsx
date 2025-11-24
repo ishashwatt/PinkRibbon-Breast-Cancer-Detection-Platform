@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { useLocation } from "wouter";
+import { useMutation } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -5,12 +8,39 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { UploadZone } from "@/components/analysis/UploadZone";
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function ImageAnalysisPage() {
+  const [, navigate] = useLocation();
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
+  const analyzeImageMutation = useMutation({
+    mutationFn: async (file: File) => {
+      const base64 = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target?.result as string);
+        reader.readAsDataURL(file);
+      });
+      const res = await apiRequest("POST", "/api/analyze-image", {
+        filename: file.name,
+        base64,
+      });
+      return res.json();
+    },
+    onSuccess: (data) => {
+      navigate(`/results/${data.id}`);
+    },
+  });
+
   const handleFileSelect = (file: File) => {
-    console.log("Selected file:", file.name);
-    // TODO: Process file when API is ready
+    setSelectedFile(file);
+  };
+
+  const handleAnalyze = () => {
+    if (selectedFile) {
+      analyzeImageMutation.mutate(selectedFile);
+    }
   };
 
   return (
@@ -35,8 +65,27 @@ export default function ImageAnalysisPage() {
                 Supported formats: JPG, PNG, DICOM, TIFF (Max 50 MB)
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-6">
               <UploadZone onFileSelect={handleFileSelect} />
+              {selectedFile && (
+                <div className="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+                  <p className="text-sm font-medium mb-2">Selected: {selectedFile.name}</p>
+                  <Button 
+                    onClick={handleAnalyze}
+                    disabled={analyzeImageMutation.isPending}
+                    className="w-full bg-primary hover:bg-primary/90"
+                  >
+                    {analyzeImageMutation.isPending ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Analyzing...
+                      </>
+                    ) : (
+                      "Analyze Image"
+                    )}
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
 

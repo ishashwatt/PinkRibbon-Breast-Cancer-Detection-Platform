@@ -1,37 +1,49 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type AnalysisSession, type ImageAnalysisResult, type ReportAnalysisResult } from "@shared/schema";
 import { randomUUID } from "crypto";
 
-// modify the interface with any CRUD methods
-// you might need
-
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Analysis sessions
+  createSession(session: Omit<AnalysisSession, "id">): Promise<AnalysisSession>;
+  getSession(id: string): Promise<AnalysisSession | undefined>;
+  getAllSessions(): Promise<AnalysisSession[]>;
+  deleteSession(id: string): Promise<boolean>;
+  updateSession(id: string, session: Partial<AnalysisSession>): Promise<AnalysisSession | undefined>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private sessions: Map<string, AnalysisSession>;
 
   constructor() {
-    this.users = new Map();
+    this.sessions = new Map();
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async createSession(session: Omit<AnalysisSession, "id">): Promise<AnalysisSession> {
+    const id = randomUUID();
+    const newSession: AnalysisSession = { ...session, id };
+    this.sessions.set(id, newSession);
+    return newSession;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
+  async getSession(id: string): Promise<AnalysisSession | undefined> {
+    return this.sessions.get(id);
+  }
+
+  async getAllSessions(): Promise<AnalysisSession[]> {
+    return Array.from(this.sessions.values()).sort(
+      (a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime()
     );
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async deleteSession(id: string): Promise<boolean> {
+    return this.sessions.delete(id);
+  }
+
+  async updateSession(id: string, session: Partial<AnalysisSession>): Promise<AnalysisSession | undefined> {
+    const existing = this.sessions.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...session };
+    this.sessions.set(id, updated);
+    return updated;
   }
 }
 

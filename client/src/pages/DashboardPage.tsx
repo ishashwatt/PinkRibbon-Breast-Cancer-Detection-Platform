@@ -1,31 +1,46 @@
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MoreVertical, Download, Share2, Trash2, Eye } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { MoreVertical, Download, Share2, Trash2, Eye, Loader2 } from "lucide-react";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function DashboardPage() {
-  // Placeholder data
-  const analyses = [
-    {
-      id: "1",
-      date: "Nov 24, 2024",
-      time: "14:32",
-      type: "Image (Mammogram)",
-      confidence: 78,
-      risk: "MODERATE-HIGH",
-      findings: "12.4 mm² abnormality detected",
+  const { data: sessions, isLoading } = useQuery({
+    queryKey: ["/api/history"],
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => apiRequest("DELETE", `/api/results/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/history"] });
     },
-    {
-      id: "2",
-      date: "Nov 22, 2024",
-      time: "10:15",
-      type: "Report (Biopsy)",
-      confidence: 92,
-      risk: "HIGH",
-      findings: "BI-RADS 4 - Further investigation needed",
-    },
-  ];
+  });
+
+  const analyses = sessions?.map((session: any) => ({
+    id: session.id,
+    date: new Date(session.uploadedAt).toLocaleDateString(),
+    time: new Date(session.uploadedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    type: session.type === "IMAGE" ? "Medical Image" : "Medical Report",
+    confidence: session.analysisResult.overallConfidence || session.analysisResult.biRadsScore,
+    risk: session.analysisResult.overallRiskLevel || "MODERATE",
+    findings: session.analysisResult.executiveSummary || session.analysisResult.diagnosisDetails,
+  })) || [];
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1 py-20 flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -39,12 +54,7 @@ export default function DashboardPage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div className="text-muted-foreground">
                 <p>Total Analyses: <span className="font-semibold">{analyses.length}</span></p>
-                <p>Last Analysis: <span className="font-semibold">2 days ago</span></p>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" disabled>Filter</Button>
-                <Button variant="outline" size="sm" disabled>Sort: Newest</Button>
-                <Button variant="outline" size="sm" disabled>Export All</Button>
+                <p>Last Analysis: <span className="font-semibold">{analyses.length > 0 ? analyses[0].date : "Never"}</span></p>
               </div>
             </div>
           </div>
@@ -62,7 +72,12 @@ export default function DashboardPage() {
               </Card>
             ) : (
               analyses.map((analysis) => (
-                <AnalysisCard key={analysis.id} analysis={analysis} />
+                <AnalysisCard 
+                  key={analysis.id} 
+                  analysis={analysis}
+                  onDelete={() => deleteMutation.mutate(analysis.id)}
+                  isDeleting={deleteMutation.isPending}
+                />
               ))
             )}
           </div>
@@ -74,7 +89,7 @@ export default function DashboardPage() {
   );
 }
 
-function AnalysisCard({ analysis }: { analysis: any }) {
+function AnalysisCard({ analysis, onDelete, isDeleting }: { analysis: any; onDelete: () => void; isDeleting: boolean }) {
   const riskColors = {
     LOW: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
     MODERATE: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300",
@@ -98,9 +113,9 @@ function AnalysisCard({ analysis }: { analysis: any }) {
                 {analysis.risk}
               </div>
             </div>
-            <p className="text-sm mb-2">{analysis.findings}</p>
+            <p className="text-sm mb-2 line-clamp-2">{analysis.findings}</p>
             <p className="text-xs text-muted-foreground">
-              Confidence: {analysis.confidence}%
+              Confidence: {typeof analysis.confidence === 'number' ? `${analysis.confidence}%` : analysis.confidence}
             </p>
           </div>
 
@@ -110,19 +125,25 @@ function AnalysisCard({ analysis }: { analysis: any }) {
               <MoreVertical className="w-4 h-4" />
             </button>
             <div className="absolute right-0 mt-0 w-48 bg-white dark:bg-slate-900 rounded-lg shadow-lg border border-slate-200 dark:border-slate-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
-              <button className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 first:rounded-t-lg flex items-center gap-2">
-                <Eye className="w-4 h-4" />
-                View Details
-              </button>
-              <button className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+              <Link href={`/results/${analysis.id}`}>
+                <button className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 first:rounded-t-lg flex items-center gap-2">
+                  <Eye className="w-4 h-4" />
+                  View Details
+                </button>
+              </Link>
+              <button className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 disabled:opacity-50" disabled>
                 <Download className="w-4 h-4" />
                 Download PDF
               </button>
-              <button className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+              <button className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 disabled:opacity-50" disabled>
                 <Share2 className="w-4 h-4" />
                 Share Link
               </button>
-              <button className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 last:rounded-b-lg border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 text-destructive">
+              <button 
+                onClick={onDelete}
+                disabled={isDeleting}
+                className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800 last:rounded-b-lg border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 text-destructive disabled:opacity-50"
+              >
                 <Trash2 className="w-4 h-4" />
                 Delete
               </button>
@@ -131,8 +152,9 @@ function AnalysisCard({ analysis }: { analysis: any }) {
         </div>
 
         <div className="flex gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
-          <Button variant="outline" size="sm" disabled>View Full Result</Button>
-          <Button variant="outline" size="sm" disabled>Re-analyze</Button>
+          <Link href={`/results/${analysis.id}`}>
+            <Button variant="outline" size="sm">View Full Result</Button>
+          </Link>
         </div>
       </CardContent>
     </Card>

@@ -1,16 +1,35 @@
 import { useState } from "react";
+import { useParams } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { PositionCard } from "@/components/analysis/PositionCard";
-import { PositionDetailModal } from "@/components/analysis/Modal";
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
-import { AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { AlertCircle, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
 
 export default function ResultsPage() {
+  const { id } = useParams();
   const [expandedPosition, setExpandedPosition] = useState<number | null>(null);
+  
+  const { data: session, isLoading } = useQuery({
+    queryKey: [`/api/results/${id}`],
+  });
+
+  if (isLoading || !session) {
+    return (
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1 py-20 flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const result = session.analysisResult;
+  const isImageAnalysis = session.type === "IMAGE";
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -51,79 +70,84 @@ export default function ResultsPage() {
               <div>
                 <h3 className="font-semibold text-lg mb-4 pb-2 border-b">QUICK FACTS</h3>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Overall Confidence</p>
-                    <p className="text-xl font-bold">78%</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Risk Classification</p>
-                    <p className="text-xl font-bold text-orange-600">🟠 MODERATE-HIGH RISK</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total Abnormalities</p>
-                    <p className="text-xl font-bold">4 positions detected</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total Area Coverage</p>
-                    <p className="text-xl font-bold">28.6 mm² (combined)</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Highest Risk Position</p>
-                    <p className="text-xl font-bold text-red-600">Position 1 (87% - HIGH RISK)</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Image Quality</p>
-                    <p className="text-xl font-bold text-green-600">HIGH</p>
-                  </div>
+                  {isImageAnalysis ? (
+                    <>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Overall Confidence</p>
+                        <p className="text-xl font-bold">{result.overallConfidence}%</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Risk Classification</p>
+                        <p className="text-xl font-bold">{result.overallRiskLevel}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Total Abnormalities</p>
+                        <p className="text-xl font-bold">{result.totalAbnormalities} detected</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Total Area Coverage</p>
+                        <p className="text-xl font-bold">{result.totalAreaCoverage} mm²</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Image Quality</p>
+                        <p className="text-xl font-bold">{result.imageQuality}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Analysis Time</p>
+                        <p className="text-xl font-bold">{(result.analysisTime / 1000).toFixed(1)}s</p>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        <p className="text-sm text-muted-foreground">BI-RADS Score</p>
+                        <p className="text-xl font-bold">{result.biRadsScore}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Tumor Type</p>
+                        <p className="text-xl font-bold">{result.tumorType}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Size</p>
+                        <p className="text-xl font-bold">{result.size}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Grade</p>
+                        <p className="text-xl font-bold">{result.grade || "N/A"}</p>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
               {/* Executive Summary */}
               <div>
-                <h3 className="font-semibold text-lg mb-3 pb-2 border-b">EXECUTIVE SUMMARY</h3>
+                <h3 className="font-semibold text-lg mb-3 pb-2 border-b">SUMMARY</h3>
                 <p className="text-sm text-foreground leading-relaxed mb-4">
-                  This AI analysis detected multiple areas of concern across your mammogram image. While some findings may be benign, the pattern and characteristics suggest professional radiologist evaluation is essential. This is NOT a diagnosis—professional medical assessment is required.
+                  {isImageAnalysis ? result.executiveSummary : result.diagnosisDetails}
                 </p>
 
-                <h4 className="font-semibold mb-3">Key Observations:</h4>
-                <div className="space-y-3">
-                  <div className="text-sm">
-                    <p className="font-medium mb-1">✓ Position 1 (Upper Outer Quadrant) - HIGH RISK</p>
-                    <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-2">
-                      <li>Characteristics match possible invasive carcinoma</li>
-                      <li>Irregular margins and density pattern concerning</li>
-                      <li>Immediate professional review recommended</li>
-                    </ul>
+                {isImageAnalysis && result.positions && (
+                  <div className="space-y-3">
+                    <h4 className="font-semibold mb-3">Position Details:</h4>
+                    {result.positions.map((pos: any, idx: number) => (
+                      <div key={idx} className="text-sm border-l-4 border-primary pl-4">
+                        <p className="font-medium mb-1">Position {pos.position} - {pos.riskLevel}</p>
+                        <p className="text-muted-foreground mb-2">{pos.location}</p>
+                        <p className="text-muted-foreground">{pos.clinicalSignificance}</p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="text-sm">
-                    <p className="font-medium mb-1">✓ Position 3 (Lower Inner Quadrant) - MODERATE-HIGH RISK</p>
-                    <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-2">
-                      <li>Pleomorphic calcifications detected (BI-RADS 4-5 pattern)</li>
-                      <li>Suspicious clustering pattern</li>
-                      <li>Typically requires biopsy confirmation</li>
-                    </ul>
-                  </div>
-                  <div className="text-sm">
-                    <p className="font-medium mb-1">✓ Positions 2 & 4 - MODERATE RISK</p>
-                    <ul className="list-disc list-inside text-muted-foreground space-y-1 ml-2">
-                      <li>May be benign but require follow-up imaging</li>
-                      <li>Professional differentiation needed</li>
-                    </ul>
-                  </div>
-                </div>
+                )}
               </div>
 
               {/* Methodology */}
-              <div>
-                <h3 className="font-semibold text-lg mb-3 pb-2 border-b">ANALYSIS METHODOLOGY</h3>
-                <ul className="text-sm space-y-2 text-muted-foreground">
-                  <li>• <span className="font-medium">AI Model:</span> EfficientNet-B4 (Classification) + U-Net (Segmentation)</li>
-                  <li>• <span className="font-medium">Training Data:</span> CBIS-DDSM dataset (validated medical imaging database)</li>
-                  <li>• <span className="font-medium">Preprocessing:</span> Windowing, CLAHE (Contrast Enhancement), Noise Reduction</li>
-                  <li>• <span className="font-medium">Validation Accuracy:</span> 87% on benchmark datasets</li>
-                  <li>• <span className="font-medium">Pipeline:</span> Segmentation → Classification → Confidence Scoring → Heatmap</li>
-                </ul>
-              </div>
+              {isImageAnalysis && (
+                <div>
+                  <h3 className="font-semibold text-lg mb-3 pb-2 border-b">ANALYSIS METHODOLOGY</h3>
+                  <p className="text-sm text-muted-foreground">{result.methodology}</p>
+                </div>
+              )}
 
               {/* Disclaimer */}
               <MedicalDisclaimer />

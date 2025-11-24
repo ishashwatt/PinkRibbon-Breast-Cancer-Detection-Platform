@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
+import { useMutation } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -8,15 +10,46 @@ import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { UploadZone } from "@/components/analysis/UploadZone";
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
-import { FileText, AlertCircle } from "lucide-react";
+import { FileText, AlertCircle, Loader2 } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function ReportAnalysisPage() {
+  const [, navigate] = useLocation();
   const [activeTab, setActiveTab] = useState("file");
   const [reportText, setReportText] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
+  const analyzeReportMutation = useMutation({
+    mutationFn: async (data: { filename: string; text: string }) => {
+      const res = await apiRequest("POST", "/api/analyze-report", data);
+      return res.json();
+    },
+    onSuccess: (data) => {
+      navigate(`/results/${data.id}`);
+    },
+  });
 
   const handleFileSelect = (file: File) => {
-    console.log("Selected file:", file.name);
-    // TODO: Process file when API is ready
+    setSelectedFile(file);
+  };
+
+  const handleAnalyzeFile = async () => {
+    if (selectedFile) {
+      const text = await selectedFile.text();
+      analyzeReportMutation.mutate({
+        filename: selectedFile.name,
+        text: text,
+      });
+    }
+  };
+
+  const handleAnalyzeText = () => {
+    if (reportText.trim()) {
+      analyzeReportMutation.mutate({
+        filename: "pasted-report.txt",
+        text: reportText,
+      });
+    }
   };
 
   return (
@@ -46,11 +79,30 @@ export default function ReportAnalysisPage() {
                 </TabsList>
 
                 {/* File Upload Tab */}
-                <TabsContent value="file" className="mt-6">
+                <TabsContent value="file" className="mt-6 space-y-4">
                   <UploadZone
                     onFileSelect={handleFileSelect}
                     acceptedFormats=".pdf,.jpg,.jpeg,.png"
                   />
+                  {selectedFile && (
+                    <div className="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+                      <p className="text-sm font-medium mb-2">Selected: {selectedFile.name}</p>
+                      <Button 
+                        onClick={handleAnalyzeFile}
+                        disabled={analyzeReportMutation.isPending}
+                        className="w-full bg-accent hover:bg-accent/90"
+                      >
+                        {analyzeReportMutation.isPending ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            Analyzing...
+                          </>
+                        ) : (
+                          "Analyze Report"
+                        )}
+                      </Button>
+                    </div>
+                  )}
                 </TabsContent>
 
                 {/* Text Tab */}
@@ -69,12 +121,23 @@ HER2: Negative"
                       value={reportText}
                       onChange={(e) => setReportText(e.target.value)}
                     />
-                    <div className="flex justify-between items-center">
-                      <p className="text-xs text-muted-foreground">
-                        {reportText.length} characters
-                      </p>
-                      <Button disabled>
-                        Analyze (Coming Soon)
+                    <div className="flex gap-2">
+                      <Button 
+                        onClick={handleAnalyzeText}
+                        disabled={analyzeReportMutation.isPending || !reportText.trim()}
+                        className="flex-1 bg-accent hover:bg-accent/90"
+                      >
+                        {analyzeReportMutation.isPending ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            Analyzing...
+                          </>
+                        ) : (
+                          "Analyze Report"
+                        )}
+                      </Button>
+                      <Button variant="outline" onClick={() => setReportText("")} disabled={!reportText}>
+                        Clear
                       </Button>
                     </div>
                   </div>
