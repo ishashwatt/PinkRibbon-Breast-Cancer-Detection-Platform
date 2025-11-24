@@ -24,12 +24,12 @@ export default function LandingPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               <Link href="/analyze/image">
-                <Button size="lg" variant="default" className="flex items-center gap-2">
+                <Button size="lg" variant="default" className="flex items-center gap-2 bg-black text-white">
                   Analyze Medical Image <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link href="/analyze/report">
-                <Button size="lg" variant="default" className="flex items-center gap-2 bg-black text-white">
+                <Button size="lg" variant="default" className="flex items-center gap-2">
                   Analyze Report <FileText className="w-4 h-4" />
                 </Button>
               </Link>
