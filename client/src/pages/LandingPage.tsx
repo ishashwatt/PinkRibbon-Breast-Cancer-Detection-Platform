@@ -90,7 +90,7 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/image" className="w-full">
-                  <Button className="w-full bg-primary hover:bg-primary/90 pt-[0px] pb-[0px] mt-[4px] mb-[4px]">
+                  <Button className="w-full bg-[black] hover:bg-primary/90 pt-[0px] pb-[0px] mt-[6px] mb-[6px]">
                     Get Started
                   </Button>
                 </Link>
