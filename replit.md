@@ -291,76 +291,305 @@ Analysis Complete ✓ | Date: Nov 24, 2024 | Time: 12.3s
 [Download PDF] [Share Link] [Analyze Another]
 ```
 
-**B) Main Layout (Responsive):**
+---
 
-**Desktop (> 1024px):**
+## IMAGE ANALYSIS RESULTS
+
+**B) Overall Summary Section:**
 ```
-┌─────────────────────────────────────────┐
-│ IMAGE VIEWER (60%)    │ RESULTS (40%)   │
-│                       │                 │
-│ [Original/Heatmap]    │ • Confidence    │
-│ Toggle + Zoom         │ • Risk Level    │
-│                       │ • Key Findings  │
-└─────────────────────────────────────────┘
-```
+OVERALL ANALYSIS SUMMARY
+═════════════════════════
 
-**Mobile (< 768px):**
-```
-┌─────────────────────────────────────────┐
-│ IMAGE VIEWER (Full width)               │
-│                                         │
-│ Toggle + Zoom                           │
-├─────────────────────────────────────────┤
-│ RESULTS PANEL (Scrollable)              │
-│                                         │
-│ • Confidence                            │
-│ • Risk Level                            │
-│ • Key Findings                          │
-└─────────────────────────────────────────┘
-```
+Confidence Score: 78%
+Progress bar showing overall analysis confidence
 
-**C) Image Viewer Left Panel (Image Analysis Results):**
-- Original image display
-- Toggle: [Original] [Heatmap Overlay]
-- Zoom controls: [-] [+] [Reset]
-- Heatmap opacity slider
-- Responsive to touch (pinch zoom on mobile)
+Risk Classification: 🟠 MODERATE RISK
+Overall assessment of findings
 
-**D) Results Panel Right Panel (Image Analysis Results):**
-```
-CONFIDENCE SCORE: 78%
-Progress bar + interpretation
-"High confidence in this analysis"
+Total Abnormalities Detected: 4 positions
 
-RISK CLASSIFICATION:
-🟠 MODERATE RISK
-"Recommendation: Schedule follow-up consultation"
+Tumor Types Identified:
+• Position 1: Invasive Ductal Carcinoma (IDC)
+• Position 2: Nodular density
+• Position 3: Calcifications (suspicious)
+• Position 4: Irregular mass
 
-TUMOR AREA DETECTED:
-12.4 mm² (approximately 4mm diameter)
-"Located in upper outer quadrant"
-"Relative tissue coverage: 2.3%"
+Total Area Coverage: 28.6 mm² (combined all positions)
 
-KEY FINDINGS:
-✓ Density pattern consistent with mass
-✓ Irregular margins detected
-✓ Upper outer quadrant location
-✓ No microcalcifications observed
+Overall Findings Summary:
+✓ Multiple areas of concern identified
+✓ Highest risk area: Position 1 (78% confidence)
+✓ Location: Multiple quadrants
+✓ Recommendation: Professional radiologist review required
 
-NEXT STEPS:
-1. Schedule radiologist consultation (1-2 weeks)
-2. Discuss additional imaging (ultrasound/MRI)
-3. Share this report with healthcare provider
-4. Monitor for any changes
-
-[Download PDF Report] [Share with Doctor]
+IMPORTANT MEDICAL DISCLAIMER:
+This analysis is for screening assistance only. 
+Professional medical evaluation is required for diagnosis.
 ```
 
-**E) Results Panel Right Panel (Report Analysis Results):**
+**C) Multi-Position Image Visualization Section:**
+
+**Desktop Layout (> 1024px):**
 ```
-EXTRACTED INFORMATION:
-BI-RADS Score: 4A (Suspicious abnormality)
-Confidence: High extraction accuracy
+Position-by-Position Image Grid:
+
+┌─────────────────────┬──────────────────────────────────┐
+│   POSITION 1        │  Position 1 Information Box      │
+│                     │  ┌────────────────────────────┐ │
+│ [Image with         │  │ Position 1: Upper Outer    │ │
+│  Circle/Highlight   │  │ Quadrant                   │ │
+│  at Position 1]     │  │                            │ │
+│                     │  │ Tumor Type: IDC (Invasive  │ │
+│                     │  │ Ductal Carcinoma)          │ │
+└─────────────────────┼──────────────────────────────────┘
+                      │
+                      │ Confidence: 87%
+                      │ Size: 12.4 mm² (≈4mm diameter)
+                      │ Risk Level: HIGH
+                      │ Margins: Irregular
+                      │ Shape: Round
+                      │ Characteristics: 
+                      │ • Density consistent with mass
+                      │ • Well-defined borders
+                      │ • Suspicious calcifications
+                      └────────────────────────────────┘
+
+┌─────────────────────┬──────────────────────────────────┐
+│   POSITION 2        │  Position 2 Information Box      │
+│                     │  ┌────────────────────────────┐ │
+│ [Image with         │  │ Position 2: Central Region │ │
+│  Circle/Highlight   │  │ (Inner Quadrant)           │ │
+│  at Position 2]     │  │                            │ │
+│                     │  │ Tumor Type: Nodular        │ │
+│                     │  │ Density                    │ │
+└─────────────────────┼──────────────────────────────────┘
+                      │
+                      │ Confidence: 65%
+                      │ Size: 8.2 mm²
+                      │ Risk Level: MODERATE
+                      │ Margins: Partially irregular
+                      │ Shape: Oval
+                      │ Characteristics:
+                      │ • Lower density lesion
+                      │ • Mixed borders
+                      │ • Requires follow-up imaging
+                      └────────────────────────────────┘
+
+┌─────────────────────┬──────────────────────────────────┐
+│   POSITION 3        │  Position 3 Information Box      │
+│                     │  ┌────────────────────────────┐ │
+│ [Image with         │  │ Position 3: Lower Inner    │ │
+│  Circle/Highlight   │  │ Quadrant                   │ │
+│  at Position 3]     │  │                            │ │
+│                     │  │ Tumor Type: Calcifications │ │
+│                     │  │ (Suspicious)               │ │
+└─────────────────────┼──────────────────────────────────┘
+                      │
+                      │ Confidence: 72%
+                      │ Size: 5.1 mm²
+                      │ Risk Level: MODERATE-HIGH
+                      │ Calcification Type: Pleomorphic
+                      │ Distribution: Clustered
+                      │ Characteristics:
+                      │ • Varied morphology
+                      │ • Dense clustering
+                      │ • Known risk pattern
+                      └────────────────────────────────┘
+
+┌─────────────────────┬──────────────────────────────────┐
+│   POSITION 4        │  Position 4 Information Box      │
+│                     │  ┌────────────────────────────┐ │
+│ [Image with         │  │ Position 4: Lower Outer    │ │
+│  Circle/Highlight   │  │ Quadrant                   │ │
+│  at Position 4]     │  │                            │ │
+│                     │  │ Tumor Type: Irregular Mass │ │
+│                     │  │ (Possible ILC)             │ │
+└─────────────────────┼──────────────────────────────────┘
+                      │
+                      │ Confidence: 58%
+                      │ Size: 2.9 mm²
+                      │ Risk Level: MODERATE
+                      │ Margins: Spiculated
+                      │ Shape: Irregular
+                      │ Characteristics:
+                      │ • Ill-defined borders
+                      │ • Subtle spiculations
+                      │ • May indicate ILC features
+                      └────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────┐
+│   COMBINED VIEW - ALL POSITIONS                      │
+│                                                      │
+│   [Original Image with all 4 positions highlighted  │
+│    and numbered 1, 2, 3, 4]                         │
+│                                                      │
+│   Legend:                                            │
+│   🔴 Position 1 (High Risk)                         │
+│   🟠 Position 2 (Moderate Risk)                     │
+│   🟡 Position 3 (Moderate-High Risk)                │
+│   🟢 Position 4 (Moderate Risk)                     │
+│                                                      │
+│   Toggle: [Show All] [Show Original] [Show Overlay]│
+│                                                      │
+└──────────────────────────────────────────────────────┘
+```
+
+**Mobile Layout (< 768px):**
+```
+All position images displayed in vertical scroll:
+- Position 1 image (full width)
+- Position 1 info box (full width)
+- Position 2 image (full width)
+- Position 2 info box (full width)
+- Position 3 image (full width)
+- Position 3 info box (full width)
+- Position 4 image (full width)
+- Position 4 info box (full width)
+- Combined view image (full width)
+- Legend and controls
+```
+
+**D) Detailed Analysis Section:**
+
+```
+═══════════════════════════════════════════════════════
+
+COMPREHENSIVE FINDINGS REPORT
+
+═══════════════════════════════════════════════════════
+
+ANALYSIS METHODOLOGY:
+├─ AI Model: EfficientNet-B4 + U-Net Segmentation
+├─ Processing Time: 12.3 seconds
+├─ Image Resolution: 4096 x 3072 pixels
+├─ Quality: High (optimal for analysis)
+└─ Preprocessing: Contrast enhancement + noise reduction
+
+FINDINGS BY POSITION:
+───────────────────────────────────────────────────────
+
+POSITION 1 - UPPER OUTER QUADRANT (Highest Priority)
+Risk Level: 🔴 HIGH
+Confidence: 87%
+
+Tumor Characteristics:
+• Type: Invasive Ductal Carcinoma (IDC)
+• Size: 12.4 mm² (approximately 4mm diameter)
+• Density: Hyperdense (white on mammogram)
+• Margins: Irregular/Spiculated (concerning)
+• Shape: Lobulated
+• Calcifications: Present (suspicious)
+
+Clinical Significance:
+• Consistency with malignancy features
+• Requires immediate professional review
+• Biopsy likely recommended
+• If confirmed as cancer, treatment planning needed
+
+───────────────────────────────────────────────────────
+
+POSITION 2 - CENTRAL REGION (Inner Quadrant)
+Risk Level: 🟠 MODERATE
+Confidence: 65%
+
+Tumor Characteristics:
+• Type: Nodular Density
+• Size: 8.2 mm²
+• Density: Mixed (intermediate)
+• Margins: Partially irregular
+• Shape: Oval
+• Calcifications: Minimal
+
+Clinical Significance:
+• May represent benign adenosis or fibroadenoma
+• Could also indicate early carcinoma
+• Follow-up imaging recommended (6-12 months)
+• Ultrasound evaluation helpful for differentiation
+
+───────────────────────────────────────────────────────
+
+POSITION 3 - LOWER INNER QUADRANT
+Risk Level: 🟡 MODERATE-HIGH
+Confidence: 72%
+
+Tumor Characteristics:
+• Type: Suspicious Calcifications (cluster)
+• Size: 5.1 mm²
+• Calcification Pattern: Pleomorphic (varied shapes)
+• Density: High (multiple white spots)
+• Distribution: Clustered/Grouped
+• Shape: Irregular cluster
+
+Clinical Significance:
+• Pleomorphic calcifications are BI-RADS 4-5
+• Strong indicator of malignancy
+• Nearly always requires biopsy
+• Very suspicious for cancer
+
+───────────────────────────────────────────────────────
+
+POSITION 4 - LOWER OUTER QUADRANT
+Risk Level: 🟢 MODERATE
+Confidence: 58%
+
+Tumor Characteristics:
+• Type: Irregular Mass (possible ILC)
+• Size: 2.9 mm²
+• Density: Subtle enhancement
+• Margins: Spiculated (radiating lines)
+• Shape: Irregular
+• Calcifications: None
+
+Clinical Significance:
+• Ill-defined borders suggest possible ILC (Invasive Lobular Carcinoma)
+• ILC harder to detect on mammography
+• MRI may provide better characterization
+• Professional evaluation essential
+
+═══════════════════════════════════════════════════════
+
+OVERALL RISK STRATIFICATION:
+───────────────────────────────────────────────────────
+• Highest Priority (Position 1): Requires immediate action
+• Second Priority (Position 3): High suspicion for malignancy
+• Third Priority (Position 2): Warrants follow-up imaging
+• Fourth Priority (Position 4): Requires professional assessment
+
+RECOMMENDATIONS:
+───────────────────────────────────────────────────────
+✓ Consult with qualified radiologist or oncologist
+✓ Position 1 likely requires biopsy
+✓ Position 3 calcifications require confirmation
+✓ Discuss diagnostic imaging options (MRI, ultrasound)
+✓ Genetic counseling if familial risk factors present
+✓ Do NOT delay - seek professional medical evaluation
+✓ Share this report with your healthcare provider
+✓ This analysis is for screening assistance ONLY
+
+═══════════════════════════════════════════════════════
+```
+
+**E) Action Buttons:**
+```
+[Download Complete PDF Report] [Share with Doctor] [Analyze Another]
+```
+
+---
+
+## REPORT ANALYSIS RESULTS
+
+**For Report Uploads (Same structure as above, but):**
+
+```
+IF REPORT CONTAINS IMAGES:
+├─ Apply same multi-position visualization as image analysis
+├─ Circle and highlight detected positions
+├─ Connect information boxes to each position
+├─ Include all position details
+
+EXTRACTED TEXT INFORMATION:
+├─ BI-RADS Score: 4A (Suspicious abnormality)
+├─ Confidence: High extraction accuracy
 
 Tumor Type: Invasive Ductal Carcinoma (IDC)
 Size: 1.2 cm
@@ -371,16 +600,23 @@ Receptor Status:
 • PR (Progesterone Receptor): Positive ✓
 • HER2: Negative
 
+Location: Upper outer quadrant, left breast
+
 SIMPLIFIED EXPLANATION:
-"Your report indicates cancer that started in milk ducts. The size and positive hormone receptors mean treatment options are available. Consult with oncology for treatment planning."
+"Your report indicates cancer that started in milk ducts. 
+The size and positive hormone receptors indicate treatment options are available."
 
-TREATMENT CONSIDERATIONS:
-• Hormone therapy likely beneficial
-• Chemotherapy decisions based on stage
-• Surgery typically first step
-• Radiation assessment by oncologist
+DIAGNOSIS DETAILS:
+• Stage: II (based on size and grade)
+• Prognosis: Good with appropriate treatment
+• Treatment options: Surgery + possible chemotherapy/radiation
 
-[Download Summary] [Share Analysis]
+ADDITIONAL FINDINGS:
+• Lymph nodes: Not mentioned (assumed clear)
+• Distant metastasis: None noted
+• Margins: Mentioned in pathology
+
+[Download Report Summary] [Share Analysis]
 ```
 
 ---
