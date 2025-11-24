@@ -6,11 +6,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { FileText, Upload, AlertCircle } from "lucide-react";
+import { UploadZone } from "@/components/analysis/UploadZone";
+import { MedicalDisclaimer } from "@/components/common/Disclaimer";
+import { FileText, AlertCircle } from "lucide-react";
 
 export default function ReportAnalysisPage() {
   const [activeTab, setActiveTab] = useState("file");
   const [reportText, setReportText] = useState("");
+
+  const handleFileSelect = (file: File) => {
+    console.log("Selected file:", file.name);
+    // TODO: Process file when API is ready
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -40,21 +47,10 @@ export default function ReportAnalysisPage() {
 
                 {/* File Upload Tab */}
                 <TabsContent value="file" className="mt-6">
-                  <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-lg p-12 text-center hover-elevate transition-colors">
-                    <div className="space-y-4">
-                      <FileText className="w-16 h-16 mx-auto text-muted-foreground" />
-                      <div>
-                        <p className="font-semibold mb-2">Drag file here or click to browse</p>
-                        <p className="text-sm text-muted-foreground mb-4">
-                          Supported: PDF, JPG, PNG (Max 50 MB)
-                        </p>
-                      </div>
-                      <Button disabled>
-                        <Upload className="w-4 h-4 mr-2" />
-                        Select File (Coming Soon)
-                      </Button>
-                    </div>
-                  </div>
+                  <UploadZone
+                    onFileSelect={handleFileSelect}
+                    acceptedFormats=".pdf,.jpg,.jpeg,.png"
+                  />
                 </TabsContent>
 
                 {/* Text Tab */}
@@ -86,6 +82,9 @@ HER2: Negative"
               </Tabs>
             </CardContent>
           </Card>
+
+          {/* Medical Disclaimer */}
+          <MedicalDisclaimer />
 
           {/* Info Accordion */}
           <Card>

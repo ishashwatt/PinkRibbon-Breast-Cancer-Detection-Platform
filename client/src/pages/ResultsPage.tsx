@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { PositionCard } from "@/components/analysis/PositionCard";
+import { PositionDetailModal } from "@/components/analysis/Modal";
+import { MedicalDisclaimer } from "@/components/common/Disclaimer";
 import { AlertCircle, ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
 
 export default function ResultsPage() {
   const [expandedPosition, setExpandedPosition] = useState<number | null>(null);
@@ -123,20 +126,7 @@ export default function ResultsPage() {
               </div>
 
               {/* Disclaimer */}
-              <div className="p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-lg">
-                <h4 className="font-semibold text-amber-900 dark:text-amber-200 mb-2 flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4" />
-                  IMPORTANT MEDICAL DISCLAIMERS
-                </h4>
-                <ul className="text-xs text-amber-800 dark:text-amber-300 space-y-1">
-                  <li>⚠️ This AI analysis is for SCREENING ASSISTANCE ONLY</li>
-                  <li>⚠️ This is NOT a medical diagnosis</li>
-                  <li>⚠️ Professional radiologist/doctor evaluation is mandatory</li>
-                  <li>⚠️ AI confidence scores are predictions, not certainty</li>
-                  <li>⚠️ False positives and false negatives can occur</li>
-                  <li>⚠️ Your doctor's assessment is the definitive guide</li>
-                </ul>
-              </div>
+              <MedicalDisclaimer />
             </CardContent>
           </Card>
 
@@ -190,126 +180,5 @@ export default function ResultsPage() {
 
       <Footer />
     </div>
-  );
-}
-
-function PositionCard({ position, expanded, onToggle }: { position: number; expanded: boolean; onToggle: () => void }) {
-  const riskLevels = {
-    1: { color: "🔴 HIGH", bg: "bg-red-50 dark:bg-red-950/30 border-red-200" },
-    2: { color: "🟠 MODERATE", bg: "bg-orange-50 dark:bg-orange-950/30 border-orange-200" },
-    3: { color: "🟡 MODERATE-HIGH", bg: "bg-yellow-50 dark:bg-yellow-950/30 border-yellow-200" },
-    4: { color: "🟢 MODERATE", bg: "bg-green-50 dark:bg-green-950/30 border-green-200" },
-  };
-
-  const locations = {
-    1: "Upper Outer Quadrant",
-    2: "Central Region (Inner Quadrant)",
-    3: "Lower Inner Quadrant",
-    4: "Lower Outer Quadrant",
-  };
-
-  const tumorTypes = {
-    1: "Invasive Ductal Carcinoma (IDC)",
-    2: "Nodular Density",
-    3: "Suspicious Calcifications",
-    4: "Irregular Mass (Possible ILC)",
-  };
-
-  const confidences = { 1: 87, 2: 65, 3: 72, 4: 58 };
-  const sizes = { 1: "12.4 mm²", 2: "8.2 mm²", 3: "5.1 mm²", 4: "2.9 mm²" };
-
-  const risk = riskLevels[position as keyof typeof riskLevels];
-
-  return (
-    <Card className={`${risk.bg} border dark:border-slate-800`}>
-      <CardContent className="pt-6">
-        <div className="grid md:grid-cols-3 gap-6">
-          {/* Image */}
-          <div className="md:col-span-1">
-            <div className="bg-slate-300 dark:bg-slate-700 rounded-lg h-40 flex items-center justify-center mb-3">
-              <p className="text-muted-foreground">[Image Position {position}]</p>
-            </div>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" className="flex-1" disabled>View Full</Button>
-              <Button variant="outline" size="sm" className="flex-1" disabled>Hide</Button>
-            </div>
-          </div>
-
-          {/* Info Box */}
-          <div className="md:col-span-2">
-            <div className="mb-4">
-              <div className="flex items-center gap-2 mb-2">
-                <h3 className="text-lg font-bold">Position {position}</h3>
-                <span className={`px-2 py-1 rounded text-sm font-medium text-white ${
-                  position === 1 ? "bg-red-500" :
-                  position === 2 ? "bg-orange-500" :
-                  position === 3 ? "bg-yellow-600" : "bg-green-500"
-                }`}>
-                  {risk.color}
-                </span>
-              </div>
-              <p className="text-sm text-foreground font-medium">Location: {locations[position as keyof typeof locations]}</p>
-              <p className="text-sm text-muted-foreground">Type: {tumorTypes[position as keyof typeof tumorTypes]}</p>
-              <p className="text-sm text-muted-foreground">Confidence: {confidences[position as keyof typeof confidences]}%</p>
-            </div>
-
-            <div className="mb-4">
-              <h4 className="text-sm font-semibold mb-2">📌 Quick Info:</h4>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                <li>• Size: {sizes[position as keyof typeof sizes]}</li>
-                <li>• Risk: {risk.color}</li>
-                <li>• Margins: {position === 1 ? "Irregular" : position === 2 ? "Partially irregular" : position === 3 ? "Clustered" : "Spiculated"}</li>
-                <li>• Shape: {position === 1 ? "Round" : position === 2 ? "Oval" : position === 3 ? "Clustered" : "Irregular"}</li>
-              </ul>
-            </div>
-
-            {/* Load More */}
-            <button
-              onClick={onToggle}
-              className="text-sm font-medium text-primary hover:underline flex items-center gap-2"
-            >
-              {expanded ? (
-                <>
-                  <ChevronUp className="w-4 h-4" />
-                  Hide Details
-                </>
-              ) : (
-                <>
-                  <ChevronDown className="w-4 h-4" />
-                  Load More Details
-                </>
-              )}
-            </button>
-
-            {/* Expanded Details */}
-            {expanded && (
-              <div className="mt-4 pt-4 border-t border-slate-300 dark:border-slate-700 space-y-3">
-                <div>
-                  <h5 className="font-semibold text-sm mb-2">Full Characteristics:</h5>
-                  <ul className="text-sm text-foreground space-y-1 ml-4">
-                    <li>• Density: {position === 1 ? "Hyperdense" : "Variable"}</li>
-                    <li>• Calcifications: {position === 1 ? "Present" : position === 3 ? "Present (Pleomorphic)" : "Absent"}</li>
-                    <li>• Spiculation: {position === 1 ? "Yes" : "No"}</li>
-                    <li>• Borders: {position === 1 ? "Well-defined" : "Mixed"}</li>
-                  </ul>
-                </div>
-                <div>
-                  <h5 className="font-semibold text-sm mb-2">Clinical Significance:</h5>
-                  <p className="text-sm text-foreground">
-                    {position === 1 ? "Consistency with malignancy features. Immediate professional review required. Biopsy likely recommended." : "Requires professional assessment for differentiation between benign and malignant features."}
-                  </p>
-                </div>
-                <div>
-                  <h5 className="font-semibold text-sm mb-2">Recommendation:</h5>
-                  <p className="text-sm text-foreground">
-                    {position === 1 ? "Urgent radiologist consultation within 1 week" : position === 2 || position === 3 ? "Schedule follow-up within 1-2 weeks" : "Schedule follow-up within 2-4 weeks"}
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </CardContent>
-    </Card>
   );
 }

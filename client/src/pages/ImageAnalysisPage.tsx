@@ -1,40 +1,16 @@
-import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Upload, AlertCircle } from "lucide-react";
+import { UploadZone } from "@/components/analysis/UploadZone";
+import { MedicalDisclaimer } from "@/components/common/Disclaimer";
+import { AlertCircle } from "lucide-react";
 
 export default function ImageAnalysisPage() {
-  const [dragActive, setDragActive] = useState(false);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-
-  const handleDrag = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (e.type === "dragenter" || e.type === "dragover") {
-      setDragActive(true);
-    } else if (e.type === "dragleave") {
-      setDragActive(false);
-    }
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setDragActive(false);
-    
-    const files = e.dataTransfer.files;
-    if (files && files[0]) {
-      setSelectedFile(files[0]);
-    }
-  };
-
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setSelectedFile(e.target.files[0]);
-    }
+  const handleFileSelect = (file: File) => {
+    console.log("Selected file:", file.name);
+    // TODO: Process file when API is ready
   };
 
   return (
@@ -60,66 +36,12 @@ export default function ImageAnalysisPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div
-                onDragEnter={handleDrag}
-                onDragLeave={handleDrag}
-                onDragOver={handleDrag}
-                onDrop={handleDrop}
-                className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
-                  dragActive
-                    ? "border-primary bg-primary/5"
-                    : "border-slate-300 dark:border-slate-700"
-                }`}
-              >
-                {selectedFile ? (
-                  <div className="space-y-4">
-                    <div className="text-5xl">📄</div>
-                    <div>
-                      <p className="font-semibold">{selectedFile.name}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
-                      </p>
-                    </div>
-                    <div className="flex gap-2 justify-center">
-                      <Button
-                        onClick={() => setSelectedFile(null)}
-                        variant="outline"
-                        size="sm"
-                      >
-                        Clear
-                      </Button>
-                      <Button size="sm" disabled>
-                        Analyze (Coming Soon)
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="text-5xl">
-                      <Upload className="w-16 h-16 mx-auto text-muted-foreground" />
-                    </div>
-                    <div>
-                      <p className="font-semibold mb-2">Drag files here or click to browse</p>
-                      <p className="text-sm text-muted-foreground mb-4">
-                        Upload medical images for analysis
-                      </p>
-                    </div>
-                    <label className="inline-block">
-                      <input
-                        type="file"
-                        accept=".jpg,.jpeg,.png,.dcm,.tiff"
-                        onChange={handleFileSelect}
-                        className="hidden"
-                      />
-                      <Button as="span" className="cursor-pointer">
-                        Select File
-                      </Button>
-                    </label>
-                  </div>
-                )}
-              </div>
+              <UploadZone onFileSelect={handleFileSelect} />
             </CardContent>
           </Card>
+
+          {/* Medical Disclaimer */}
+          <MedicalDisclaimer />
 
           {/* Info Accordion */}
           <Card>
