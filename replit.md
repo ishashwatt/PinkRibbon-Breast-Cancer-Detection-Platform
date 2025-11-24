@@ -288,140 +288,160 @@ Estrogen Receptor: Positive
 ```
 Analysis Complete ✓ | Date: Nov 24, 2024 | Time: 12.3s
 
-[Download PDF] [Share Link] [Analyze Another]
+[Download Full Report as PDF] [Download with Images] [Share Link] [Analyze Another]
 ```
 
 ---
 
 ## IMAGE ANALYSIS RESULTS
 
-**B) Overall Summary Section:**
+**B) Overall Summary Section (Expandable):**
+
+**Summary Header (Click to Expand/Collapse):**
 ```
-OVERALL ANALYSIS SUMMARY
-═════════════════════════
+📋 ANALYSIS SUMMARY [↓ Expand] [↑ Collapse]
+```
 
-Confidence Score: 78%
-Progress bar showing overall analysis confidence
+**Expanded Summary Content:**
+```
+═══════════════════════════════════════════════════════
 
-Risk Classification: 🟠 MODERATE RISK
-Overall assessment of findings
+OVERALL ANALYSIS SUMMARY & ASSESSMENT
 
-Total Abnormalities Detected: 4 positions
+═══════════════════════════════════════════════════════
 
-Tumor Types Identified:
-• Position 1: Invasive Ductal Carcinoma (IDC)
-• Position 2: Nodular density
-• Position 3: Calcifications (suspicious)
-• Position 4: Irregular mass
+QUICK FACTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Overall Confidence: 78%
+• Risk Classification: 🟠 MODERATE-HIGH RISK
+• Total Abnormalities: 4 positions detected
+• Total Area Coverage: 28.6 mm² (combined)
+• Highest Risk Position: Position 1 (87% confidence - HIGH RISK)
+• Analysis Time: 12.3 seconds
+• Image Quality: HIGH (optimal for accurate analysis)
 
-Total Area Coverage: 28.6 mm² (combined all positions)
+EXECUTIVE SUMMARY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This AI analysis detected multiple areas of concern across your mammogram 
+image. While some findings may be benign, the pattern and characteristics 
+suggest professional radiologist evaluation is essential. This is NOT a 
+diagnosis—professional medical assessment is required.
 
-Overall Findings Summary:
-✓ Multiple areas of concern identified
-✓ Highest risk area: Position 1 (78% confidence)
-✓ Location: Multiple quadrants
-✓ Recommendation: Professional radiologist review required
+Key Observations:
+✓ Position 1 (Upper Outer Quadrant) - HIGH RISK: Most suspicious finding
+  - Characteristics match possible invasive carcinoma
+  - Irregular margins and density pattern concerning
+  - Immediate professional review recommended
 
-IMPORTANT MEDICAL DISCLAIMER:
-This analysis is for screening assistance only. 
-Professional medical evaluation is required for diagnosis.
+✓ Position 3 (Lower Inner Quadrant) - MODERATE-HIGH RISK: Calcifications
+  - Pleomorphic calcifications detected (BI-RADS 4-5 pattern)
+  - Suspicious clustering pattern
+  - Typically requires biopsy confirmation
+
+✓ Position 2 & 4 - MODERATE RISK: Warrant investigation
+  - May be benign but require follow-up imaging
+  - Professional differentiation needed
+
+ANALYSIS METHODOLOGY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• AI Model: EfficientNet-B4 (Classification) + U-Net (Segmentation)
+• Training Data: CBIS-DDSM dataset (validated medical imaging database)
+• Preprocessing: Windowing, CLAHE (Contrast Enhancement), Noise Reduction
+• Validation Accuracy: 87% on benchmark datasets
+• Processing Pipeline: Segmentation → Classification → Confidence Scoring → Heatmap
+
+OVERALL RISK STRATIFICATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Level 1 - IMMEDIATE ATTENTION (Position 1):
+• Risk: 🔴 HIGH
+• Confidence: 87%
+• Recommendation: Urgent radiologist consultation required
+• Action: Schedule appointment within 1 week
+• Likely Next Step: Biopsy assessment
+
+Level 2 - REQUIRES INVESTIGATION (Position 3):
+• Risk: 🟡 MODERATE-HIGH
+• Confidence: 72%
+• Recommendation: Professional confirmation essential
+• Action: Schedule follow-up within 1-2 weeks
+• Likely Next Step: Biopsy or advanced imaging (MRI/ultrasound)
+
+Level 3 - FOLLOW-UP RECOMMENDED (Positions 2, 4):
+• Risk: 🟠 MODERATE
+• Confidence: 65%, 58%
+• Recommendation: Professional assessment & comparison
+• Action: Schedule follow-up within 2-4 weeks
+• Likely Next Step: Additional imaging or monitoring
+
+═══════════════════════════════════════════════════════
+
+IMPORTANT MEDICAL DISCLAIMERS:
+───────────────────────────────────────────────────────
+⚠️  This AI analysis is for SCREENING ASSISTANCE ONLY
+⚠️  This is NOT a medical diagnosis
+⚠️  Professional radiologist/doctor evaluation is mandatory
+⚠️  AI confidence scores are predictions, not certainty
+⚠️  False positives and false negatives can occur
+⚠️  Your doctor's assessment is the definitive guide
+═══════════════════════════════════════════════════════
 ```
 
 **C) Multi-Position Image Visualization Section:**
 
 **Desktop Layout (> 1024px):**
 ```
-Position-by-Position Image Grid:
+Position-by-Position Image Grid with "Load More" Collapsible Sections:
 
-┌─────────────────────┬──────────────────────────────────┐
-│   POSITION 1        │  Position 1 Information Box      │
-│                     │  ┌────────────────────────────┐ │
-│ [Image with         │  │ Position 1: Upper Outer    │ │
-│  Circle/Highlight   │  │ Quadrant                   │ │
-│  at Position 1]     │  │                            │ │
-│                     │  │ Tumor Type: IDC (Invasive  │ │
-│                     │  │ Ductal Carcinoma)          │ │
-└─────────────────────┼──────────────────────────────────┘
+┌─────────────────────┬───────────────────────────────────┐
+│   POSITION 1        │  [🔴 HIGH RISK] Position 1 Box   │
+│                     │  ┌───────────────────────────────┐│
+│ [Image with         │  │ Location: Upper Outer         ││
+│  Red Circle at      │  │ Quadrant                       ││
+│  Position 1]        │  │                               ││
+│                     │  │ Tumor Type: IDC (Invasive    ││
+│ [View Full] [Hide]  │  │ Ductal Carcinoma)            ││
+│                     │  │ Confidence: 87%              ││
+└─────────────────────┼───────────────────────────────────┘
                       │
-                      │ Confidence: 87%
-                      │ Size: 12.4 mm² (≈4mm diameter)
-                      │ Risk Level: HIGH
-                      │ Margins: Irregular
-                      │ Shape: Round
-                      │ Characteristics: 
-                      │ • Density consistent with mass
-                      │ • Well-defined borders
-                      │ • Suspicious calcifications
-                      └────────────────────────────────┘
+                      │ 📌 Quick Info:
+                      │ • Size: 12.4 mm² (≈4mm)
+                      │ • Risk: 🔴 HIGH
+                      │ • Margins: Irregular
+                      │ • Shape: Round
+                      │
+                      │ [⬇ Load More Details] ◀ CLICK TO EXPAND
+                      │
+                      │ ┌─ EXPANDED SECTION ─────────┐
+                      │ │ (Shows when clicked)       │
+                      │ │                            │
+                      │ │ Full Characteristics:      │
+                      │ │ • Density: Hyperdense      │
+                      │ │ • Calcifications: Present  │
+                      │ │ • Spiculation: Yes         │
+                      │ │ • Borders: Well-defined    │
+                      │ │                            │
+                      │ │ Clinical Significance:     │
+                      │ │ Consistency with           │
+                      │ │ malignancy features.       │
+                      │ │ Immediate professional     │
+                      │ │ review required. Biopsy    │
+                      │ │ likely recommended.        │
+                      │ │                            │
+                      │ │ Recommendation:            │
+                      │ │ Urgent radiologist         │
+                      │ │ consultation within 1 week │
+                      │ │                            │
+                      │ │ [⬆ Hide Details]          │
+                      │ └────────────────────────────┘
+                      └───────────────────────────────────┘
 
-┌─────────────────────┬──────────────────────────────────┐
-│   POSITION 2        │  Position 2 Information Box      │
-│                     │  ┌────────────────────────────┐ │
-│ [Image with         │  │ Position 2: Central Region │ │
-│  Circle/Highlight   │  │ (Inner Quadrant)           │ │
-│  at Position 2]     │  │                            │ │
-│                     │  │ Tumor Type: Nodular        │ │
-│                     │  │ Density                    │ │
-└─────────────────────┼──────────────────────────────────┘
-                      │
-                      │ Confidence: 65%
-                      │ Size: 8.2 mm²
-                      │ Risk Level: MODERATE
-                      │ Margins: Partially irregular
-                      │ Shape: Oval
-                      │ Characteristics:
-                      │ • Lower density lesion
-                      │ • Mixed borders
-                      │ • Requires follow-up imaging
-                      └────────────────────────────────┘
-
-┌─────────────────────┬──────────────────────────────────┐
-│   POSITION 3        │  Position 3 Information Box      │
-│                     │  ┌────────────────────────────┐ │
-│ [Image with         │  │ Position 3: Lower Inner    │ │
-│  Circle/Highlight   │  │ Quadrant                   │ │
-│  at Position 3]     │  │                            │ │
-│                     │  │ Tumor Type: Calcifications │ │
-│                     │  │ (Suspicious)               │ │
-└─────────────────────┼──────────────────────────────────┘
-                      │
-                      │ Confidence: 72%
-                      │ Size: 5.1 mm²
-                      │ Risk Level: MODERATE-HIGH
-                      │ Calcification Type: Pleomorphic
-                      │ Distribution: Clustered
-                      │ Characteristics:
-                      │ • Varied morphology
-                      │ • Dense clustering
-                      │ • Known risk pattern
-                      └────────────────────────────────┘
-
-┌─────────────────────┬──────────────────────────────────┐
-│   POSITION 4        │  Position 4 Information Box      │
-│                     │  ┌────────────────────────────┐ │
-│ [Image with         │  │ Position 4: Lower Outer    │ │
-│  Circle/Highlight   │  │ Quadrant                   │ │
-│  at Position 4]     │  │                            │ │
-│                     │  │ Tumor Type: Irregular Mass │ │
-│                     │  │ (Possible ILC)             │ │
-└─────────────────────┼──────────────────────────────────┘
-                      │
-                      │ Confidence: 58%
-                      │ Size: 2.9 mm²
-                      │ Risk Level: MODERATE
-                      │ Margins: Spiculated
-                      │ Shape: Irregular
-                      │ Characteristics:
-                      │ • Ill-defined borders
-                      │ • Subtle spiculations
-                      │ • May indicate ILC features
-                      └────────────────────────────────┘
+(Repeat similar layout for POSITION 2, 3, 4)
 
 ┌──────────────────────────────────────────────────────┐
 │   COMBINED VIEW - ALL POSITIONS                      │
 │                                                      │
-│   [Original Image with all 4 positions highlighted  │
-│    and numbered 1, 2, 3, 4]                         │
+│   [Original Image with all 4 highlighted numbered]  │
 │                                                      │
 │   Legend:                                            │
 │   🔴 Position 1 (High Risk)                         │
@@ -436,192 +456,166 @@ Position-by-Position Image Grid:
 
 **Mobile Layout (< 768px):**
 ```
-All position images displayed in vertical scroll:
+All position cards displayed in vertical scroll:
 - Position 1 image (full width)
-- Position 1 info box (full width)
+- Position 1 quick info
+- [⬇ Load More] expandable section
 - Position 2 image (full width)
-- Position 2 info box (full width)
-- Position 3 image (full width)
-- Position 3 info box (full width)
-- Position 4 image (full width)
-- Position 4 info box (full width)
-- Combined view image (full width)
-- Legend and controls
+- Position 2 quick info
+- [⬇ Load More] expandable section
+... (etc for all positions)
+- Combined view image
+- Legend
 ```
 
-**D) Detailed Analysis Section:**
+**Modal/Popup Details:**
+```
+When user clicks [View Full] on any position:
+
+Background: Full page blur (opacity 0.6)
+Modal: Centered white card (90% width on mobile, 60% on desktop)
+
+Modal Contents:
+[×] POSITION 1 DETAILED VIEW
+
+[Large Image - zoomable/draggable]
+
+Position: Upper Outer Quadrant
+Tumor Type: IDC
+Size: 12.4 mm²
+Confidence: 87%
+Risk: 🔴 HIGH
+
+[Zoom +] [-] [Reset] [Download]
+
+Full Details (scrollable):
+• Complete characteristics
+• Clinical significance paragraph
+• Recommendations
+
+[Close Modal]
+```
+
+---
+
+### 5. PDF REPORT GENERATION
+
+**When user clicks "Download Full Report as PDF":**
+
+**PDF Contents (All Pages):**
 
 ```
-═══════════════════════════════════════════════════════
+PAGE 1: COVER PAGE
+═══════════════════════════════════════════════
+HealthScreen AI - Breast Cancer Analysis Report
 
-COMPREHENSIVE FINDINGS REPORT
+Analysis Date: Nov 24, 2024, 14:32
+Patient Name: [If provided, else "Anonymous Analysis"]
+Report ID: [Unique ID]
 
-═══════════════════════════════════════════════════════
+⚠️ MEDICAL DISCLAIMER
+This analysis is for screening assistance only.
+Not a definitive diagnosis. Professional medical
+evaluation required.
 
-ANALYSIS METHODOLOGY:
-├─ AI Model: EfficientNet-B4 + U-Net Segmentation
-├─ Processing Time: 12.3 seconds
-├─ Image Resolution: 4096 x 3072 pixels
-├─ Quality: High (optimal for analysis)
-└─ Preprocessing: Contrast enhancement + noise reduction
+───────────────────────────────────────────────
 
-FINDINGS BY POSITION:
-───────────────────────────────────────────────────────
+PAGE 2: EXECUTIVE SUMMARY
+═══════════════════════════════════════════════
+Overall Confidence: 78%
+Risk Classification: 🟠 MODERATE-HIGH RISK
+Total Abnormalities Detected: 4 positions
+Total Area Coverage: 28.6 mm²
 
-POSITION 1 - UPPER OUTER QUADRANT (Highest Priority)
-Risk Level: 🔴 HIGH
+Quick Facts (bullet points + summary paragraphs)
+Key Observations
+Analysis Methodology
+Risk Stratification (by level)
+Medical Disclaimers
+
+───────────────────────────────────────────────
+
+PAGE 3-6: DETAILED POSITION ANALYSIS
+═══════════════════════════════════════════════
+
+For Each Position (one page per position):
+
+[Position 1 Image with circle highlight]
+
+POSITION 1 - UPPER OUTER QUADRANT
+Risk: 🔴 HIGH
 Confidence: 87%
 
-Tumor Characteristics:
+TUMOR CHARACTERISTICS:
 • Type: Invasive Ductal Carcinoma (IDC)
-• Size: 12.4 mm² (approximately 4mm diameter)
+• Size: 12.4 mm² (≈4mm diameter)
 • Density: Hyperdense (white on mammogram)
 • Margins: Irregular/Spiculated (concerning)
 • Shape: Lobulated
 • Calcifications: Present (suspicious)
 
-Clinical Significance:
-• Consistency with malignancy features
-• Requires immediate professional review
-• Biopsy likely recommended
-• If confirmed as cancer, treatment planning needed
-
-───────────────────────────────────────────────────────
-
-POSITION 2 - CENTRAL REGION (Inner Quadrant)
-Risk Level: 🟠 MODERATE
-Confidence: 65%
-
-Tumor Characteristics:
-• Type: Nodular Density
-• Size: 8.2 mm²
-• Density: Mixed (intermediate)
-• Margins: Partially irregular
-• Shape: Oval
-• Calcifications: Minimal
-
-Clinical Significance:
-• May represent benign adenosis or fibroadenoma
-• Could also indicate early carcinoma
-• Follow-up imaging recommended (6-12 months)
-• Ultrasound evaluation helpful for differentiation
-
-───────────────────────────────────────────────────────
-
-POSITION 3 - LOWER INNER QUADRANT
-Risk Level: 🟡 MODERATE-HIGH
-Confidence: 72%
-
-Tumor Characteristics:
-• Type: Suspicious Calcifications (cluster)
-• Size: 5.1 mm²
-• Calcification Pattern: Pleomorphic (varied shapes)
-• Density: High (multiple white spots)
-• Distribution: Clustered/Grouped
-• Shape: Irregular cluster
-
-Clinical Significance:
-• Pleomorphic calcifications are BI-RADS 4-5
-• Strong indicator of malignancy
-• Nearly always requires biopsy
-• Very suspicious for cancer
-
-───────────────────────────────────────────────────────
-
-POSITION 4 - LOWER OUTER QUADRANT
-Risk Level: 🟢 MODERATE
-Confidence: 58%
-
-Tumor Characteristics:
-• Type: Irregular Mass (possible ILC)
-• Size: 2.9 mm²
-• Density: Subtle enhancement
-• Margins: Spiculated (radiating lines)
-• Shape: Irregular
-• Calcifications: None
-
-Clinical Significance:
-• Ill-defined borders suggest possible ILC (Invasive Lobular Carcinoma)
-• ILC harder to detect on mammography
-• MRI may provide better characterization
-• Professional evaluation essential
-
-═══════════════════════════════════════════════════════
-
-OVERALL RISK STRATIFICATION:
-───────────────────────────────────────────────────────
-• Highest Priority (Position 1): Requires immediate action
-• Second Priority (Position 3): High suspicion for malignancy
-• Third Priority (Position 2): Warrants follow-up imaging
-• Fourth Priority (Position 4): Requires professional assessment
+CLINICAL SIGNIFICANCE:
+(Full paragraph explaining what this means)
 
 RECOMMENDATIONS:
-───────────────────────────────────────────────────────
-✓ Consult with qualified radiologist or oncologist
-✓ Position 1 likely requires biopsy
-✓ Position 3 calcifications require confirmation
-✓ Discuss diagnostic imaging options (MRI, ultrasound)
-✓ Genetic counseling if familial risk factors present
-✓ Do NOT delay - seek professional medical evaluation
-✓ Share this report with your healthcare provider
-✓ This analysis is for screening assistance ONLY
+(Specific medical recommendations)
 
-═══════════════════════════════════════════════════════
+(Repeat for Positions 2, 3, 4)
+
+───────────────────────────────────────────────
+
+PAGE 7: COMBINED VIEW & LEGEND
+═══════════════════════════════════════════════
+
+[Original Image with all 4 positions highlighted]
+
+Legend:
+🔴 Position 1 (High Risk)
+🟠 Position 2 (Moderate Risk)
+🟡 Position 3 (Moderate-High Risk)
+🟢 Position 4 (Moderate Risk)
+
+Overall Assessment Summary
+
+───────────────────────────────────────────────
+
+PAGE 8: EDUCATIONAL REFERENCE
+═══════════════════════════════════════════════
+
+• What BI-RADS Scores Mean
+• Cancer Types Explained
+• Treatment Options Overview
+• When to Seek Help
+• Resources & References
+
+───────────────────────────────────────────────
+
+PAGE 9: LEGAL & DISCLAIMERS
+═══════════════════════════════════════════════
+
+Full legal disclaimers
+Privacy statement
+Data handling practices
+Terms of use
 ```
 
-**E) Action Buttons:**
-```
-[Download Complete PDF Report] [Share with Doctor] [Analyze Another]
-```
+**When user clicks "Download with Images":**
+- Same as above but includes:
+  - All position images (high resolution)
+  - Combined view image
+  - Original uploaded image
+- Creates ZIP file containing:
+  - main_report.pdf (above content)
+  - images/ folder (all images)
+
+**When user clicks "Download with Original Report"** (for report analysis):
+- Includes original uploaded report (if PDF)
+- Plus analysis results on additional pages
+- Links analysis findings to original report sections
 
 ---
 
-## REPORT ANALYSIS RESULTS
-
-**For Report Uploads (Same structure as above, but):**
-
-```
-IF REPORT CONTAINS IMAGES:
-├─ Apply same multi-position visualization as image analysis
-├─ Circle and highlight detected positions
-├─ Connect information boxes to each position
-├─ Include all position details
-
-EXTRACTED TEXT INFORMATION:
-├─ BI-RADS Score: 4A (Suspicious abnormality)
-├─ Confidence: High extraction accuracy
-
-Tumor Type: Invasive Ductal Carcinoma (IDC)
-Size: 1.2 cm
-Grade: 2 (Intermediate)
-
-Receptor Status:
-• ER (Estrogen Receptor): Positive ✓
-• PR (Progesterone Receptor): Positive ✓
-• HER2: Negative
-
-Location: Upper outer quadrant, left breast
-
-SIMPLIFIED EXPLANATION:
-"Your report indicates cancer that started in milk ducts. 
-The size and positive hormone receptors indicate treatment options are available."
-
-DIAGNOSIS DETAILS:
-• Stage: II (based on size and grade)
-• Prognosis: Good with appropriate treatment
-• Treatment options: Surgery + possible chemotherapy/radiation
-
-ADDITIONAL FINDINGS:
-• Lymph nodes: Not mentioned (assumed clear)
-• Distant metastasis: None noted
-• Margins: Mentioned in pathology
-
-[Download Report Summary] [Share Analysis]
-```
-
----
-
-### 5. DASHBOARD PAGE (/dashboard)
+### 6. DASHBOARD PAGE (/dashboard)
 
 **Navbar:** Same responsive navbar (Dashboard link highlighted)
 
@@ -652,20 +646,6 @@ ANALYSIS CARD:
    ├─ Share Link        │
    ├─ Delete            │
    └────────────────────┘
-
-ANALYSIS CARD:
-├─ Date: Nov 10, 2024 | 10:15
-├─ Type: Report (PDF)
-├─ BI-RADS: 4A | Status: Needs follow-up
-├─ Result: Invasive Ductal Carcinoma detected
-├─ [View Summary] [Re-analyze]
-│
-└─ [⋯ Menu]
-   ├─ View Details
-   ├─ Download PDF
-   ├─ Share Link
-   ├─ Delete
-   └────────────────────
 ```
 
 **C) Export Options (Dropdown):**
@@ -681,7 +661,7 @@ ANALYSIS CARD:
 
 ---
 
-### 6. EDUCATIONAL RESOURCES PAGE (/resources)
+### 7. EDUCATIONAL RESOURCES PAGE (/resources)
 
 **Navbar:** Same responsive navbar
 
@@ -697,7 +677,7 @@ ANALYSIS CARD:
 
 ---
 
-### 7. ABOUT/LEGAL PAGE (/about)
+### 8. ABOUT/LEGAL PAGE (/about)
 
 **Content Structure:**
 
@@ -901,37 +881,3 @@ All statistics, medical information, and classifications sourced from:
 ✓ All external links functional and verified
 ✓ No hallucinations or guesses
 ✓ Medical accuracy prioritized
-
----
-
-## BUILD SPECIFICATIONS
-
-**Technology Stack (All Free):**
-- Frontend: React.js + TypeScript + Tailwind CSS
-- Backend: Express.js + Node.js
-- AI/ML: OpenAI Vision API
-- Image Processing: Canvas API, sharp (Node.js)
-- OCR: Tesseract.js
-- PDF Generation: jsPDF + html2canvas
-- Hosting: Replit (free)
-- Database: PostgreSQL (Replit included)
-- Icons: Lucide React
-- UI Components: shadcn/ui
-
-**No Paid Services Required**
-
----
-
-## NEXT STEPS
-
-Ready to build with:
-1. All real, verified medical data
-2. Separate pages for Image/Report analysis
-3. Responsive design for all browsers/devices
-4. Proper navigation structure
-5. Multiple educational cards with sources
-6. Dashboard with 3-dot actions
-7. Export as PDF/ZIP
-8. Professional footer with company info
-
-**Questions before we start building?**
