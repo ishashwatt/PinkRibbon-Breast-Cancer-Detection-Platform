@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Upload, File } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -13,6 +13,7 @@ export function UploadZone({
   acceptedFormats = ".jpg,.jpeg,.png,.dcm,.tiff,.pdf",
   maxSize = 50 * 1024 * 1024,
 }: UploadZoneProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [error, setError] = useState<string>("");
@@ -118,17 +119,23 @@ export function UploadZone({
                 Supported: {acceptedFormats.replace(/\./g, "").toUpperCase()}
               </p>
             </div>
-            <label className="inline-block">
+            <>
               <input
+                ref={fileInputRef}
                 type="file"
                 accept={acceptedFormats}
                 onChange={handleFileSelect}
                 className="hidden"
+                data-testid="input-file-select"
               />
-              <Button as="span" className="cursor-pointer">
+              <Button 
+                type="button" 
+                onClick={() => fileInputRef.current?.click()}
+                data-testid="button-select-file"
+              >
                 Select File
               </Button>
-            </label>
+            </>
           </div>
         )}
       </div>
