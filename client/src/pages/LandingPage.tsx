@@ -90,7 +90,7 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/image" className="w-full">
-                  <Button className="w-full bg-[black] hover:bg-primary/90 pt-[0px] pb-[0px] mt-[6px] mb-[6px]">
+                  <Button className="w-full hover:bg-primary/90 pt-[0px] pb-[0px] mt-[6px] mb-[6px] bg-[black]">
                     Get Started
                   </Button>
                 </Link>
@@ -123,7 +123,7 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/report" className="w-full">
-                  <Button className="w-full bg-[black] hover:bg-accent/90 mt-[6px] mb-[6px]">
+                  <Button className="w-full hover:bg-accent/90 pt-[0px] pb-[0px] mt-[6px] mb-[6px] bg-[black]">
                     Get Started
                   </Button>
                 </Link>
