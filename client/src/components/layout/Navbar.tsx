@@ -14,13 +14,8 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 hover-elevate">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-              <span className="text-white font-bold text-lg">H</span>
-            </div>
-            <span className="font-bold text-lg hidden sm:inline text-foreground">
-              HealthScreen
-            </span>
+          <Link href="/" className="hover-elevate">
+            <span className="font-bold text-xl text-foreground">HealthScreen AI</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -110,7 +105,7 @@ function DropdownMenu() {
   return (
     <div className="relative group">
       <Button
-        variant="default"
+        variant="outline"
         size="sm"
         className="flex items-center gap-2"
       >
@@ -118,12 +113,12 @@ function DropdownMenu() {
       </Button>
       <div className="absolute left-0 mt-0 w-48 bg-white dark:bg-slate-900 rounded-lg shadow-lg border border-slate-200 dark:border-slate-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
         <Link href="/analyze/image">
-          <button className="w-full px-4 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 first:rounded-t-lg">
+          <button className="w-full px-4 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 first:rounded-t-lg text-sm">
             Analyze Image
           </button>
         </Link>
         <Link href="/analyze/report">
-          <button className="w-full px-4 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 last:rounded-b-lg border-t border-slate-200 dark:border-slate-800">
+          <button className="w-full px-4 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 last:rounded-b-lg border-t border-slate-200 dark:border-slate-800 text-sm">
             Analyze Report
           </button>
         </Link>

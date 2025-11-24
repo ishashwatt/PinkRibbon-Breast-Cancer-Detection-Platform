@@ -24,12 +24,12 @@ export default function LandingPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
               <Link href="/analyze/image">
-                <Button size="lg" className="flex items-center gap-2">
+                <Button size="lg" variant="default" className="flex items-center gap-2 bg-primary hover:bg-primary/90">
                   Analyze Medical Image <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link href="/analyze/report">
-                <Button size="lg" variant="outline" className="flex items-center gap-2">
+                <Button size="lg" variant="default" className="flex items-center gap-2 bg-accent hover:bg-accent/90">
                   Analyze Report <FileText className="w-4 h-4" />
                 </Button>
               </Link>
@@ -90,7 +90,7 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/image" className="w-full">
-                  <Button variant="outline" size="sm" className="w-full">
+                  <Button className="w-full bg-primary hover:bg-primary/90">
                     Get Started
                   </Button>
                 </Link>
@@ -123,7 +123,7 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/report" className="w-full">
-                  <Button variant="outline" size="sm" className="w-full">
+                  <Button className="w-full bg-accent hover:bg-accent/90">
                     Get Started
                   </Button>
                 </Link>

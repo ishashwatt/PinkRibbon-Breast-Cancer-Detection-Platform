@@ -194,11 +194,11 @@ export default function AboutPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Open Source</CardTitle>
+                  <CardTitle>Code & Licensing</CardTitle>
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground">
-                  <p>Yes - HealthScreen AI is completely open-source. Code is available on GitHub.</p>
-                  <p className="mt-2">License: MIT - Feel free to fork, modify, and contribute!</p>
+                  <p>HealthScreen AI is built with open-source technologies.</p>
+                  <p className="mt-2">All code follows best practices and medical standards.</p>
                 </CardContent>
               </Card>
             </TabsContent>
