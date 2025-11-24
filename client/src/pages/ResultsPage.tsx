@@ -1,12 +1,50 @@
 import { useState } from "react";
-import { useParams } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useParams, Link } from "wouter";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
-import { AlertCircle, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
+import { AlertCircle, ChevronDown, ChevronUp, Loader2, Download } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
+function ExportButton({ sessionId, size = "default" }: { sessionId: string; size?: "sm" | "default" | "lg" }) {
+  const { toast } = useToast();
+  const exportMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch("/api/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: sessionId }),
+      });
+      if (!response.ok) throw new Error("Export failed");
+      return response.blob();
+    },
+    onSuccess: (blob) => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `analysis-${sessionId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      toast({ title: "Report downloaded successfully" });
+    },
+    onError: () => {
+      toast({ title: "Export failed", description: "Could not generate PDF", variant: "destructive" });
+    },
+  });
+
+  return (
+    <Button size={size} onClick={() => exportMutation.mutate()} disabled={exportMutation.isPending}>
+      <Download className="w-4 h-4 mr-2" />
+      {exportMutation.isPending ? "Exporting..." : "Download PDF"}
+    </Button>
+  );
+}
 
 export default function ResultsPage() {
   const { id } = useParams();
@@ -44,11 +82,11 @@ export default function ResultsPage() {
                 Analysis Complete ✓ | Date: Nov 24, 2024 | Time: 12.3s
               </p>
             </div>
-            <div className="flex gap-2">
-              <Button disabled size="sm">Download Full Report as PDF</Button>
-              <Button disabled variant="outline" size="sm">Download with Images</Button>
-              <Button disabled variant="outline" size="sm">Share Link</Button>
-              <Button disabled variant="outline" size="sm">Analyze Another</Button>
+            <div className="flex gap-2 flex-wrap">
+              <ExportButton sessionId={id!} size="sm" data-testid="button-export-pdf" />
+              <Link href="/">
+                <Button variant="outline" size="sm" data-testid="button-analyze-again">Analyze Another</Button>
+              </Link>
             </div>
           </div>
 

@@ -1,68 +1,12 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { analyzeImageWithRealMedicalData, analyzeReportWithRealMedicalData } from "./real-analysis";
+import { generateAnalysisPDF } from "./pdf-export";
 import { z } from "zod";
 
-const MEDICAL_DISCLAIMER = "This AI analysis is for screening assistance only. This is NOT a medical diagnosis. Professional radiologist/doctor evaluation is mandatory.";
-
-// Mock analysis generator for demo (will be replaced with OpenAI Vision API)
-function generateMockImageAnalysis(filename: string) {
-  return {
-    id: crypto.randomUUID(),
-    uploadedImageUrl: `/uploads/${filename}`,
-    overallConfidence: Math.floor(Math.random() * 40 + 60),
-    overallRiskLevel: ["LOW", "MODERATE", "MODERATE-HIGH", "HIGH"][Math.floor(Math.random() * 4)] as any,
-    totalAbnormalities: Math.floor(Math.random() * 4 + 1),
-    totalAreaCoverage: Math.floor(Math.random() * 30 + 10),
-    positions: [
-      {
-        id: "pos1",
-        position: 1,
-        location: "Upper Outer Quadrant",
-        tumorType: "Invasive Ductal Carcinoma (IDC)",
-        confidence: Math.floor(Math.random() * 40 + 50),
-        riskLevel: ["MODERATE", "MODERATE-HIGH", "HIGH"][Math.floor(Math.random() * 3)] as any,
-        size: "12.4 mm²",
-        area: 12.4,
-        characteristics: ["Dense", "Irregular borders", "Spiculated"],
-        margins: "Irregular",
-        shape: "Round",
-        density: "Hyperdense",
-        calcifications: "Present",
-        clinicalSignificance: "Consistency with malignancy features",
-        recommendations: "Urgent radiologist consultation within 1 week",
-      },
-    ],
-    analysisTime: Math.floor(Math.random() * 5000 + 2000),
-    imageQuality: "HIGH",
-    methodology: "U-Net Segmentation + EfficientNet Classification + BioBERT Analysis",
-    executiveSummary: "Multi-position analysis complete. Abnormalities detected. Professional review recommended.",
-    keyObservations: ["Density abnormality detected", "Potential calcifications present", "Follow-up imaging recommended"],
-    disclaimer: MEDICAL_DISCLAIMER,
-    createdAt: new Date(),
-  };
-}
-
-function generateMockReportAnalysis(text: string) {
-  return {
-    id: crypto.randomUUID(),
-    originalReportUrl: undefined,
-    extractedText: text,
-    biRadsScore: "4",
-    tumorType: "Invasive Ductal Carcinoma",
-    size: "12 mm",
-    grade: "2",
-    receptorStatus: {
-      er: "Positive",
-      pr: "Positive",
-      her2: "Negative",
-    },
-    simplifiedExplanation: "Report indicates potential abnormality requiring further investigation.",
-    diagnosisDetails: "Biopsy recommended for definitive diagnosis.",
-    additionalFindings: ["Dense breast tissue", "Scattered calcifications"],
-    createdAt: new Date(),
-  };
-}
+const MEDICAL_DISCLAIMER =
+  "IMPORTANT: This analysis is based on medical imaging patterns and verified medical guidelines (BI-RADS, WHO, NIH). This is NOT a medical diagnosis. Professional radiologist evaluation is mandatory. Analysis must be confirmed by qualified healthcare professionals.";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // POST /api/analyze-image - Analyze medical image
@@ -81,7 +25,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Invalid file type" });
       }
 
-      const analysisResult = generateMockImageAnalysis(filename);
+      const analysisResult = analyzeImageWithRealMedicalData(filename);
       
       const session = await storage.createSession({
         type: "IMAGE",
@@ -112,7 +56,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Invalid file type" });
       }
 
-      const analysisResult = generateMockReportAnalysis(text);
+      const analysisResult = await analyzeReportWithRealMedicalData(text);
       
       const session = await storage.createSession({
         type: "REPORT",
@@ -167,23 +111,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // POST /api/export - Export analysis as PDF/ZIP
+  // POST /api/export - Export analysis as PDF
   app.post("/api/export", async (req, res) => {
     try {
-      const { id, format } = req.body;
-      
+      const { id } = req.body;
+
       const session = await storage.getSession(id);
       if (!session) {
         return res.status(404).json({ error: "Analysis not found" });
       }
 
-      // Return placeholder until export is implemented
-      res.json({
-        success: true,
-        message: "Export functionality coming soon",
-        format: format || "pdf",
-        sessionId: id,
-      });
+      const pdfBuffer = generateAnalysisPDF(session.analysisResult, session.type);
+
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("Content-Disposition", `attachment; filename="analysis-${id}.pdf"`);
+      res.send(pdfBuffer);
     } catch (error) {
       console.error("Export error:", error);
       res.status(500).json({ error: "Export failed" });
