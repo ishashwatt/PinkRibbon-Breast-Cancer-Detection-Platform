@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
 import { AlertCircle, ChevronDown, ChevronUp, Loader2, Download } from "lucide-react";
+import { PositionCard } from "@/components/results/PositionCard";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -54,7 +55,7 @@ export default function ResultsPage() {
     queryKey: [`/api/results/${id}`],
   });
 
-  if (isLoading || !session) {
+  if (isLoading || !session || typeof session === 'string') {
     return (
       <div className="flex flex-col min-h-screen">
         <Navbar />
@@ -66,8 +67,8 @@ export default function ResultsPage() {
     );
   }
 
-  const result = session.analysisResult;
-  const isImageAnalysis = session.type === "IMAGE";
+  const result = (session as any).analysisResult;
+  const isImageAnalysis = (session as any).type === "IMAGE";
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -193,12 +194,22 @@ export default function ResultsPage() {
           </Card>
 
           {/* Multi-Position Analysis */}
-          <h2 className="text-2xl font-bold mb-6">Position-by-Position Analysis</h2>
-          <div className="space-y-6">
-            {[1, 2, 3, 4].map((position) => (
-              <PositionCard key={position} position={position} expanded={expandedPosition === position} onToggle={() => setExpandedPosition(expandedPosition === position ? null : position)} />
-            ))}
-          </div>
+          {isImageAnalysis && result.positions && result.positions.length > 0 && (
+            <>
+              <h2 className="text-2xl font-bold mb-6">Position-by-Position Analysis</h2>
+              <div className="space-y-6">
+                {result.positions.map((position: any) => (
+                  <PositionCard 
+                    key={position.id} 
+                    position={position} 
+                    expanded={expandedPosition === position.position} 
+                    onToggle={() => setExpandedPosition(expandedPosition === position.position ? null : position.position)} 
+                    data-testid={`card-position-detail-${position.position}`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
 
           {/* Combined View */}
           <Card className="mt-8">
