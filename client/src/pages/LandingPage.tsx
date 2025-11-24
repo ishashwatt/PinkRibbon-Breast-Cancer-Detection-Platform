@@ -29,7 +29,7 @@ export default function LandingPage() {
                 </Button>
               </Link>
               <Link href="/analyze/report">
-                <Button size="lg" variant="default" className="flex items-center gap-2 bg-[black]">
+                <Button size="lg" variant="default" className="flex items-center gap-2 bg-[black] text-white">
                   Analyze Report <FileText className="w-4 h-4" />
                 </Button>
               </Link>
