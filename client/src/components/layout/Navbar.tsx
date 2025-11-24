@@ -108,9 +108,7 @@ function DropdownMenu() {
         variant="outline"
         size="sm"
         className="flex items-center gap-2"
-      >
-        Start Analysis ▼
-      </Button>
+      >Start Analysis </Button>
       <div className="absolute left-0 mt-0 w-48 bg-white dark:bg-slate-900 rounded-lg shadow-lg border border-slate-200 dark:border-slate-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
         <Link href="/analyze/image">
           <button className="w-full px-4 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 first:rounded-t-lg text-sm">
