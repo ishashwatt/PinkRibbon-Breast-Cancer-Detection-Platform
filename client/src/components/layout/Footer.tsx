@@ -55,9 +55,6 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-primary/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <div className="flex gap-4">
-            <p>🔒 Privacy Protected • 🏥 Medically Validated • 🆓 100% Free</p>
-          </div>
         </div>
       </div>
     </footer>
