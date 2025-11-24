@@ -123,7 +123,7 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/report" className="w-full">
-                  <Button className="w-full bg-[black] hover:bg-accent/90 mt-[4px] mb-[4px]">
+                  <Button className="w-full bg-[black] hover:bg-accent/90 mt-[6px] mb-[6px]">
                     Get Started
                   </Button>
                 </Link>
