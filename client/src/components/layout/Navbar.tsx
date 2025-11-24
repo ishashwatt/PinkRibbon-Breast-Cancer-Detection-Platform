@@ -16,7 +16,7 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/" className="hover-elevate flex items-center gap-2">
             <Heart className="w-6 h-6 text-primary fill-primary" />
-            <span className="font-bold text-lg text-foreground">BreastScreen AI</span>
+            <span className="font-bold text-foreground text-[19px]">Pink Ribbon</span>
           </Link>
 
           {/* Desktop Navigation */}
