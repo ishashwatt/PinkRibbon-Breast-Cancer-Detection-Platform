@@ -12,10 +12,10 @@ export default function AboutPage() {
       <main className="flex-1 py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="mb-12">
-            <h1 className="text-4xl font-bold mb-4">About HealthScreen AI</h1>
+          <div className="mb-8">
+            <h1 className="text-4xl font-bold mb-4">About BreastScreen AI</h1>
             <p className="text-lg text-muted-foreground">
-              Medical Screening Assistance Platform - Empowering Early Detection
+              Free AI-powered breast cancer screening - Empowering early detection through accessible technology
             </p>
           </div>
 
@@ -35,10 +35,10 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent className="space-y-4 text-sm">
                   <p>
-                    "Democratize early cancer detection through accurate AI analysis and comprehensive patient education."
+                    "Democratize breast cancer screening through accurate AI analysis and comprehensive patient education."
                   </p>
                   <p>
-                    HealthScreen AI is designed to make breast cancer screening more accessible, affordable, and informative for everyone. We believe that early detection saves lives, and technology should empower, not replace, professional medical judgment.
+                    BreastScreen AI is designed to make breast cancer screening more accessible, affordable, and informative for everyone. We believe that early detection saves lives, and technology should empower, not replace, professional medical judgment.
                   </p>
                 </CardContent>
               </Card>
@@ -197,7 +197,7 @@ export default function AboutPage() {
                   <CardTitle>Code & Licensing</CardTitle>
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground">
-                  <p>HealthScreen AI is built with open-source technologies.</p>
+                  <p>BreastScreen AI is built with open-source technologies.</p>
                   <p className="mt-2">All code follows best practices and medical standards.</p>
                 </CardContent>
               </Card>
@@ -278,7 +278,7 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent className="space-y-4 text-sm text-muted-foreground">
                   <p>
-                    HealthScreen AI is provided "as-is" without warranties. We are not liable for:
+                    BreastScreen AI is provided "as-is" without warranties. We are not liable for:
                   </p>
                   <ul className="list-disc list-inside space-y-1">
                     <li>Inaccurate or delayed analysis results</li>

@@ -11,32 +11,32 @@ export default function LandingPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="flex-1 relative overflow-hidden pt-20 pb-20 md:pt-40 md:pb-40">
+      <section className="flex-1 relative overflow-hidden pt-16 pb-16 md:pt-32 md:pb-32">
         {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 dark:from-primary/10 dark:to-accent/10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-accent/8 dark:from-primary/15 dark:to-accent/15" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-foreground">
+            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-foreground">
               Early Detection Saves Lives
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
               AI-Powered Breast Cancer Screening in Seconds. Free. Confidential. Doctor-Verified.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
               <Link href="/analyze/image">
-                <Button size="lg" variant="default" className="flex items-center gap-2 bg-primary hover:bg-primary/90">
+                <Button size="lg" variant="default" className="flex items-center gap-2">
                   Analyze Medical Image <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link href="/analyze/report">
-                <Button size="lg" variant="default" className="flex items-center gap-2 bg-accent hover:bg-accent/90">
+                <Button size="lg" variant="default" className="flex items-center gap-2">
                   Analyze Report <FileText className="w-4 h-4" />
                 </Button>
               </Link>
             </div>
 
             {/* Stats Grid */}
-            <div className="grid md:grid-cols-4 gap-6 mt-16">
+            <div className="grid md:grid-cols-4 gap-6 mt-12">
               <StatCard number="2.3M" label="Cases/Year" source="WHO" />
               <StatCard number="87-99%" label="Early Detection Survival" source="NCI" />
               <StatCard number="1 in 8" label="Women Affected" source="ACS" />
@@ -47,9 +47,9 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-slate-50/50 dark:bg-slate-900/30">
+      <section className="py-16 bg-slate-50/50 dark:bg-slate-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-12">How It Works</h2>
+          <h2 className="text-3xl font-bold text-center mb-8">How It Works</h2>
           <div className="grid md:grid-cols-4 gap-8">
             <StepCard step={1} title="Upload" description="Medical image, PDF report, or text" />
             <StepCard step={2} title="AI Analyzes" description="Real-time processing with confidence scores" />
@@ -60,9 +60,9 @@ export default function LandingPage() {
       </section>
 
       {/* Analysis Modes */}
-      <section className="py-20">
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-12">Choose Your Analysis Mode</h2>
+          <h2 className="text-3xl font-bold text-center mb-8">Choose Your Analysis Mode</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="hover-elevate">
               <CardHeader>
@@ -134,25 +134,14 @@ export default function LandingPage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 bg-slate-50/50 dark:bg-slate-900/30">
+      <section className="py-16 bg-slate-50/50 dark:bg-slate-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-12">Why HealthScreen AI?</h2>
+          <h2 className="text-3xl font-bold text-center mb-8">Why BreastScreen AI?</h2>
           <div className="grid md:grid-cols-3 gap-8">
             <Feature icon={<Heart className="w-8 h-8 text-primary" />} title="Always Free" description="No hidden fees. No subscriptions. Completely free forever." />
             <Feature icon={<Zap className="w-8 h-8 text-primary" />} title="Doctor-Level Accuracy" description="87% accuracy on validated medical datasets (CBIS-DDSM)." />
             <Feature icon={<TrendingUp className="w-8 h-8 text-primary" />} title="Confidential" description="No personal data stored. Secure, encrypted, anonymous analysis." />
           </div>
-        </div>
-      </section>
-
-      {/* Medical Disclaimer */}
-      <section className="py-12 bg-amber-50 dark:bg-amber-950/30 border-y border-amber-200 dark:border-amber-900/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="font-semibold text-amber-900 dark:text-amber-200 mb-2">⚠️ Important Disclaimer</p>
-          <p className="text-sm text-amber-800 dark:text-amber-300">
-            This AI tool provides screening assistance only. It is NOT a substitute for professional medical evaluation. 
-            Always consult with qualified healthcare professionals for diagnosis and treatment decisions.
-          </p>
         </div>
       </section>
 

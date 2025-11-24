@@ -1,157 +1,163 @@
 # Breast Cancer Detection Platform - Design Guidelines
 
 ## Design Approach
-**Hybrid Approach**: Drawing from modern healthcare platforms (One Medical, Alto Pharmacy) with glassmorphism visual treatment and design system consistency (Material Design principles for medical applications).
+**Hybrid Approach**: Medical-grade clarity inspired by One Medical and Alto Pharmacy, combined with modern healthcare awareness campaigns. Glassmorphic treatment creates approachable elegance while maintaining clinical professionalism.
 
-**Core Principle**: Professional trust through clarity, calmness, and transparency. Every design decision prioritizes user confidence in a sensitive medical context.
+**Core Principle**: Compassionate trust through warmth, clarity, and transparency. Every design decision balances medical authority with emotional sensitivity for breast health awareness.
+
+---
+
+## Color System
+**Pink Ribbon Theme** (Breast Cancer Awareness):
+- Primary Pink: Soft rose (not bright/childish) - #F4A4B4 range
+- Accent Rose: Deeper mauve-pink for emphasis - #D48BA3 range  
+- Supporting Blush: Very light pink for backgrounds - #FFF0F3 range
+- Medical White: Clean whites for contrast and clarity
+- Neutral Grays: Charcoal (#2D2D2D) for text, warm grays for secondary content
+- Success Green: Muted sage for positive results
+- Alert Coral: Warm coral-pink for attention (not red, maintains theme)
+
+**Glassmorphism Treatment**:
+- Glass overlays: Semi-transparent whites/pinks with backdrop blur
+- Borders: Subtle rose-tinted borders (pink with 20-30% opacity)
+- Shadows: Soft pink-tinted shadows instead of pure black/gray
 
 ---
 
 ## Typography System
-
-**Primary Font**: Inter or DM Sans (via Google Fonts CDN)
-**Accent Font**: Poppins for headings (creates warmth while maintaining professionalism)
+**Primary**: Inter (body, UI elements)  
+**Accent**: Poppins (headings - warmth + professionalism)  
+**Medical Data**: DM Sans (analysis results, technical content)
 
 **Hierarchy**:
-- Hero Headlines: text-5xl md:text-6xl lg:text-7xl, font-bold
-- Section Headers: text-3xl md:text-4xl, font-semibold
+- Hero Headlines: text-5xl md:text-7xl, font-bold, tracking-tight
+- Section Headers: text-3xl md:text-5xl, font-semibold
 - Subsections: text-xl md:text-2xl, font-medium
-- Body Copy: text-base md:text-lg, font-normal, leading-relaxed
-- Small Print/Disclaimers: text-sm, font-medium (legal/medical content must be readable)
-- Buttons/CTAs: text-base md:text-lg, font-semibold, tracking-wide
+- Body: text-base md:text-lg, leading-relaxed
+- Medical Disclaimers: text-sm md:text-base, font-medium (never smaller)
+- CTAs: text-lg, font-semibold, tracking-wide
 
 ---
 
 ## Layout System
-
-**Spacing Primitives**: Tailwind units of 4, 6, 8, 12, 16, 20 for consistency
-- Component padding: p-6 to p-8
+**Spacing**: Tailwind units of 4, 6, 8, 12, 16, 20, 24
+- Component padding: p-6 md:p-8
 - Section spacing: py-16 md:py-24 lg:py-32
-- Container max-width: max-w-7xl for full sections, max-w-4xl for content-focused areas
-
-**Grid Strategy**:
-- Landing sections: Single column on mobile, 2-column on md:, selective 3-column on lg: for feature cards
-- Analysis dashboard: 2-column layout (image viewer + results panel) on desktop, stack on mobile
+- Containers: max-w-7xl (full sections), max-w-4xl (content-focused)
 
 ---
 
 ## Landing Page Structure
 
-**Hero Section** (100vh):
-- Full-viewport height with background blur effect
-- Centered content: headline + subheadline + dual CTAs ("Upload Image" + "Upload Report")
-- Background: Large hero image showing abstract medical technology/caring healthcare professional (blur overlay for glassmorphism)
-- CTAs with backdrop-blur-md and semi-transparent backgrounds
+**Hero Section** (90vh):
+- Large background image: Caring female healthcare professional or supportive environment with warm lighting
+- Pink-tinted gradient overlay for text legibility
+- Centered content: Bold headline + emotional subheadline + dual CTAs
+- CTAs with glassmorphic treatment (blurred backgrounds, rose-tinted)
+- Floating trust indicator: "AI-Powered • Medically Validated • Private & Secure"
 
-**Awareness/Stats Section** (py-20):
-- 3-column grid on lg:, 2-column on md:, single on mobile
-- Large numbers (text-5xl) with supporting context text
-- Each stat in glassmorphic card: backdrop-blur-lg, border border-white/20, rounded-2xl
+**Awareness Statistics** (py-20):
+- 4-column grid (lg:), 2-column (md:), stacked (mobile)
+- Large numbers in primary pink with supporting context
+- Glassmorphic cards with rose-tinted borders
+- Include stat like "1 in 8 women" with hopeful supporting text
 
-**How It Works Section** (py-24):
-- Timeline/step-based layout with connecting lines
-- 3 major steps, each with icon + title + description
-- Asymmetric layout: alternating left/right content alignment for visual interest
+**How Detection Works** (py-24):
+- 3-step horizontal timeline on desktop with connecting rose lines
+- Each step: large icon + title + detailed description + supporting image
+- Alternating image positions (left/right) for visual rhythm
+- Medical illustration style icons
 
-**Dual Upload Modes Section** (py-20):
-- Side-by-side cards on desktop: "Analyze Image" | "Analyze Report"
-- Each card: large icon, headline, feature bullets, CTA button
-- Hover effect: subtle lift (transform translate-y-1) and enhanced glassmorphism
+**Dual Upload Interface** (py-20):
+- Side-by-side cards: "Upload Mammogram Image" | "Upload Medical Report"
+- Each card: Icon, headline, feature list, glass CTA button
+- Hover: gentle lift + enhanced glow effect
+- Clear file format indicators
 
-**Educational Resources** (py-24):
-- Accordion-style FAQ or expandable cards
-- 2-column grid for resource cards with thumbnails
-- Each resource: image thumbnail + title + excerpt + "Learn More" link
+**Educational Hub** (py-24):
+- 3-column resource grid with mixture of card heights
+- Categories: Early Detection Methods, Understanding Results, Support Resources
+- Each card: illustration + title + excerpt + "Learn More" link
+- Mix vertical and horizontal card layouts for visual interest
 
-**Medical Disclaimer Banner** (py-12):
-- Full-width, distinct visual treatment (slightly elevated/bordered)
-- Icon + bold statement + supporting text
-- Persistent but non-alarming design
+**Real Impact Stories** (py-20):
+- 2-column testimonial cards with abstract rose-tinted shapes
+- Include detection stage, outcome, emotional quote
+- Professional headshots or abstract avatars (no stock photos)
+
+**Medical Disclaimer Section** (py-16):
+- Full-width banner with distinct rose background tint
+- Icon + bold statement + detailed supporting text
+- "Not a replacement for professional medical diagnosis" messaging
+
+**Trust & Certification** (py-16):
+- 4-5 column grid of certification badges, research partnerships
+- HIPAA compliance badge, medical institution affiliations
+- Each badge in subtle glassmorphic container
 
 ---
 
 ## Component Specifications
 
-**Glassmorphism Cards**:
-- Base: bg-white/10 backdrop-blur-lg
-- Border: border border-white/20
-- Shadow: shadow-xl
-- Rounded: rounded-2xl to rounded-3xl
-- Padding: p-8 to p-12 for content cards
+**Glassmorphic Cards**:
+- bg-white/20 or bg-pink-50/30 with backdrop-blur-lg
+- border border-rose-200/30
+- shadow-xl with pink tint
+- rounded-2xl to rounded-3xl, p-8 md:p-12
 
-**Navigation Bar**:
-- Fixed position with backdrop-blur-md
-- Height: h-20
-- Items: horizontal flex with gap-8 on desktop, hamburger menu on mobile
-- Logo left-aligned, nav center, CTA button right-aligned
+**Navigation**:
+- Fixed header with backdrop-blur-md, rose-tinted border bottom
+- Logo left, nav center, "Get Started" CTA right
+- Mobile: hamburger with slide-out menu
 
 **Upload Interface**:
-- Drag-and-drop zone: min-h-96, dashed border (border-dashed border-2)
-- Active state: enhanced glassmorphism, animated border pulse
-- File preview area with thumbnail grid
-- Clear file type indicators (accepts: .jpg, .png, .dcm, .pdf)
+- Large drop zone (min-h-96) with dashed rose border
+- Drag state: animated rose glow, enhanced glassmorphism
+- File preview grid with thumbnails
+- Progress bar in gradient pink during upload
 
-**Analysis Results Dashboard**:
-- Split view: 60% image viewer, 40% results panel on desktop
-- Image viewer: zoomable canvas with overlay controls
-- Results panel: scrollable with sections for Findings, Confidence Score, Recommendations, Export Options
-- Heatmap overlay: semi-transparent colored regions with toggle visibility
+**Analysis Dashboard**:
+- Split layout: 55% image viewer | 45% results panel (desktop)
+- Image viewer: zoomable with heatmap overlay toggle
+- Results panel sections: Risk Assessment, Findings Details, AI Confidence Score, Next Steps, Export Options
+- Color-coded findings: Low risk (sage green), Moderate (amber), High (coral)
 
-**Progress Indicators**:
-- Scanning animation: linear gradient moving vertically across image preview
-- Percentage counter: large text-3xl with smooth counting animation
-- Stage indicators: "Preprocessing → Analyzing → Generating Report"
+**Progress States**:
+- Scanning: Vertical gradient sweep animation in rose tones
+- Stages: "Uploading → Processing → Analyzing → Generating Report" with checkmarks
+- Percentage: Large counter with smooth animation
 
 **Buttons**:
-- Primary CTA: px-8 py-4, rounded-full, font-semibold, shadow-lg
-- Secondary: px-6 py-3, rounded-lg, border-2
-- Glass buttons on hero: backdrop-blur-md with semi-transparent backgrounds
-
-**Educational Content Cards**:
-- Mix of horizontal and vertical card layouts
-- Include illustrations/icons for each cancer type or detection method
-- Expandable sections with smooth height transitions
+- Primary: px-8 py-4, rounded-full, shadow-lg (solid pink)
+- Secondary: px-6 py-3, rounded-lg, border-2 (outlined rose)
+- Glass buttons (on images): backdrop-blur-md, pink/white tint
 
 ---
 
 ## Images Strategy
 
-**Hero Section**: Large background image - caring medical professional or abstract medical technology visualization with healthy overlay for text legibility
+**Hero**: Professional female doctor or healthcare setting with warm, reassuring lighting (pink/rose color grading)
 
-**Feature Sections**: Use medical illustration icons from Heroicons or custom medical iconography, not photographs in these sections
+**Section Backgrounds**: Subtle abstract organic shapes in light pink tones, medical patterns
 
-**Educational Resources**: Include diagrams showing breast anatomy, mammogram examples (with proper disclaimers), detection process flowcharts
+**Educational Content**: Medical illustrations showing breast anatomy, mammogram examples with proper disclaimers, detection process diagrams
 
-**Testimonial/Trust Section**: If included, use abstract shapes or certified badges rather than stock photos
-
----
-
-## Accessibility & Medical Compliance
-
-- All medical text must meet WCAG AAA contrast ratios (4.5:1 minimum)
-- Disclaimer text: never smaller than text-sm, always high contrast
-- Focus states: prominent 2px outline for keyboard navigation
-- Alt text required for all medical diagrams and analysis images
-- Form labels always visible (no placeholder-only inputs)
-
----
-
-## Animations (Minimal, Purposeful)
-
-- Glassmorphic card hover: slight scale (1.02) + enhanced blur
-- Section scroll reveals: fade-in only, no complex parallax
-- Analysis scanning: linear gradient animation only during processing
-- Button interactions: built-in hover/active states, no custom animations
+**Icons**: Heroicons or custom medical iconography in rose/pink tones
 
 ---
 
 ## Footer
+Comprehensive 4-column layout:
+- Column 1: Quick links (About, How It Works, Privacy)
+- Column 2: Resources (Educational Hub, FAQs, Support)
+- Column 3: Newsletter signup ("Breast Health Awareness Updates")
+- Column 4: Contact info with response time, trust badges
+- Bottom bar: Medical disclaimer link, social media (awareness campaigns), copyright
 
-**Comprehensive footer** with:
-- Quick links to all main sections
-- Educational resource links
-- Medical disclaimer + privacy policy links
-- Contact information with response time expectation
-- Trust badges (if applicable: research partnerships, medical certifications)
-- Newsletter signup for breast health awareness tips
-- Social media links (if applicable for health education outreach)
+---
+
+## Accessibility
+- Medical text: WCAG AAA (4.5:1 minimum) contrast against pink backgrounds
+- Disclaimers: text-sm minimum, high contrast on white/light backgrounds
+- Focus states: 2px rose-tinted outline for keyboard navigation
+- All medical imagery requires descriptive alt text

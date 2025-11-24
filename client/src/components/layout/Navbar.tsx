@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Home, BarChart3, BookOpen, FileText } from "lucide-react";
+import { Menu, X, Heart, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Navbar() {
@@ -10,33 +10,49 @@ export function Navbar() {
   const isActive = (path: string) => location === path;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50">
+    <nav className="sticky top-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-primary/20 dark:border-primary/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="hover-elevate">
-            <span className="font-bold text-xl text-foreground">HealthScreen AI</span>
+          <Link href="/" className="hover-elevate flex items-center gap-2">
+            <Heart className="w-6 h-6 text-primary fill-primary" />
+            <span className="font-bold text-lg text-foreground">BreastScreen AI</span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
-            <DropdownMenu />
-            <Link href="/?section=features">
-              <Button 
-                variant="ghost" 
+            {/* Features Dropdown */}
+            <div className="relative group">
+              <Button
+                variant="ghost"
                 size="sm"
-                className={isActive("/?section=features") ? "bg-slate-100 dark:bg-slate-800" : ""}
+                className="flex items-center gap-2"
               >
                 Features
               </Button>
-            </Link>
-            <Link href="/?section=how-it-works">
+              <div className="absolute left-0 mt-0 w-56 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg rounded-2xl shadow-xl border border-primary/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
+                <Link href="/analyze/image" onClick={() => setMobileMenuOpen(false)}>
+                  <button className="w-full px-6 py-3 text-left hover:bg-primary/10 first:rounded-t-2xl text-sm font-medium transition-colors">
+                    Image Analysis
+                    <p className="text-xs text-muted-foreground mt-1">Mammograms & Medical Images</p>
+                  </button>
+                </Link>
+                <Link href="/analyze/report" onClick={() => setMobileMenuOpen(false)}>
+                  <button className="w-full px-6 py-3 text-left hover:bg-primary/10 last:rounded-b-2xl border-t border-primary/10 text-sm font-medium transition-colors">
+                    Report Analysis
+                    <p className="text-xs text-muted-foreground mt-1">Pathology & Medical Reports</p>
+                  </button>
+                </Link>
+              </div>
+            </div>
+
+            <Link href="/about">
               <Button 
                 variant="ghost" 
                 size="sm"
-                className={isActive("/?section=how-it-works") ? "bg-slate-100 dark:bg-slate-800" : ""}
+                className={isActive("/about") ? "bg-primary/10 text-primary" : ""}
               >
-                How It Works
+                About
               </Button>
             </Link>
           </div>
@@ -47,7 +63,7 @@ export function Navbar() {
               <Button 
                 variant="ghost" 
                 size="sm"
-                className={isActive("/dashboard") ? "bg-slate-100 dark:bg-slate-800" : ""}
+                className={isActive("/dashboard") ? "bg-primary/10 text-primary" : ""}
               >
                 <BarChart3 className="w-4 h-4 md:mr-2" />
                 <span className="hidden md:inline">Dashboard</span>
@@ -70,57 +86,30 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden pb-4 border-t border-slate-200/50 dark:border-slate-800/50">
-            <DropdownMenu />
-            <Link href="/?section=features" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="ghost" size="sm" className="w-full justify-start mb-2">
-                Features
+          <div className="md:hidden pb-4 border-t border-primary/10">
+            <Link href="/analyze/image" onClick={() => setMobileMenuOpen(false)}>
+              <Button variant="ghost" size="sm" className="w-full justify-start mb-2 text-left">
+                <span>Image Analysis</span>
               </Button>
             </Link>
-            <Link href="/?section=how-it-works" onClick={() => setMobileMenuOpen(false)}>
+            <Link href="/analyze/report" onClick={() => setMobileMenuOpen(false)}>
               <Button variant="ghost" size="sm" className="w-full justify-start mb-2">
-                How It Works
-              </Button>
-            </Link>
-            <Link href="/resources" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="ghost" size="sm" className="w-full justify-start mb-2">
-                <BookOpen className="w-4 h-4 mr-2" />
-                Resources
+                Report Analysis
               </Button>
             </Link>
             <Link href="/about" onClick={() => setMobileMenuOpen(false)}>
-              <Button variant="ghost" size="sm" className="w-full justify-start">
-                <FileText className="w-4 h-4 mr-2" />
+              <Button variant="ghost" size="sm" className="w-full justify-start mb-2">
                 About
+              </Button>
+            </Link>
+            <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)}>
+              <Button variant="ghost" size="sm" className="w-full justify-start">
+                Dashboard
               </Button>
             </Link>
           </div>
         )}
       </div>
     </nav>
-  );
-}
-
-function DropdownMenu() {
-  return (
-    <div className="relative group">
-      <Button
-        variant="outline"
-        size="sm"
-        className="flex items-center gap-2"
-      >Start Analysis </Button>
-      <div className="absolute left-0 mt-0 w-48 bg-white dark:bg-slate-900 rounded-lg shadow-lg border border-slate-200 dark:border-slate-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10">
-        <Link href="/analyze/image">
-          <button className="w-full px-4 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 first:rounded-t-lg text-sm">
-            Analyze Image
-          </button>
-        </Link>
-        <Link href="/analyze/report">
-          <button className="w-full px-4 py-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800 last:rounded-b-lg border-t border-slate-200 dark:border-slate-800 text-sm">
-            Analyze Report
-          </button>
-        </Link>
-      </div>
-    </div>
   );
 }
