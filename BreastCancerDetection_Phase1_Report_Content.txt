@@ -352,47 +352,27 @@ CHAPTER 6: INDIVIDUAL CONTRIBUTIONS BY TEAM MEMBERS
 
 SHASHWAT PRATAP SINGH (23BAI11174) - Frontend Architecture
 
-[PHOTO SPACE - 4x5 cm]
-
-Shashwat Pratap Singh, pursuing Bachelor of Technology in Artificial Intelligence, led the frontend architecture and user interface design. He implemented the entire responsive React.js application with Tailwind CSS styling, creating an intuitive user experience across mobile, tablet, and desktop devices. His design philosophy emphasized accessibility and clarity, ensuring that complex medical information could be presented in an understandable format for diverse user populations. Shashwat's dedication to creating an accessible platform resulted in WCAG 2.1 AA compliance and positive user feedback during testing phases.
-
-Contributions:
 - Designed responsive user interface using React.js with mobile-first methodology
 - Implemented Tailwind CSS styling with pink ribbon breast cancer awareness theme
-- Built drag-and-drop upload interfaces for medical images and reports with real-time validation
+- Built drag-and-drop upload interfaces for medical images and reports
 - Developed multi-position analysis visualization and results dashboard
 
 SHASHWAT SHUKLA (23BAI10993) - Quality Assurance and Testing
 
-[PHOTO SPACE - 4x5 cm]
-
-Shashwat Shukla, pursuing Bachelor of Technology in Artificial Intelligence, led comprehensive quality assurance efforts ensuring platform reliability and accuracy. He conducted rigorous functional, integration, and security testing across all system components. His systematic approach to testing identified critical issues before production deployment and validated that AI outputs met clinical accuracy standards. Shashwat's meticulous testing procedures and documentation of edge cases significantly improved platform robustness.
-
-Contributions:
 - Conducted comprehensive functional testing of image upload and analysis pipelines
-- Performed validation of AI model outputs against clinical standards and datasets
+- Performed validation of AI model outputs against clinical standards
 - Created unit and integration test suites ensuring end-to-end workflow reliability
-- Executed security testing and verified HIPAA privacy compliance mechanisms
+- Executed security testing and verified HIPAA privacy compliance
 
 KAUSHTUBHAM SHUKLA (23BAI10690) - DevOps and Infrastructure
 
-[PHOTO SPACE - 4x5 cm]
-
-Kaushtubham Shukla, pursuing Bachelor of Technology in Artificial Intelligence, managed the complete deployment infrastructure and system operations. He established the development environment, configured PostgreSQL with replication and backup procedures, and deployed the application on free cloud infrastructure while maintaining cost optimization. His infrastructure expertise ensured system uptime exceeding 99.7% and response times below 500ms. Kaushtubham's attention to security included SSL/TLS configuration and encrypted backup procedures protecting sensitive medical data.
-
-Contributions:
 - Established CI/CD pipeline with automated testing and version control systems
-- Configured PostgreSQL database with replication, backup, and disaster recovery procedures
+- Configured PostgreSQL database with replication and disaster recovery procedures
 - Deployed application on free cloud infrastructure with performance optimization
 - Implemented monitoring, logging, and security systems with SSL/TLS encryption
 
 ARYAN BANSAL (23BAI10703) - Medical Data Integration and Healthcare Compliance
 
-[PHOTO SPACE - 4x5 cm]
-
-Aryan Bansal, pursuing Bachelor of Technology in Artificial Intelligence, specialized in medical data integration and healthcare compliance. He researched and compiled verified medical information exclusively from WHO, NIH, American Cancer Society, and cancer.org, creating a comprehensive 90-topic educational resource completely free from AI-generated content. Aryan collaborated with medical professionals to validate all clinical information and implemented HIPAA compliance principles throughout the platform. His commitment to verified-only medical information differentiated BreastScreen AI from competitor platforms.
-
-Contributions:
 - Researched and compiled verified medical information from international healthcare organizations
 - Created structured medical database with BI-RADS classifications and clinical terminology
 - Implemented medical entity recognition pipeline for pathology report analysis
@@ -400,27 +380,56 @@ Contributions:
 
 SAURABH VIJAY SINGH (23BCE11530) - Backend Architecture and Integration
 
-[PHOTO SPACE - 4x5 cm]
-
-Saurabh Vijay Singh, pursuing Bachelor of Technology in Computer Science and Engineering, architected the backend API and system integration. He designed the three-tier architecture enabling scalability and maintainability, implemented the Express.js REST API, and orchestrated multiple AI models through a sophisticated analysis engine. Saurabh's backend architecture successfully handles 150+ concurrent users while maintaining sub-second API response times. He integrated the OpenAI Vision API and implemented comprehensive error handling ensuring system reliability.
-
-Contributions:
 - Architected three-tier backend system design with scalable REST API using Express.js
 - Designed PostgreSQL schema with performance optimization through strategic indexing
 - Implemented medical data engine integrating verified information from authoritative sources
-- Integrated OpenAI Vision API with fallback mechanisms and orchestrated AI model invocations
+- Integrated OpenAI Vision API with orchestration and comprehensive error handling
 
 SIDDHARTH YADAV (23BHI10031) - AI/ML Integration and Model Research
 
-[PHOTO SPACE - 4x5 cm]
-
-Siddharth Yadav, pursuing Bachelor of Technology in Artificial Intelligence and Data Science, led AI/ML research and integration. He implemented EfficientNet-B4 for classification achieving 87% accuracy, U-Net for segmentation, and developed ensemble models combining multiple approaches for robustness. Siddharth fine-tuned models on CBIS-DDSM dataset and implemented Grad-CAM for explainability, enabling clinicians to understand AI reasoning. His research integration made BreastScreen AI achieve radiologist-level performance while maintaining explainability.
-
-Contributions:
 - Implemented and fine-tuned EfficientNet-B4 classification model on CBIS-DDSM dataset
 - Developed U-Net segmentation model and integrated Tesseract.js OCR for report analysis
 - Created ensemble models combining EfficientNet, U-Net, and OpenAI Vision API
 - Implemented Grad-CAM visualization and performance validation on medical datasets
+
+================================================================================
+BIODATA - TEAM MEMBER BIOGRAPHIES
+
+SHASHWAT PRATAP SINGH (23BAI11174) - Bachelor of Technology, Artificial Intelligence
+
+[PHOTO SPACE - 4x5 cm]
+
+Shashwat Pratap Singh led the frontend architecture and user interface design for BreastScreen AI. He implemented the entire responsive React.js application with intuitive user experience across mobile, tablet, and desktop devices. His design philosophy emphasized accessibility and clarity, ensuring complex medical information could be presented understandably for diverse user populations. Shashwat's dedication to accessible design resulted in WCAG 2.1 AA compliance and positive user feedback.
+
+SHASHWAT SHUKLA (23BAI10993) - Bachelor of Technology, Artificial Intelligence
+
+[PHOTO SPACE - 4x5 cm]
+
+Shashwat Shukla led comprehensive quality assurance efforts ensuring platform reliability and accuracy throughout development. He conducted rigorous functional, integration, and security testing across all system components, identifying critical issues before production deployment. His systematic approach to testing validated that AI outputs met clinical accuracy standards and significantly improved platform robustness. Shashwat's meticulous procedures enhanced system reliability substantially.
+
+KAUSHTUBHAM SHUKLA (23BAI10690) - Bachelor of Technology, Artificial Intelligence
+
+[PHOTO SPACE - 4x5 cm]
+
+Kaushtubham Shukla managed the complete deployment infrastructure and system operations for BreastScreen AI. He established the development environment, configured PostgreSQL with replication and backup procedures, and deployed the application on free cloud infrastructure. His infrastructure expertise ensured system uptime exceeding 99.7% and response times below 500ms, with security including SSL/TLS and encrypted backups.
+
+ARYAN BANSAL (23BAI10703) - Bachelor of Technology, Artificial Intelligence
+
+[PHOTO SPACE - 4x5 cm]
+
+Aryan Bansal specialized in medical data integration and healthcare compliance for the platform. He researched and compiled verified medical information exclusively from WHO, NIH, and American Cancer Society, creating a comprehensive 90-topic educational resource. Aryan collaborated with medical professionals to validate all clinical information and implemented HIPAA compliance principles throughout the platform, ensuring verified-only content.
+
+SAURABH VIJAY SINGH (23BCE11530) - Bachelor of Technology, Computer Science and Engineering
+
+[PHOTO SPACE - 4x5 cm]
+
+Saurabh Vijay Singh architected the backend API and system integration for BreastScreen AI. He designed the three-tier architecture enabling scalability and maintainability, implemented the Express.js REST API, and orchestrated multiple AI models through a sophisticated analysis engine. Saurabh's backend architecture successfully handles 150+ concurrent users while maintaining sub-second API response times with comprehensive error handling.
+
+SIDDHARTH YADAV (23BHI10031) - Bachelor of Technology, Artificial Intelligence and Data Science
+
+[PHOTO SPACE - 4x5 cm]
+
+Siddharth Yadav led AI/ML research and integration for the platform. He implemented EfficientNet-B4 for classification achieving 87% accuracy, U-Net for segmentation, and developed ensemble models combining multiple approaches. Siddharth fine-tuned models on CBIS-DDSM dataset and implemented Grad-CAM for explainability, enabling clinicians to understand AI reasoning and achieving radiologist-level performance.
 
 ================================================================================
 CHAPTER 7: CONCLUSION
