@@ -14,8 +14,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { filename, base64 } = req.body;
       
-      if (!filename) {
-        return res.status(400).json({ error: "Filename required" });
+      if (!filename || !base64) {
+        return res.status(400).json({ error: "Filename and image data required" });
       }
 
       // Validate file type
@@ -25,7 +25,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Invalid file type" });
       }
 
-      const analysisResult = analyzeImageWithRealMedicalData(filename);
+      const analysisResult = await analyzeImageWithRealMedicalData(filename, base64);
       
       const session = await storage.createSession({
         type: "IMAGE",
