@@ -25,7 +25,7 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="flex items-center gap-2 text-primary font-medium bg-primary/10"
+                className="flex items-center gap-2"
               >
                 Features
               </Button>

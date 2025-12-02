@@ -14,10 +14,10 @@ export function Footer() {
           {/* Center - Quick Links */}
           <div className="flex flex-col md:flex-row gap-6">
             <Link href="/analyze/image">
-              <p className="text-sm text-primary font-medium hover:text-primary/80 transition-colors cursor-pointer">Analyse Image</p>
+              <p className="text-sm text-foreground hover:text-primary transition-colors cursor-pointer">Analyse Image</p>
             </Link>
             <Link href="/analyze/report">
-              <p className="text-sm text-primary font-medium hover:text-primary/80 transition-colors cursor-pointer">Analyse Report</p>
+              <p className="text-sm text-foreground hover:text-primary transition-colors cursor-pointer">Analyse Report</p>
             </Link>
           </div>
 
