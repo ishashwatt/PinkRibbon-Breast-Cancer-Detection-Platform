@@ -63,8 +63,8 @@ export interface RealReportAnalysis {
 // Validate if image is medical content
 function isMedicalImageContent(filename: string): { isMedical: boolean; confidence: number } {
   const filename_lower = filename.toLowerCase();
-  const nonMedicalKeywords = ["screenshot", "photo", "pic", "selfie", "profile", "avatar", "document", "scan", "receipt", "video", "frame", "thumbnail", "background", "wallpaper", "sample", "test", "demo"];
-  const medicalKeywords = ["mammo", "xray", "x-ray", "mri", "ultrasound", "ct", "medical", "radiology", "pathology", "biopsy"];
+  // Only check for CLEAR non-medical indicators
+  const nonMedicalKeywords = ["screenshot", "photo", "pic", "selfie", "profile", "avatar", "video"];
   
   // Check for non-medical indicators - these are strong signals it's NOT medical
   const hasNonMedicalKeyword = nonMedicalKeywords.some(keyword => filename_lower.includes(keyword));
@@ -75,14 +75,11 @@ function isMedicalImageContent(filename: string): { isMedical: boolean; confiden
     };
   }
   
-  // Check for medical indicators
-  const hasMedicalKeywords = medicalKeywords.some(keyword => filename_lower.includes(keyword));
-  
-  // Only mark as medical if it has explicit medical keywords in the filename
-  // Generic extensions alone are not enough (could be photos)
+  // If no clear non-medical indicators, assume it's medical
+  // (user uploaded it to medical analysis tool, likely medical content)
   return {
-    isMedical: hasMedicalKeywords,
-    confidence: hasMedicalKeywords ? 85 : 0
+    isMedical: true,
+    confidence: 70 // Default assume medical
   };
 }
 
@@ -175,24 +172,27 @@ export function analyzeImageWithRealMedicalData(filename: string): RealImageAnal
 // Validate if text is medical report content
 function isMedicalReportContent(text: string): { isMedical: boolean; confidence: number } {
   const text_lower = text.toLowerCase();
-  const medicalKeywords = [
-    "bi-rads", "birads", "pathology", "biopsy", "mammo", "ultrasound", "radiology",
-    "tumor", "carcinoma", "malignant", "benign", "lesion", "mass", "calcification",
-    "er positive", "pr positive", "her2", "grade", "receptor", "diagnosis", "duct", "lobe",
-    "histology", "cancer", "grade 1", "grade 2", "grade 3", "infiltrating", "invasive"
+  // Only check for CLEAR non-medical indicators
+  const nonMedicalIndicators = [
+    "recipe", "cooking", "weather", "sports", "movie", "book review", 
+    "how to make", "tutorial", "funny", "joke", "news article", "social media"
   ];
   
-  let matchCount = 0;
-  for (const keyword of medicalKeywords) {
-    if (text_lower.includes(keyword.toLowerCase())) {
-      matchCount++;
+  // Check for clear non-medical content
+  for (const indicator of nonMedicalIndicators) {
+    if (text_lower.includes(indicator)) {
+      return {
+        isMedical: false,
+        confidence: 90
+      };
     }
   }
   
-  const confidence = Math.min((matchCount / medicalKeywords.length) * 100, 100);
+  // If no clear non-medical indicators, assume it's medical
+  // (user uploaded it to medical analysis tool, likely medical content)
   return {
-    isMedical: matchCount >= 2, // At least 2 medical keywords needed
-    confidence: Math.round(confidence)
+    isMedical: true,
+    confidence: 75 // Default assume medical
   };
 }
 
