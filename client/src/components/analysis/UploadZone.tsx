@@ -75,7 +75,7 @@ export function UploadZone({
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
         onDrop={handleDrop}
-        className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
+        className={`border rounded-lg p-6 text-center transition-colors ${
           dragActive
             ? "border-primary bg-primary/5"
             : "border-slate-300 dark:border-slate-700"
@@ -102,9 +102,6 @@ export function UploadZone({
                 size="sm"
               >
                 Clear
-              </Button>
-              <Button size="sm" disabled>
-                Analyze (Coming Soon)
               </Button>
             </div>
           </div>

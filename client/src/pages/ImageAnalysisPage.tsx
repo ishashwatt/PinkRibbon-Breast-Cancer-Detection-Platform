@@ -73,7 +73,7 @@ export default function ImageAnalysisPage() {
                   <Button 
                     onClick={handleAnalyze}
                     disabled={analyzeImageMutation.isPending}
-                    className="w-full bg-primary hover:bg-primary/90"
+                    className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900"
                   >
                     {analyzeImageMutation.isPending ? (
                       <>
