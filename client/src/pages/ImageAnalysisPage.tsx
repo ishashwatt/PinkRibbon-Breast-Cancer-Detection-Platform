@@ -68,7 +68,7 @@ export default function ImageAnalysisPage() {
             <CardContent className="space-y-6">
               <UploadZone onFileSelect={handleFileSelect} />
               {selectedFile && (
-                <div className="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+                <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
                   <p className="text-sm font-medium mb-2">Selected: {selectedFile.name}</p>
                   <Button 
                     onClick={handleAnalyze}

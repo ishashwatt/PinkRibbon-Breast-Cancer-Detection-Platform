@@ -97,6 +97,7 @@ export function UploadZone({
                 onClick={() => {
                   setSelectedFile(null);
                   setError("");
+                  onFileSelect(null as any);
                 }}
                 variant="outline"
                 size="sm"
@@ -129,6 +130,7 @@ export function UploadZone({
                 type="button" 
                 onClick={() => fileInputRef.current?.click()}
                 data-testid="button-select-file"
+                className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900"
               >
                 Select File
               </Button>
