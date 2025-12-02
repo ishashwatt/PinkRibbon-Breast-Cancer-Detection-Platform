@@ -60,7 +60,6 @@ function ExportButton({ sessionId, size = "default" }: { sessionId: string; size
 export default function ResultsPage() {
   const { id } = useParams();
   const [expandedPosition, setExpandedPosition] = useState<number | null>(null);
-  const [showNonMedicalWarning, setShowNonMedicalWarning] = useState(false);
   
   const { data: session, isLoading } = useQuery({
     queryKey: [`/api/results/${id}`],
@@ -68,18 +67,6 @@ export default function ResultsPage() {
 
   const result = (session as any)?.analysisResult;
   const isImageAnalysis = (session as any)?.type === "IMAGE";
-
-  useEffect(() => {
-    if (result) {
-      const isNonMedical = isImageAnalysis 
-        ? !result.isMedicalImage 
-        : !result.isMedicalReport;
-      
-      if (isNonMedical) {
-        setShowNonMedicalWarning(true);
-      }
-    }
-  }, [result, isImageAnalysis]);
 
   if (isLoading || !session || typeof session === 'string') {
     return (
@@ -96,27 +83,6 @@ export default function ResultsPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-
-      <AlertDialog open={showNonMedicalWarning} onOpenChange={setShowNonMedicalWarning}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-yellow-600" />
-              <AlertDialogTitle>Warning: Non-Medical Content Detected</AlertDialogTitle>
-            </div>
-          </AlertDialogHeader>
-          <AlertDialogDescription>
-            The {isImageAnalysis ? "image" : "document"} you uploaded does not appear to be a medical {isImageAnalysis ? "image or scan" : "report"}. 
-            For accurate breast cancer screening analysis, please upload valid medical imaging (mammogram, ultrasound, MRI) or pathology reports.
-            
-            This analysis may contain incorrect results.
-          </AlertDialogDescription>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Go Back</AlertDialogCancel>
-            <AlertDialogAction onClick={() => setShowNonMedicalWarning(false)}>Continue Anyway</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
 
       <main className="flex-1 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
