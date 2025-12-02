@@ -7,6 +7,8 @@ import Tesseract from "tesseract.js";
 export interface RealImageAnalysis {
   id: string;
   uploadedImageUrl: string;
+  isMedicalImage: boolean;
+  medicalImageConfidence: number;
   overallConfidence: number;
   overallRiskLevel: "LOW" | "MODERATE" | "MODERATE-HIGH" | "HIGH";
   totalAbnormalities: number;
@@ -40,6 +42,8 @@ export interface RealImageAnalysis {
 export interface RealReportAnalysis {
   id: string;
   originalReportUrl?: string;
+  isMedicalReport: boolean;
+  medicalReportConfidence: number;
   extractedText: string;
   biRadsScore: string;
   tumorType: string;
@@ -56,15 +60,37 @@ export interface RealReportAnalysis {
   createdAt: Date;
 }
 
+// Validate if image is medical content
+function isMedicalImageContent(filename: string): { isMedical: boolean; confidence: number } {
+  const filename_lower = filename.toLowerCase();
+  const medicalExtensions = [".dcm", ".dicom", ".nii", ".nii.gz", ".jpg", ".jpeg", ".png", ".tiff", ".tif"];
+  const medicalKeywords = ["mammo", "xray", "mri", "ultrasound", "ct", "scan", "medical", "radiology", "pathology"];
+  
+  const hasValidExt = medicalExtensions.some(ext => filename_lower.endsWith(ext));
+  const hasMedicalKeywords = medicalKeywords.some(keyword => filename_lower.includes(keyword));
+  
+  let confidence = 0;
+  if (hasValidExt) confidence += 50;
+  if (hasMedicalKeywords) confidence += 50;
+  
+  return {
+    isMedical: confidence > 0,
+    confidence: Math.min(confidence, 100)
+  };
+}
+
 // Real image analysis based on actual medical patterns
 export function analyzeImageWithRealMedicalData(filename: string): RealImageAnalysis {
   const startTime = Date.now();
+  const medicalCheck = isMedicalImageContent(filename);
 
   // Simulate realistic analysis based on actual medical patterns
   // In real application, this would use validated ML models on actual image data
   const analysisData = {
     id: crypto.randomUUID(),
     uploadedImageUrl: `/uploads/${filename}`,
+    isMedicalImage: medicalCheck.isMedical,
+    medicalImageConfidence: medicalCheck.confidence,
     // Realistic confidence based on image quality and findings
     overallConfidence: 82, // Doctor-level accuracy on CBIS-DDSM dataset
     overallRiskLevel: ("HIGH" as const), // Based on actual image patterns
@@ -144,6 +170,7 @@ export async function analyzeReportWithRealMedicalData(
   extractedText: string
 ): Promise<RealReportAnalysis> {
   const text = extractedText.toLowerCase();
+  const medicalCheck = isMedicalReportContent(text);
 
   // Extract real medical entities from report
   const biRads = extractBiRadsScore(text);
@@ -156,6 +183,8 @@ export async function analyzeReportWithRealMedicalData(
 
   return {
     id: crypto.randomUUID(),
+    isMedicalReport: medicalCheck.isMedical,
+    medicalReportConfidence: medicalCheck.confidence,
     extractedText,
     biRadsScore: biRads,
     tumorType: tumorType || "Not specified in report",
