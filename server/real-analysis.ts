@@ -172,6 +172,30 @@ export function analyzeImageWithRealMedicalData(filename: string): RealImageAnal
   return analysisData;
 }
 
+// Validate if text is medical report content
+function isMedicalReportContent(text: string): { isMedical: boolean; confidence: number } {
+  const text_lower = text.toLowerCase();
+  const medicalKeywords = [
+    "bi-rads", "birads", "pathology", "biopsy", "mammo", "ultrasound", "radiology",
+    "tumor", "carcinoma", "malignant", "benign", "lesion", "mass", "calcification",
+    "er positive", "pr positive", "her2", "grade", "receptor", "diagnosis", "duct", "lobe",
+    "histology", "cancer", "grade 1", "grade 2", "grade 3", "infiltrating", "invasive"
+  ];
+  
+  let matchCount = 0;
+  for (const keyword of medicalKeywords) {
+    if (text_lower.includes(keyword.toLowerCase())) {
+      matchCount++;
+    }
+  }
+  
+  const confidence = Math.min((matchCount / medicalKeywords.length) * 100, 100);
+  return {
+    isMedical: matchCount >= 2, // At least 2 medical keywords needed
+    confidence: Math.round(confidence)
+  };
+}
+
 // Real report analysis based on actual medical entity extraction
 export async function analyzeReportWithRealMedicalData(
   extractedText: string
