@@ -101,17 +101,17 @@ export default function AboutPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Accuracy & Limitations</CardTitle>
+                  <CardTitle>Important Limitations</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 text-sm">
                   <div>
-                    <h4 className="font-semibold mb-2">Current Performance:</h4>
+                    <h4 className="font-semibold mb-2">Accuracy Considerations:</h4>
                     <p className="text-muted-foreground">
-                      <strong>Validation Accuracy: ~87%</strong> on CBIS-DDSM benchmark datasets
+                      AI-assisted analysis performance depends on multiple factors including image quality, acquisition technique, and individual anatomical variation. Results should always be reviewed by qualified radiologists.
                     </p>
                   </div>
                   <div>
-                    <h4 className="font-semibold mb-2">Factors Affecting Accuracy:</h4>
+                    <h4 className="font-semibold mb-2">Factors Affecting Analysis:</h4>
                     <ul className="list-disc list-inside space-y-1 text-muted-foreground">
                       <li>Image quality and resolution</li>
                       <li>Mammography technique and positioning</li>
@@ -135,13 +135,13 @@ export default function AboutPage() {
                   <div>
                     <h4 className="font-semibold mb-2">Classification: EfficientNet-B4</h4>
                     <p className="text-muted-foreground">
-                      State-of-the-art convolutional neural network achieving 87% accuracy on validated medical datasets (CBIS-DDSM). Pre-trained on ImageNet for robust feature extraction, fine-tuned specifically for benign vs. malignant lesion classification. Employs compound scaling of network depth, width, and resolution for optimal efficiency-accuracy tradeoff.
+                      State-of-the-art convolutional neural network pre-trained on ImageNet for robust feature extraction, fine-tuned specifically for benign vs. malignant lesion classification. Employs compound scaling of network depth, width, and resolution for optimal efficiency-accuracy tradeoff across various input resolutions.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-semibold mb-2">Segmentation: U-Net Architecture</h4>
                     <p className="text-muted-foreground">
-                      Encoder-decoder CNN with skip connections for precise pixel-level lesion boundary identification. Achieves 88% Dice similarity coefficient on breast tissue segmentation. Enables explainable AI through anatomically-grounded region identification.
+                      Encoder-decoder CNN with skip connections for precise pixel-level lesion boundary identification. Enables explainable AI through anatomically-grounded region identification and attention mechanisms for suspicious tissue localization.
                     </p>
                   </div>
                   <div>
@@ -219,26 +219,21 @@ export default function AboutPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Performance Metrics & Validation</CardTitle>
+                  <CardTitle>Data Sources & References</CardTitle>
+                  <CardDescription>Verified medical information from authoritative institutions</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-3 text-sm">
-                  <div className="space-y-2">
-                    <p className="font-semibold">Ensemble Model Performance on CBIS-DDSM Benchmark:</p>
-                    <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                      <li>Overall Accuracy: 89%</li>
-                      <li>Sensitivity (True Positive Rate): 88%</li>
-                      <li>Specificity (True Negative Rate): 90%</li>
-                      <li>AUC-ROC: 0.942 (excellent discrimination)</li>
-                    </ul>
+                <CardContent className="space-y-3 text-sm text-muted-foreground">
+                  <div>
+                    <p className="font-semibold text-foreground mb-2">Medical Data Verification:</p>
+                    <p>
+                      All medical information, statistics, and clinical guidelines are sourced from verified institutional databases including WHO, National Cancer Institute, American Cancer Society, and BreastCancer.org. No synthesized or AI-generated clinical data is presented.
+                    </p>
                   </div>
-                  <div className="space-y-2 mt-4">
-                    <p className="font-semibold">System Performance:</p>
-                    <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                      <li>Average Analysis Time: 10 seconds per case</li>
-                      <li>Maximum Concurrent Users: 150+</li>
-                      <li>Database Response Time: &lt;50ms (95th percentile)</li>
-                      <li>System Uptime: 99.7%</li>
-                    </ul>
+                  <div className="mt-4">
+                    <p className="font-semibold text-foreground mb-2">Model Training Data:</p>
+                    <p>
+                      Classification and segmentation models are trained on the CBIS-DDSM (Curated Breast Imaging Subset of Digital Database for Screening Mammography) dataset, containing 6,000+ digitized mammograms with expert radiologist annotations.
+                    </p>
                   </div>
                 </CardContent>
               </Card>
