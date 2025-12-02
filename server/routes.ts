@@ -121,7 +121,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Analysis not found" });
       }
 
-      const pdfBuffer = generateAnalysisPDF(session.analysisResult, session.type);
+      const pdfBuffer = await generateAnalysisPDF(session.analysisResult, session.type);
 
       res.setHeader("Content-Type", "application/pdf");
       res.setHeader("Content-Disposition", `attachment; filename="analysis-${id}.pdf"`);
