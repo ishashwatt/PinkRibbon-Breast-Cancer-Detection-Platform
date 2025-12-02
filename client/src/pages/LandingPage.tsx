@@ -64,7 +64,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-8">Choose Your Analysis Mode</h2>
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="hover-elevate">
+            <Card>
               <CardHeader>
                 <Zap className="w-8 h-8 text-primary mb-2" />
                 <CardTitle>Image Analysis</CardTitle>
@@ -90,14 +90,14 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/image" className="w-full">
-                  <Button className="w-full hover:bg-primary/90 pt-[0px] pb-[0px] mt-[6px] mb-[6px] bg-[black]">
+                  <Button className="w-full pt-[0px] pb-[0px] mt-[6px] mb-[6px] bg-[black]">
                     Get Started
                   </Button>
                 </Link>
               </CardContent>
             </Card>
 
-            <Card className="hover-elevate">
+            <Card>
               <CardHeader>
                 <FileText className="w-8 h-8 text-accent mb-2" />
                 <CardTitle>Report Analysis</CardTitle>
@@ -123,7 +123,7 @@ export default function LandingPage() {
                   </li>
                 </ul>
                 <Link href="/analyze/report" className="w-full">
-                  <Button className="w-full hover:bg-accent/90 pt-[0px] pb-[0px] mt-[6px] mb-[6px] bg-[black]">
+                  <Button className="w-full pt-[0px] pb-[0px] mt-[6px] mb-[6px] bg-[black]">
                     Get Started
                   </Button>
                 </Link>
@@ -136,7 +136,7 @@ export default function LandingPage() {
       {/* Why Choose Us */}
       <section className="py-16 bg-slate-50/50 dark:bg-slate-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-8">Why BreastScreen AI?</h2>
+          <h2 className="text-3xl font-bold text-center mb-8">Why Pink Ribbon?</h2>
           <div className="grid md:grid-cols-3 gap-8">
             <Feature icon={<Heart className="w-8 h-8 text-primary" />} title="Always Free" description="No hidden fees. No subscriptions. Completely free forever." />
             <Feature icon={<Zap className="w-8 h-8 text-primary" />} title="Doctor-Level Accuracy" description="87% accuracy on validated medical datasets (CBIS-DDSM)." />

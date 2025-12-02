@@ -15,7 +15,6 @@ export function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="hover-elevate flex items-center gap-2">
-            <Heart className="w-6 h-6 text-primary fill-primary" />
             <span className="font-bold text-foreground text-[19px]">Pink Ribbon</span>
           </Link>
 
@@ -26,7 +25,7 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 text-primary font-medium"
               >
                 Features
               </Button>
