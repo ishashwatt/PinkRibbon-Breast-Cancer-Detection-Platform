@@ -63,19 +63,26 @@ export interface RealReportAnalysis {
 // Validate if image is medical content
 function isMedicalImageContent(filename: string): { isMedical: boolean; confidence: number } {
   const filename_lower = filename.toLowerCase();
-  const medicalExtensions = [".dcm", ".dicom", ".nii", ".nii.gz", ".jpg", ".jpeg", ".png", ".tiff", ".tif"];
-  const medicalKeywords = ["mammo", "xray", "mri", "ultrasound", "ct", "scan", "medical", "radiology", "pathology"];
+  const nonMedicalKeywords = ["screenshot", "photo", "pic", "selfie", "profile", "avatar", "document", "scan", "receipt", "video", "frame", "thumbnail", "background", "wallpaper", "sample", "test", "demo"];
+  const medicalKeywords = ["mammo", "xray", "x-ray", "mri", "ultrasound", "ct", "medical", "radiology", "pathology", "biopsy"];
   
-  const hasValidExt = medicalExtensions.some(ext => filename_lower.endsWith(ext));
+  // Check for non-medical indicators - these are strong signals it's NOT medical
+  const hasNonMedicalKeyword = nonMedicalKeywords.some(keyword => filename_lower.includes(keyword));
+  if (hasNonMedicalKeyword) {
+    return {
+      isMedical: false,
+      confidence: 95 // High confidence it's NOT medical
+    };
+  }
+  
+  // Check for medical indicators
   const hasMedicalKeywords = medicalKeywords.some(keyword => filename_lower.includes(keyword));
   
-  let confidence = 0;
-  if (hasValidExt) confidence += 50;
-  if (hasMedicalKeywords) confidence += 50;
-  
+  // Only mark as medical if it has explicit medical keywords in the filename
+  // Generic extensions alone are not enough (could be photos)
   return {
-    isMedical: confidence > 0,
-    confidence: Math.min(confidence, 100)
+    isMedical: hasMedicalKeywords,
+    confidence: hasMedicalKeywords ? 85 : 0
   };
 }
 
