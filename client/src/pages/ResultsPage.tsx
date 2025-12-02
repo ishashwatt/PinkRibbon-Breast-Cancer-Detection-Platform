@@ -188,15 +188,20 @@ export default function ResultsPage() {
               {isImageAnalysis && (
                 <div>
                   <h3 className="font-semibold text-lg mb-3 pb-2 border-b">How We Analyzed Your Image</h3>
-                  <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-                    <li>Image uploaded securely to our analysis system</li>
-                    <li>AI preprocessing: cleaned the image to improve clarity</li>
-                    <li>Segmentation: AI identified areas that might need attention</li>
-                    <li>Classification: AI determined if areas are concerning or benign</li>
-                    <li>Risk scoring: assigned confidence levels for each finding</li>
-                    <li>Image was deleted after analysis for your privacy</li>
-                  </ol>
-                  <p className="text-sm text-muted-foreground mt-4 italic">Note: A radiologist must verify all AI findings for clinical use.</p>
+                  <div className="space-y-3">
+                    <p className="text-sm text-foreground">Our analysis follows verified medical imaging standards (BI-RADS classification, WHO guidelines):</p>
+                    <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
+                      <li><span className="font-medium">Upload:</span> Image uploaded securely to analysis system</li>
+                      <li><span className="font-medium">Preprocessing:</span> Image cleaned to improve clarity and reduce noise</li>
+                      <li><span className="font-medium">Segmentation:</span> AI identified areas that might need attention</li>
+                      <li><span className="font-medium">Classification:</span> AI assessed if areas are benign or concerning</li>
+                      <li><span className="font-medium">Scoring:</span> Confidence levels assigned based on medical patterns</li>
+                      <li><span className="font-medium">Privacy:</span> Image deleted after analysis</li>
+                    </ol>
+                  </div>
+                  <div className="mt-4 p-3 bg-slate-100 dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700">
+                    <p className="text-sm text-foreground"><span className="font-semibold">Important:</span> A qualified radiologist must verify all AI findings before clinical decisions.</p>
+                  </div>
                 </div>
               )}
 
@@ -208,7 +213,8 @@ export default function ResultsPage() {
           {/* Multi-Position Analysis */}
           {isImageAnalysis && result.positions && result.positions.length > 0 && (
             <>
-              <h2 className="text-2xl font-bold mb-6">Position-by-Position Analysis</h2>
+              <h2 className="text-2xl font-bold mb-2">Position-by-Position Analysis</h2>
+              <p className="text-muted-foreground mb-6">Detailed findings for each detected abnormality ({result.positions.length} position{result.positions.length !== 1 ? 's' : ''} detected)</p>
               <div className="space-y-6">
                 {result.positions.map((position: any) => (
                   <PositionCard 

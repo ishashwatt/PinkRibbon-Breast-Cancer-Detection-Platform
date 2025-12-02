@@ -12,15 +12,19 @@ export function PositionCard({ position, expanded, onToggle }: PositionCardProps
     <Card className="cursor-pointer hover-elevate" onClick={onToggle} data-testid={`card-position-${position.id}`}>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <div>
-            <CardTitle className="text-lg">
-              Position {position.position}: {position.location}
+          <div className="flex-1">
+            <CardTitle className="text-xl font-bold mb-2">
+              Position {position.position}
             </CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">
-              Risk Level: <span className="font-semibold text-destructive">{position.riskLevel}</span>
-              {" • "}
-              Confidence: <span className="font-semibold">{position.confidence}%</span>
-            </p>
+            <p className="text-sm text-muted-foreground mb-1">{position.location}</p>
+            <div className="flex gap-4 flex-wrap">
+              <span className="text-sm">
+                Risk Level: <span className="font-bold text-foreground">{position.riskLevel}</span>
+              </span>
+              <span className="text-sm">
+                Confidence: <span className="font-bold text-foreground">{position.confidence}%</span>
+              </span>
+            </div>
           </div>
           {expanded ? (
             <ChevronUp className="w-5 h-5 text-muted-foreground" />
@@ -32,9 +36,12 @@ export function PositionCard({ position, expanded, onToggle }: PositionCardProps
 
       {expanded && (
         <CardContent className="space-y-4">
-          {/* Main Image Placeholder */}
-          <div className="bg-slate-100 dark:bg-slate-800 rounded-lg h-48 flex items-center justify-center">
-            <p className="text-muted-foreground text-sm">[Position Image - Mammogram/Scan]</p>
+          {/* Main Image Placeholder - Will display actual marked image */}
+          <div className="bg-slate-100 dark:bg-slate-800 rounded-lg h-64 flex items-center justify-center border border-dashed border-slate-400 dark:border-slate-600">
+            <div className="text-center">
+              <p className="text-muted-foreground text-sm mb-2">[Position {position.position} Image - Showing marked location]</p>
+              <p className="text-xs text-slate-500">Size: {position.size} • Type: {position.tumorType}</p>
+            </div>
           </div>
 
           {/* Tumor Details */}
