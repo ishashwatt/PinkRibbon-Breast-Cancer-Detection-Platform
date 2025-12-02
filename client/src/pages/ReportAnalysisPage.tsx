@@ -22,10 +22,16 @@ export default function ReportAnalysisPage() {
   const analyzeReportMutation = useMutation({
     mutationFn: async (data: { filename: string; text: string }) => {
       const res = await apiRequest("POST", "/api/analyze-report", data);
+      if (!res.ok) throw new Error("Analysis failed");
       return res.json();
     },
     onSuccess: (data) => {
-      navigate(`/results/${data.id}`);
+      if (data?.id) {
+        navigate(`/results/${data.id}`);
+      }
+    },
+    onError: (error) => {
+      console.error("Report analysis error:", error);
     },
   });
 
@@ -85,12 +91,12 @@ export default function ReportAnalysisPage() {
                     acceptedFormats=".pdf,.jpg,.jpeg,.png"
                   />
                   {selectedFile && (
-                    <div className="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-lg">
+                    <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
                       <p className="text-sm font-medium mb-2">Selected: {selectedFile.name}</p>
                       <Button 
                         onClick={handleAnalyzeFile}
                         disabled={analyzeReportMutation.isPending}
-                        className="w-full bg-accent hover:bg-accent/90"
+                        className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900"
                       >
                         {analyzeReportMutation.isPending ? (
                           <>
@@ -109,23 +115,17 @@ export default function ReportAnalysisPage() {
                 <TabsContent value="text" className="mt-6">
                   <div className="space-y-4">
                     <Textarea
-                      placeholder="Paste your medical report text here... Example:
-
-BI-RADS 4A
-Grade: Moderate
-Size: 12mm
-Estrogen Receptor: Positive
-Progesterone Receptor: Positive
-HER2: Negative"
-                      className="min-h-80 font-mono text-sm"
+                      placeholder="Paste your medical report text here... Example:&#10;&#10;BI-RADS 4A&#10;Grade: Moderate&#10;Size: 12mm&#10;Estrogen Receptor: Positive&#10;Progesterone Receptor: Positive&#10;HER2: Negative"
+                      className="min-h-80 font-mono text-sm text-foreground placeholder:text-muted-foreground"
                       value={reportText}
                       onChange={(e) => setReportText(e.target.value)}
+                      data-testid="textarea-report-text"
                     />
                     <div className="flex gap-2">
                       <Button 
                         onClick={handleAnalyzeText}
                         disabled={analyzeReportMutation.isPending || !reportText.trim()}
-                        className="flex-1 bg-accent hover:bg-accent/90"
+                        className="flex-1 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900"
                       >
                         {analyzeReportMutation.isPending ? (
                           <>
