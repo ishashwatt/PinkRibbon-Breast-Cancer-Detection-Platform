@@ -21,6 +21,8 @@ export const analysisPositionSchema = z.object({
 export const imageAnalysisResultSchema = z.object({
   id: z.string(),
   uploadedImageUrl: z.string(),
+  isMedicalImage: z.boolean(),
+  medicalImageConfidence: z.number().min(0).max(100),
   overallConfidence: z.number().min(0).max(100),
   overallRiskLevel: z.enum(["LOW", "MODERATE", "MODERATE-HIGH", "HIGH"]),
   totalAbnormalities: z.number(),
@@ -38,6 +40,8 @@ export const imageAnalysisResultSchema = z.object({
 export const reportAnalysisResultSchema = z.object({
   id: z.string(),
   originalReportUrl: z.string().optional(),
+  isMedicalReport: z.boolean(),
+  medicalReportConfidence: z.number().min(0).max(100),
   extractedText: z.string(),
   biRadsScore: z.string(),
   tumorType: z.string(),

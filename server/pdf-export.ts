@@ -63,6 +63,12 @@ export function generateAnalysisPDF(
   if (type === "IMAGE") {
     const imageResult = analysis as ImageAnalysisResult;
 
+    // Medical Content Validation
+    if (!imageResult.isMedicalImage) {
+      doc.fontSize(11).font("Helvetica-Bold").fillColor("red").text("⚠️  WARNING: This image may not be a medical image (Confidence: " + imageResult.medicalImageConfidence + "%)");
+      doc.fillColor("black").moveDown(1);
+    }
+
     // Executive Summary
     doc.fontSize(14).font("Helvetica-Bold").text("Executive Summary");
     doc.fontSize(10).font("Helvetica").text(imageResult.executiveSummary, {
@@ -113,6 +119,12 @@ export function generateAnalysisPDF(
     });
   } else {
     const reportResult = analysis as ReportAnalysisResult;
+
+    // Medical Content Validation
+    if (!reportResult.isMedicalReport) {
+      doc.fontSize(11).font("Helvetica-Bold").fillColor("red").text("⚠️  WARNING: This report may not be a medical report (Confidence: " + reportResult.medicalReportConfidence + "%)");
+      doc.fillColor("black").moveDown(1);
+    }
 
     // Report Analysis
     doc.fontSize(12).font("Helvetica-Bold").text("Report Analysis Results");
