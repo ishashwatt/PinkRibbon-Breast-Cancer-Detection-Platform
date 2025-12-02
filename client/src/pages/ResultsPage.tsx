@@ -40,7 +40,7 @@ function ExportButton({ sessionId, size = "default" }: { sessionId: string; size
   });
 
   return (
-    <Button size={size} onClick={() => exportMutation.mutate()} disabled={exportMutation.isPending}>
+    <Button size={size} onClick={() => exportMutation.mutate()} disabled={exportMutation.isPending} className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900">
       <Download className="w-4 h-4 mr-2" />
       {exportMutation.isPending ? "Exporting..." : "Download PDF"}
     </Button>
@@ -94,14 +94,8 @@ export default function ResultsPage() {
           {/* Overall Summary Section */}
           <Card className="mb-8">
             <CardHeader>
-              <div className="flex items-center justify-between cursor-pointer hover-elevate">
-                <div className="flex items-center gap-2">
-                  <CardTitle>📋 Analysis Summary</CardTitle>
-                </div>
-                <div className="flex gap-2">
-                  <Button variant="ghost" size="sm" disabled>Expand</Button>
-                  <Button variant="ghost" size="sm" disabled>Collapse</Button>
-                </div>
+              <div className="flex items-center gap-2">
+                <CardTitle>Analysis Summary</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -167,13 +161,23 @@ export default function ResultsPage() {
                 </p>
 
                 {isImageAnalysis && result.positions && (
-                  <div className="space-y-3">
-                    <h4 className="font-semibold mb-3">Position Details:</h4>
+                  <div className="space-y-6">
+                    <h4 className="font-semibold text-base mb-4">Position Details:</h4>
                     {result.positions.map((pos: any, idx: number) => (
-                      <div key={idx} className="text-sm border-l-4 border-primary pl-4">
-                        <p className="font-medium mb-1">Position {pos.position} - {pos.riskLevel}</p>
-                        <p className="text-muted-foreground mb-2">{pos.location}</p>
-                        <p className="text-muted-foreground">{pos.clinicalSignificance}</p>
+                      <div key={idx} className="text-sm border-l-4 border-slate-300 dark:border-slate-700 pl-4">
+                        <p className="font-semibold text-foreground mb-2">Position {pos.position} • Risk: {pos.riskLevel}</p>
+                        <p className="text-muted-foreground mb-3">{pos.location}</p>
+                        <p className="text-sm text-foreground leading-relaxed mb-3">{pos.clinicalSignificance}</p>
+                        <div className="space-y-2">
+                          <div className="flex gap-2">
+                            <span className="font-medium text-slate-600 dark:text-slate-400 min-w-fit">What it means:</span>
+                            <p className="text-muted-foreground">{pos.clinicalSignificance}</p>
+                          </div>
+                          <div className="flex gap-2">
+                            <span className="font-medium text-slate-600 dark:text-slate-400 min-w-fit">Recommendation:</span>
+                            <p className="text-muted-foreground">{pos.recommendations || "Consult with a radiologist"}</p>
+                          </div>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -183,8 +187,16 @@ export default function ResultsPage() {
               {/* Methodology */}
               {isImageAnalysis && (
                 <div>
-                  <h3 className="font-semibold text-lg mb-3 pb-2 border-b">ANALYSIS METHODOLOGY</h3>
-                  <p className="text-sm text-muted-foreground">{result.methodology}</p>
+                  <h3 className="font-semibold text-lg mb-3 pb-2 border-b">How We Analyzed Your Image</h3>
+                  <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
+                    <li>Image uploaded securely to our analysis system</li>
+                    <li>AI preprocessing: cleaned the image to improve clarity</li>
+                    <li>Segmentation: AI identified areas that might need attention</li>
+                    <li>Classification: AI determined if areas are concerning or benign</li>
+                    <li>Risk scoring: assigned confidence levels for each finding</li>
+                    <li>Image was deleted after analysis for your privacy</li>
+                  </ol>
+                  <p className="text-sm text-muted-foreground mt-4 italic">Note: A radiologist must verify all AI findings for clinical use.</p>
                 </div>
               )}
 
@@ -212,42 +224,36 @@ export default function ResultsPage() {
           )}
 
           {/* Combined View */}
-          <Card className="mt-8">
-            <CardHeader>
-              <CardTitle>Combined View - All Positions</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="bg-slate-100 dark:bg-slate-800 rounded-lg h-96 flex items-center justify-center">
-                <p className="text-muted-foreground">[Combined image with all 4 positions highlighted]</p>
-              </div>
-              <div className="space-y-2">
-                <p className="font-semibold text-sm">Legend:</p>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500" />
-                    <span>Position 1 (High Risk)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-orange-500" />
-                    <span>Position 2 (Moderate)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                    <span>Position 3 (Mod-High)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
-                    <span>Position 4 (Moderate)</span>
+          {isImageAnalysis && result.positions && result.positions.length > 0 && (
+            <Card className="mt-8">
+              <CardHeader>
+                <CardTitle>Combined View - All Findings Summary</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="bg-slate-100 dark:bg-slate-800 rounded-lg h-96 flex items-center justify-center">
+                  <p className="text-muted-foreground">[Combined image showing all {result.positions.length} detected positions]</p>
+                </div>
+                <div className="space-y-3">
+                  <p className="font-semibold text-sm">Detected Findings:</p>
+                  <div className="space-y-2">
+                    {result.positions.map((pos: any, idx: number) => (
+                      <div key={idx} className="flex items-start gap-2 p-3 bg-slate-50 dark:bg-slate-900/50 rounded border border-slate-200 dark:border-slate-800">
+                        <div className={`w-3 h-3 rounded-full flex-shrink-0 mt-1 ${
+                          pos.riskLevel === 'HIGH' ? 'bg-red-500' : 
+                          pos.riskLevel === 'MODERATE-HIGH' ? 'bg-orange-500' : 
+                          pos.riskLevel === 'MODERATE' ? 'bg-yellow-500' : 'bg-green-500'
+                        }`} />
+                        <div className="text-sm flex-1">
+                          <p className="font-medium text-foreground">Position {pos.position} ({pos.riskLevel})</p>
+                          <p className="text-muted-foreground text-xs">{pos.location}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" disabled>Show All</Button>
-                <Button variant="outline" size="sm" disabled>Show Original</Button>
-                <Button variant="outline" size="sm" disabled>Show Overlay</Button>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </main>
 

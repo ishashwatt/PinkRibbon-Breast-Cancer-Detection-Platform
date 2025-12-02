@@ -67,10 +67,10 @@ export function PositionCard({ position, expanded, onToggle }: PositionCardProps
 
           {/* Characteristics */}
           <div>
-            <p className="text-sm text-muted-foreground mb-2">Characteristics</p>
+            <p className="text-sm font-semibold text-foreground mb-2">What was detected:</p>
             <div className="flex flex-wrap gap-2">
-              {position.characteristics.map((char: string, idx: number) => (
-                <span key={idx} className="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">
+              {position.characteristics && position.characteristics.map((char: string, idx: number) => (
+                <span key={idx} className="px-3 py-1 bg-slate-100 dark:bg-slate-900 text-foreground text-sm rounded-md border border-slate-300 dark:border-slate-700">
                   {char}
                 </span>
               ))}
@@ -79,14 +79,15 @@ export function PositionCard({ position, expanded, onToggle }: PositionCardProps
 
           {/* Clinical Significance */}
           <div>
-            <p className="text-sm text-muted-foreground mb-2">Clinical Significance</p>
-            <p className="text-sm leading-relaxed">{position.clinicalSignificance}</p>
+            <p className="text-sm font-semibold text-foreground mb-2">Why This Matters</p>
+            <p className="text-sm leading-relaxed text-foreground mb-3">{position.clinicalSignificance}</p>
+            <p className="text-sm text-muted-foreground">This finding has been identified by AI analysis. Your radiologist will confirm whether this needs further attention or follow-up imaging.</p>
           </div>
 
           {/* Recommendations */}
-          <div className="bg-accent/10 p-4 rounded-lg border border-accent/20">
-            <p className="text-sm font-semibold text-accent mb-2">Recommendations</p>
-            <p className="text-sm text-muted-foreground">{position.recommendations}</p>
+          <div className="bg-slate-100 dark:bg-slate-900 p-4 rounded-lg border border-slate-300 dark:border-slate-700">
+            <p className="text-sm font-semibold text-foreground mb-2">Next Steps</p>
+            <p className="text-sm text-foreground">{position.recommendations || "Discuss with a qualified radiologist or breast health specialist who can evaluate this finding in detail."}</p>
           </div>
         </CardContent>
       )}
