@@ -12,26 +12,36 @@ import { UploadZone } from "@/components/analysis/UploadZone";
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
 import { FileText, AlertCircle, Loader2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ReportAnalysisPage() {
   const [, navigate] = useLocation();
   const [activeTab, setActiveTab] = useState("file");
   const [reportText, setReportText] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const { toast } = useToast();
 
   const analyzeReportMutation = useMutation({
     mutationFn: async (data: { filename: string; text: string }) => {
-      const res = await apiRequest("POST", "/api/analyze-report", data);
-      if (!res.ok) throw new Error("Analysis failed");
-      return res.json();
+      try {
+        const res = await apiRequest("POST", "/api/analyze-report", data);
+        return await res.json();
+      } catch (err) {
+        throw new Error(`Analysis failed: ${err instanceof Error ? err.message : "Unknown error"}`);
+      }
     },
     onSuccess: (data) => {
       if (data?.id) {
-        navigate(`/results/${data.id}`);
+        toast({ title: "Analysis complete", description: "Redirecting to results..." });
+        setTimeout(() => navigate(`/results/${data.id}`), 500);
+      } else {
+        toast({ title: "Error", description: "No analysis ID returned", variant: "destructive" });
       }
     },
     onError: (error) => {
-      console.error("Report analysis error:", error);
+      const errorMsg = error instanceof Error ? error.message : "Analysis failed";
+      console.error("Report analysis error:", errorMsg);
+      toast({ title: "Analysis Failed", description: errorMsg, variant: "destructive" });
     },
   });
 
@@ -40,22 +50,35 @@ export default function ReportAnalysisPage() {
   };
 
   const handleAnalyzeFile = async () => {
-    if (selectedFile) {
+    if (!selectedFile) {
+      toast({ title: "Error", description: "Please select a file first", variant: "destructive" });
+      return;
+    }
+    try {
       const text = await selectedFile.text();
+      if (!text.trim()) {
+        toast({ title: "Error", description: "File is empty", variant: "destructive" });
+        return;
+      }
       analyzeReportMutation.mutate({
         filename: selectedFile.name,
         text: text,
       });
+    } catch (err) {
+      toast({ title: "Error reading file", description: err instanceof Error ? err.message : "Unknown error", variant: "destructive" });
     }
   };
 
   const handleAnalyzeText = () => {
-    if (reportText.trim()) {
-      analyzeReportMutation.mutate({
-        filename: "pasted-report.txt",
-        text: reportText,
-      });
+    const trimmedText = reportText.trim();
+    if (!trimmedText) {
+      toast({ title: "Error", description: "Please paste some text first", variant: "destructive" });
+      return;
     }
+    analyzeReportMutation.mutate({
+      filename: "pasted-report.txt",
+      text: trimmedText,
+    });
   };
 
   return (
