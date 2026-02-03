@@ -90,21 +90,13 @@ export async function analyzeImageWithRealMedicalData(filename: string, base64Da
 
   try {
     // Use OpenAI Vision API to analyze the image
-    const message = await openai.messages.create({
-      model: "claude-3-5-sonnet-20241022",
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
       max_tokens: 2048,
       messages: [
         {
           role: "user",
           content: [
-            {
-              type: "image",
-              source: {
-                type: "base64",
-                media_type: "image/jpeg",
-                data: base64Data.split(',')[1] || base64Data,
-              },
-            },
             {
               type: "text",
               text: `You are a breast cancer screening AI. Analyze this medical image ONLY if it appears to be a mammogram or breast imaging.
@@ -150,12 +142,19 @@ If NOT a medical breast image, respond with:
 
 Return ONLY valid JSON, no other text.`,
             },
+            {
+              type: "image_url",
+              image_url: {
+                url: base64Data.startsWith('data:') ? base64Data : `data:image/jpeg;base64,${base64Data}`,
+              },
+            },
           ],
         },
       ],
+      response_format: { type: "json_object" },
     });
 
-    const responseText = message.content[0].type === 'text' ? message.content[0].text : '{}';
+    const responseText = response.choices[0].message.content || '{}';
     const analysisResponse = JSON.parse(responseText);
 
     const positions = (analysisResponse.positions || []).map((pos: any, idx: number) => ({
@@ -247,8 +246,8 @@ export async function analyzeReportWithRealMedicalData(
 ): Promise<RealReportAnalysis> {
   try {
     // Use OpenAI to analyze the report text
-    const message = await openai.messages.create({
-      model: "claude-3-5-sonnet-20241022",
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
       max_tokens: 2048,
       messages: [
         {
@@ -291,9 +290,10 @@ If NOT a medical report, respond with:
 Return ONLY valid JSON, no other text.`,
         },
       ],
+      response_format: { type: "json_object" },
     });
 
-    const responseText = message.content[0].type === 'text' ? message.content[0].text : '{}';
+    const responseText = response.choices[0].message.content || '{}';
     const analysisResponse = JSON.parse(responseText);
 
     const biRads = analysisResponse.biRadsScore || "0";
@@ -334,7 +334,7 @@ Return ONLY valid JSON, no other text.`,
       diagnosisDetails: "Please try again or contact support",
       additionalFindings: [],
       createdAt: new Date(),
-    };
+    } as any;
   }
 }
 
