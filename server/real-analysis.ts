@@ -7,9 +7,10 @@ import OpenAI from "openai";
 import * as fs from "fs";
 import * as path from "path";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+// Initialize OpenAI only if key is present to avoid crash
+const openai = process.env.OPENAI_API_KEY 
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  : null;
 
 export interface RealImageAnalysis {
   id: string;
@@ -89,6 +90,9 @@ export async function analyzeImageWithRealMedicalData(filename: string, base64Da
   const startTime = Date.now();
 
   try {
+    if (!openai) {
+      throw new Error("OPENAI_API_KEY is missing. Please add it to secrets to enable real AI analysis.");
+    }
     // Use OpenAI Vision API to analyze the image
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
@@ -245,6 +249,9 @@ export async function analyzeReportWithRealMedicalData(
   extractedText: string
 ): Promise<RealReportAnalysis> {
   try {
+    if (!openai) {
+      throw new Error("OPENAI_API_KEY is missing. Please add it to secrets to enable real AI analysis.");
+    }
     // Use OpenAI to analyze the report text
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
