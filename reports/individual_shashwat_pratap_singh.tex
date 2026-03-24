@@ -1,0 +1,275 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{enumitem}
+
+\setstretch{1.0}
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\begin{document}
+\pagenumbering{roman}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+
+{\Large \textbf{Breast Cancer Detection}}\\[0.3cm]
+{\normalsize \textbf{An AI-Powered Web Platform for Early Detection}}\\[0.6cm]
+{\normalsize An Engineering Project in Community Service}\\[0.5cm]
+{\large \textbf{Phase -- II Individual Contribution Report}}\\[1.5cm]
+
+\textbf{Submitted by}\\[0.5cm]
+{\Large \textbf{Shashwat Pratap Singh}}\\[0.3cm]
+{\normalsize Register Number: \textbf{23BAI11174}}\\[0.3cm]
+{\normalsize Role: \textbf{Frontend Lead \& UI/UX Designer}}\\[2cm]
+
+in partial fulfillment of the requirements for the degree of\\[0.3cm]
+{\normalsize \textbf{Bachelor of Technology}}\\[0.3cm]
+{\normalsize Artificial Intelligence}\\
+
+\vfill
+
+\textbf{Supervisor:} Dr. Sharad Chandra Tripathi\\[0.3cm]
+\textbf{VIT Bhopal University}\\
+Kothrikalan, Sehore, Madhya Pradesh\\[0.8cm]
+{\normalsize March 2026}
+
+\end{titlepage}
+
+\newpage
+\setcounter{page}{1}
+\begin{center}{\large \textbf{BONAFIDE CERTIFICATE}}\end{center}
+\addcontentsline{toc}{chapter}{Bonafide Certificate}
+\vspace{0.8cm}
+
+Certified that this individual contribution report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection -- Phase II''} is the bonafide work of \textbf{Shashwat Pratap Singh (23BAI11174)} who carried out the project work under my supervision as part of the EPICS programme at VIT Bhopal University.
+
+\vspace{1.5cm}
+\noindent \textbf{Supervisor:} Dr. Sharad Chandra Tripathi \hfill Signature: \underline{\hspace{4cm}}
+
+\vspace{0.5cm}
+\noindent Date: \underline{\hspace{6cm}}
+
+\vspace{1.5cm}
+\noindent \textbf{Reviewer 1:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+
+\vspace{1.5cm}
+\noindent \textbf{Reviewer 2:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+
+\newpage
+\begin{center}{\large \textbf{DECLARATION OF ORIGINALITY}}\end{center}
+\addcontentsline{toc}{chapter}{Declaration of Originality}
+\vspace{0.8cm}
+
+I, \textbf{Shashwat Pratap Singh (23BAI11174)}, hereby declare that this individual contribution report represents my original work carried out for the EPICS project as a student of VIT Bhopal University. This report describes my specific contributions. Works of other authors cited have been duly acknowledged in the References section.
+
+\vspace{1.5cm}
+\noindent Date: \underline{\hspace{5cm}}
+
+\vspace{1cm}
+\noindent Shashwat Pratap Singh (23BAI11174): \underline{\hspace{5cm}}
+
+\newpage
+\begin{center}{\large \textbf{ABSTRACT}}\end{center}
+\addcontentsline{toc}{chapter}{Abstract}
+\vspace{0.8cm}
+
+\textbf{Project Overview:} BreastScreen AI (Pink Ribbon) is a free, AI-powered breast cancer detection platform. Users upload medical images or pathology reports and receive AI-generated analysis including BI-RADS classification, position-specific findings, explainable heatmaps, and downloadable PDF reports. The platform is built on React.js, Express.js, and PostgreSQL.
+
+\textbf{Individual Contribution:} As Frontend Lead and UI/UX Designer, I was responsible for the entire user-facing layer of the platform. My contributions include: designing and implementing the complete React.js frontend, creating the responsive pink ribbon themed interface, building the drag-and-drop upload components, developing the multi-position results display with interactive finding cards and heatmap overlays, constructing the educational resources section with expandable content, implementing the analysis history dashboard, and ensuring WCAG 2.1 AA accessibility compliance.
+
+\newpage
+\tableofcontents
+
+\newpage
+\pagenumbering{arabic}
+\chapter{Introduction}
+
+The user interface of a medical platform carries exceptional responsibility. Users who visit BreastScreen AI may be anxious, medically unsophisticated, or accessing the platform from a mobile device with limited connectivity. A poorly designed interface can undermine trust, cause errors, or fail to communicate critical health information. My work as Frontend Lead focused on creating an interface that is simultaneously intuitive, accessible, visually reassuring, and technically robust.
+
+\section{My Role in the Project}
+
+I served as \textbf{Frontend Lead and UI/UX Designer}, owning the complete React.js client-side application. I was responsible for the visual design, component architecture, user experience flows, state management integration, and accessibility compliance.
+
+\section{Objectives of My Contribution}
+
+\begin{enumerate}
+    \item Design a responsive, accessible interface that works seamlessly across mobile, tablet, and desktop screen sizes.
+    \item Implement an intuitive upload experience that guides users through image and report submission without requiring medical expertise.
+    \item Present AI analysis results in a clear, comprehensible manner with position-specific findings, risk indicators, and heatmap overlays.
+    \item Build an expandable educational resources section that presents verified medical information in plain language.
+    \item Create an analysis history dashboard enabling users to view, manage, and export past results.
+    \item Achieve WCAG 2.1 AA accessibility compliance to ensure the platform is usable by all individuals, including those with disabilities.
+\end{enumerate}
+
+\chapter{My Individual Contribution}
+
+\section{Frontend Architecture}
+
+I architected the React.js frontend using the following structure:
+
+\begin{itemize}
+    \item \textbf{Routing:} Implemented using \textbf{Wouter}, a lightweight client-side router. Routes include: \texttt{/} (Landing), \texttt{/analyze/image}, \texttt{/analyze/report}, \texttt{/results/:id}, \texttt{/dashboard}, \texttt{/about}.
+    \item \textbf{State Management:} Used \textbf{TanStack Query (React Query)} for all server-state management, providing caching, background refetching, and loading/error states.
+    \item \textbf{Component Library:} Built on \textbf{shadcn/ui} and \textbf{Radix UI} primitives, ensuring accessibility-by-default for all interactive components.
+    \item \textbf{Styling:} \textbf{Tailwind CSS} with a custom pink ribbon theme, dark mode support, and responsive utility classes.
+\end{itemize}
+
+\section{Landing Page}
+
+The landing page was designed to immediately communicate trust, purpose, and accessibility. Key sections I built:
+
+\begin{itemize}
+    \item \textbf{Hero Section:} Full-viewport hero with animated gradient background, primary headline, and two prominent call-to-action buttons (``Analyse Image'' and ``Analyse Report''). A dark wash gradient ensures text readability.
+    \item \textbf{Statistics Bar:} Real-time display of verified breast cancer statistics sourced from WHO and NIH (2.3M annual diagnoses, 685K deaths, 99\% early-stage survival rate). Statistics animate in on scroll.
+    \item \textbf{How It Works:} A three-step visual walkthrough explaining the upload, analysis, and results flow in simple language.
+    \item \textbf{Analysis Mode Cards:} Two large clickable cards directing users to image analysis or report analysis, each with icons, descriptions, and supported file format details.
+    \item \textbf{Educational Resources Preview:} A teaser section of the educational library with expandable categories.
+    \item \textbf{Medical Disclaimer:} Prominently placed disclaimer reinforcing that the platform is a supplementary tool and not a replacement for professional medical consultation.
+\end{itemize}
+
+\section{Upload Interfaces}
+
+I designed separate upload interfaces for image analysis (\texttt{/analyze/image}) and report analysis (\texttt{/analyze/report}), both featuring:
+
+\begin{itemize}
+    \item \textbf{Drag-and-Drop Zone:} Interactive zone built with HTML5 drag API and keyboard-accessible fallback. Accepts JPG, PNG, DICOM, TIFF for images; PDF, JPG, PNG for reports.
+    \item \textbf{File Preview:} Inline preview of the uploaded image before submission, allowing users to confirm they have selected the correct file.
+    \item \textbf{Upload Guidelines:} Contextual tips for optimal results (e.g., image orientation, resolution requirements).
+    \item \textbf{Progress Indicator:} Animated progress bar during upload and analysis, with estimated time remaining.
+    \item \textbf{Text Input Mode:} For report analysis, an alternative text area allows users to paste report content directly.
+\end{itemize}
+
+\section{Results Display}
+
+The results page (\texttt{/results/:id}) represents the most complex component I built. It includes:
+
+\begin{itemize}
+    \item \textbf{Summary Card:} Overall BI-RADS score, risk level (with colour-coded badge), analysis date, and primary recommendation.
+    \item \textbf{Position-Specific Finding Cards:} For each analysed breast position (up to 4), a card showing position label, malignancy likelihood percentage, confidence score, lesion description, and shape/calcification metadata.
+    \item \textbf{Heatmap Overlay:} Interactive toggle between original image and Grad-CAM heatmap overlay, with a colour-scale legend.
+    \item \textbf{Report Download:} Prominent button to download the PDF analysis report, with options for including original images.
+    \item \textbf{Re-analyse Button:} Allows users to submit the same image for re-analysis if needed.
+\end{itemize}
+
+\section{Educational Resources Section}
+
+I built a comprehensive expandable educational library containing 61 verified medical resource cards organized into 6 categories. Features include:
+
+\begin{itemize}
+    \item Category tabs (Cancer Types, Risk Factors, Symptoms, Prevention, Treatment, BI-RADS).
+    \item Search bar filtering content by keyword across all categories.
+    \item Expand/collapse cards with smooth animation.
+    \item Source attribution badge on each card linking to the originating organization (WHO, NIH, etc.).
+\end{itemize}
+
+\section{Analysis History Dashboard}
+
+The dashboard (\texttt{/dashboard}) provides:
+
+\begin{itemize}
+    \item Chronologically ordered list of all past analyses with date, type (image/report), BI-RADS score, and risk level.
+    \item Filtering by analysis type and risk level.
+    \item Sort by date (ascending/descending) or BI-RADS score.
+    \item Per-row actions: View Results, Download PDF, Delete.
+    \item Empty state illustration with guidance when no analyses exist.
+\end{itemize}
+
+\section{Accessibility}
+
+I ensured WCAG 2.1 AA compliance throughout:
+
+\begin{itemize}
+    \item All interactive elements have \texttt{data-testid} attributes for automated testing.
+    \item All images have descriptive \texttt{alt} text.
+    \item Colour contrast ratios meet 4.5:1 minimum for normal text.
+    \item All form controls have associated labels.
+    \item Keyboard navigation is fully supported on all interactive elements.
+    \item Screen reader announcements are included for dynamic content updates.
+\end{itemize}
+
+\chapter{Technical Summary}
+
+\begin{table}[H]
+\centering
+\caption{Frontend Technologies Used in My Contribution}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Technology} & \textbf{Application} \\
+\hline
+React.js 18 & Component-based UI framework \\
+\hline
+TypeScript & Type-safe component development \\
+\hline
+Tailwind CSS & Utility-first responsive styling \\
+\hline
+Wouter & Client-side routing \\
+\hline
+TanStack Query & Server-state management and data fetching \\
+\hline
+shadcn/ui + Radix UI & Accessible component primitives \\
+\hline
+Lucide Icons & Icon library for visual cues \\
+\hline
+HTML5 Drag API & Drag-and-drop file upload \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{Conclusion}
+
+My contributions as Frontend Lead shaped the entire user experience of BreastScreen AI. By building an accessible, intuitive, and responsive interface, I ensured that the platform's powerful AI capabilities are usable by individuals regardless of technical sophistication, device type, or disability. The pink ribbon themed design communicates empathy and purpose, reinforcing the platform's mission to support breast cancer awareness and early detection. This project has significantly deepened my expertise in React.js architecture, design systems, and accessible web development.
+
+\chapter{References}
+
+\begin{enumerate}[leftmargin=*, label={[\arabic*]}]
+    \item W3C (2018) Web Content Accessibility Guidelines (WCAG) 2.1. \textit{W3C Recommendation}.
+    \item Facebook Engineering (2022) React.js Documentation. \textit{React}, Meta Open Source.
+    \item Tailwind Labs (2023) Tailwind CSS Documentation. \textit{Tailwind CSS}.
+    \item TanStack (2023) TanStack Query v5 Documentation. \textit{TanStack}.
+    \item Radix UI (2023) Radix Primitives Documentation. \textit{Radix UI}.
+    \item World Health Organization (2023) Breast Cancer Fact Sheet. \textit{WHO}, Geneva.
+    \item Nielsen J (1994) \textit{Usability Engineering}. Morgan Kaufmann, San Francisco.
+\end{enumerate}
+
+\chapter*{Biodata}
+\addcontentsline{toc}{chapter}{Biodata}
+
+\noindent\begin{minipage}{0.65\textwidth}
+\textbf{Name:} Shashwat Pratap Singh\\[0.2cm]
+\textbf{Register Number:} 23BAI11174\\[0.2cm]
+\textbf{Program:} B.Tech in Artificial Intelligence\\[0.2cm]
+\textbf{University:} VIT Bhopal University\\[0.2cm]
+\textbf{CGPA:} 8.3+\\[0.2cm]
+\textbf{Skills:} React.js, TypeScript, Tailwind CSS, Figma, UI/UX Design, Web Accessibility\\[0.2cm]
+\textbf{Achievements:} Winner, VIT Design Challenge 2024. Designed interfaces for 5+ production applications.\\[0.2cm]
+\textbf{Interests:} Human-centered design, web accessibility, digital product design.
+\end{minipage}
+\hfill
+\begin{minipage}{0.28\textwidth}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (3,4);
+\node at (1.5,2) {\textit{[Photo]}};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\end{document}
