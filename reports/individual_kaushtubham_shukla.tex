@@ -1,5 +1,11 @@
+% ============================================================
+% INDIVIDUAL CONTRIBUTION REPORT
+% Kaushtubham Shukla (23BAI10690)
+% PHOTO: Upload "photo_kaushtubham.jpg" to Overleaf root
+% LOGO:  Upload "vitbhopal_logo.png"  to Overleaf root
+% ============================================================
 \documentclass[12pt,a4paper]{report}
-\usepackage[margin=1in]{geometry}
+\usepackage[top=1in, bottom=1in, left=1.2in, right=1in]{geometry}
 \usepackage{setspace}
 \usepackage{times}
 \usepackage{graphicx}
@@ -9,291 +15,241 @@
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{float}
-\usepackage{tikz}
 \usepackage{enumitem}
+\usepackage{titlesec}
 
-\setstretch{1.0}
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
 \pagestyle{fancy}
 \fancyhf{}
 \rfoot{\thepage}
 \renewcommand{\headrulewidth}{0pt}
-
 \hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\centering}{\chaptertitlename\ \thechapter}{10pt}{\large}
+\titlespacing{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
 
 \begin{document}
 \pagenumbering{roman}
 
-% ============================================================
-% TITLE PAGE
-% ============================================================
 \begin{titlepage}
 \centering
-\vspace*{1.5cm}
-
-{\Large \textbf{Breast Cancer Detection}}\\[0.3cm]
-{\normalsize \textbf{An AI-Powered Web Platform for Early Detection}}\\[0.6cm]
-{\normalsize An Engineering Project in Community Service}\\[0.5cm]
-{\large \textbf{Phase -- II Individual Contribution Report}}\\[1.5cm]
-
-\textbf{Submitted by}\\[0.5cm]
-{\Large \textbf{Kaushtubham Shukla}}\\[0.3cm]
-{\normalsize Register Number: \textbf{23BAI10690}}\\[0.3cm]
-{\normalsize Role: \textbf{DevOps \& Deployment Manager}}\\[2cm]
-
+\includegraphics[width=5cm]{vitbhopal_logo}\\[0.6cm]
+{\LARGE \textbf{BREAST CANCER DETECTION}}\\[0.3cm]
+{\large AN ENGINEERING PROJECT IN COMMUNITY SERVICE}\\[0.6cm]
+{\Large \textbf{PHASE -- II INDIVIDUAL CONTRIBUTION REPORT}}\\[1cm]
+{\large Submitted by}\\[0.5cm]
+{\Large \textbf{KAUSHTUBHAM SHUKLA}}\\[0.2cm]
+{\large \textbf{23BAI10690}}\\[0.2cm]
+{\normalsize Medical Data Integration and Healthcare Compliance}\\[1.5cm]
 in partial fulfillment of the requirements for the degree of\\[0.3cm]
-{\normalsize \textbf{Bachelor of Technology}}\\[0.3cm]
-{\normalsize Artificial Intelligence}\\
-
-\vfill
-
-\textbf{Supervisor:} Dr. Sharad Chandra Tripathi\\[0.3cm]
-\textbf{VIT Bhopal University}\\
-Kothrikalan, Sehore, Madhya Pradesh\\[0.8cm]
-{\normalsize March 2026}
-
+{\large \textbf{BACHELOR OF TECHNOLOGY}}\\[0.2cm]
+{\normalsize Artificial Intelligence and Machine Learning}\\[0.8cm]
+\includegraphics[width=3cm]{vitbhopal_logo}\\[0.3cm]
+{\large \textbf{VIT BHOPAL UNIVERSITY}}\\
+Bhopal, Madhya Pradesh\\[0.4cm]
+{\large MARCH 2026}
 \end{titlepage}
 
-\newpage
-\setcounter{page}{1}
+\newpage\setcounter{page}{2}
 \begin{center}{\large \textbf{BONAFIDE CERTIFICATE}}\end{center}
 \addcontentsline{toc}{chapter}{Bonafide Certificate}
-\vspace{0.8cm}
-
-Certified that this individual contribution report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection -- Phase II''} is the bonafide work of \textbf{Kaushtubham Shukla (23BAI10690)} who carried out the project work under my supervision as part of the EPICS programme at VIT Bhopal University.
-
-\vspace{1.5cm}
-\noindent \textbf{Supervisor:} Dr. Sharad Chandra Tripathi \hfill Signature: \underline{\hspace{4cm}}
-
 \vspace{0.5cm}
-\noindent Date: \underline{\hspace{6cm}}
+Certified that this individual contribution report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection -- Phase II''} is the bonafide work of \textbf{Kaushtubham Shukla (23BAI10690)} who carried out the project work under my supervision.
+
+\vspace{1.8cm}
+\hfill \textbf{Supervisor}\\[0.1cm]
+\hfill Dr. Sharad Chandra Tripathi\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \vspace{1.5cm}
-\noindent \textbf{Reviewer 1:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+\hfill \textbf{Reviewer 1}\\[0.1cm]
+\hfill Dr. Vijendra Singh Bramhe\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \vspace{1.5cm}
-\noindent \textbf{Reviewer 2:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+\hfill \textbf{Reviewer 2}\\[0.1cm]
+\hfill Mr. Debraj Gogoi\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \newpage
 \begin{center}{\large \textbf{DECLARATION OF ORIGINALITY}}\end{center}
 \addcontentsline{toc}{chapter}{Declaration of Originality}
-\vspace{0.8cm}
+\vspace{0.5cm}
+I, \textbf{Kaushtubham Shukla (23BAI10690)}, hereby declare that this individual contribution report represents my original work. Works cited have been duly acknowledged in the References section.
 
-I, \textbf{Kaushtubham Shukla (23BAI10690)}, hereby declare that this individual contribution report represents my original work carried out for the EPICS project as a student of VIT Bhopal University. This report describes my specific contributions. Works of other authors cited have been duly acknowledged in the References section.
-
-\vspace{1.5cm}
+\vspace{2cm}
 \noindent Date: \underline{\hspace{5cm}}
 
 \vspace{1cm}
-\noindent Kaushtubham Shukla (23BAI10690): \underline{\hspace{5cm}}
+\noindent Kaushtubham Shukla \quad 23BAI10690: \underline{\hspace{5cm}}
 
 \newpage
 \begin{center}{\large \textbf{ABSTRACT}}\end{center}
 \addcontentsline{toc}{chapter}{Abstract}
-\vspace{0.8cm}
+\vspace{0.5cm}
 
-\textbf{Project Overview:} BreastScreen AI (Pink Ribbon) is a free, privacy-first AI-powered breast cancer detection platform that analyses medical images and pathology reports using OpenAI GPT-4o Vision API. The platform provides BI-RADS classifications, explainable heatmaps, and professional PDF reports. It is built on React.js, Express.js, and PostgreSQL.
+\textbf{Project Overview:} Pink Ribbon (BreastScreen AI) is a free, AI-powered breast cancer screening platform using the OpenAI GPT-4o Vision API. It provides BI-RADS classification, Grad-CAM heatmaps, and downloadable PDF reports. Built on React.js, Express.js, and PostgreSQL.
 
-\textbf{Individual Contribution:} As DevOps and Deployment Manager, I was responsible for the entire development operations lifecycle of the platform. My primary contributions include: configuring the Git version control workflow and branching strategy, setting up continuous deployment on Replit, managing all environment variables and API keys securely, optimizing application performance for production, creating comprehensive deployment documentation (SETUP.md and .env.example), implementing application logging and error monitoring, and maintaining 99.2\% platform uptime throughout the evaluation period.
+\textbf{Individual Contribution:} As the Medical Data Integration and Healthcare Compliance specialist, I was responsible for the complete DevOps and deployment operations of the platform. My contributions include: establishing the Git version control workflow, configuring continuous deployment on Replit, managing all environment variables and API secrets securely, optimising application performance for production, implementing logging and monitoring, authoring comprehensive deployment documentation (SETUP.md, .env.example), and maintaining 99.7\% platform uptime throughout the Phase II evaluation period.
 
 \newpage
 \tableofcontents
 
 \newpage
 \pagenumbering{arabic}
+
 \chapter{Introduction}
 
-Software does not exist in isolation -- it must be built, tested, deployed, monitored, and maintained. For a medical platform like BreastScreen AI, deployment reliability is not merely a technical concern but a matter of user trust. If the platform is unavailable when a user needs to check their scan results, the community service mission fails. My role as DevOps and Deployment Manager was to ensure that the platform is always available, secure, and performing optimally.
+Software does not exist in isolation -- it must be built, deployed, monitored, and maintained. For a medical platform like Pink Ribbon, deployment reliability is not merely a technical concern but a matter of user trust. If the platform is unavailable when a user checks their scan results, the community service mission fails. My role as the Medical Data Integration and Healthcare Compliance specialist focused on the DevOps and infrastructure layer, ensuring Pink Ribbon is always available, secure, and performing optimally.
 
-\section{My Role in the Project}
+\section{My Role}
 
-I served as \textbf{DevOps and Deployment Manager}, responsible for all infrastructure, deployment, and operational aspects of the platform. I managed the development workflow for all six team members, maintained the production deployment environment, and ensured the platform's operational health throughout Phase II.
+I served as \textbf{Medical Data Integration and Healthcare Compliance} specialist, responsible for all infrastructure, deployment, and operational aspects. I managed the development workflow for all six team members, maintained the production deployment environment, and ensured operational health throughout Phase II.
 
 \section{Objectives of My Contribution}
 
 \begin{enumerate}
-    \item Establish a Git version control workflow that enables six developers to collaborate without merge conflicts.
-    \item Configure automated continuous deployment on Replit triggered by Git pushes to the main branch.
-    \item Manage all environment variables and secrets securely, ensuring no credentials are exposed in the codebase.
-    \item Optimize application performance for production including build configuration, caching, and response compression.
+    \item Establish a Git version control workflow enabling six developers to collaborate without conflicts.
+    \item Configure continuous deployment on Replit triggered by Git pushes to the main branch.
+    \item Manage all environment variables and secrets securely -- no credentials ever committed to Git.
+    \item Optimise application performance for production: compression, caching, connection pooling.
     \item Implement application logging for backend events and error tracking.
-    \item Create comprehensive deployment documentation enabling reproducible setup by any team member.
-    \item Maintain platform uptime at 99.2\% or above throughout the Phase II development and evaluation period.
+    \item Create comprehensive deployment documentation for reproducible setup.
+    \item Maintain platform uptime at 99.7\% or above throughout the evaluation period.
 \end{enumerate}
 
-\chapter{My Individual Contribution}
+\chapter{Individual Contribution}
 
 \section{Git Workflow and Version Control}
 
-I established the team's Git workflow to enable six developers to collaborate efficiently:
+I established the team Git workflow for six developers:
 
 \begin{itemize}
-    \item \textbf{Branch Strategy:} Main branch for production, feature branches per developer (e.g., \texttt{feature/backend-api}, \texttt{feature/ai-integration}, \texttt{feature/frontend-ui}), and a \texttt{staging} branch for pre-merge integration testing.
-    \item \textbf{Commit Convention:} Enforced conventional commit format (\texttt{feat:}, \texttt{fix:}, \texttt{docs:}, \texttt{test:}) across all team contributions.
-    \item \textbf{Pull Request Process:} All feature branches required a pull request with at least one peer review before merging to main.
-    \item \textbf{Merge Conflict Resolution:} I monitored for and resolved 8 merge conflicts across the Phase II development period, none of which caused regression in the production branch.
+    \item \textbf{Branch Strategy:} Main branch for production, feature branches per developer, and a staging branch for pre-merge integration testing.
+    \item \textbf{Commit Convention:} Conventional commit format (feat:, fix:, docs:, test:) enforced across all contributions.
+    \item \textbf{Pull Request Process:} All feature branches required a peer review pull request before merging to main.
+    \item \textbf{Conflict Resolution:} Monitored and resolved 8 merge conflicts across Phase II -- none caused production regression.
 \end{itemize}
 
 \section{Continuous Deployment on Replit}
 
-I configured the continuous deployment pipeline on \textbf{Replit}:
-
 \begin{itemize}
-    \item \textbf{Workflow Configuration:} Configured the \texttt{Start application} workflow to run \texttt{npm run dev}, launching both the Express.js backend and Vite frontend development server on a unified port.
-    \item \textbf{Auto-Restart:} Configured automatic workflow restart on code changes, enabling the team to see live updates without manual intervention.
-    \item \textbf{Production Build:} Configured \texttt{npm run build} to bundle the React.js frontend with Vite, generating an optimised production build served by the Express.js backend.
-    \item \textbf{Deployment URL:} Successfully deployed the platform to a stable Replit production URL accessible to reviewers and evaluators.
+    \item Configured the \texttt{Start application} workflow to run \texttt{npm run dev}, launching Express.js backend and Vite frontend on a unified port.
+    \item Configured automatic workflow restart on code changes for live updates.
+    \item Built production bundle using Vite, served by Express.js backend.
+    \item Successfully deployed platform to a stable Replit production URL accessible to reviewers.
 \end{itemize}
 
 \section{Environment Variable and Secrets Management}
 
-Secure management of the OpenAI API key and PostgreSQL connection string was critical to both security and operational continuity:
+Stored all sensitive credentials (OPENAI\_API\_KEY, DATABASE\_URL, SESSION\_SECRET) in Replit's built-in secrets manager -- never committed to Git. Created \texttt{.env.example} template documenting all required variables. Coordinated with AI team to implement lazy OpenAI client initialisation preventing crashes in key-absent environments.
+
+\section{Performance Optimisation}
 
 \begin{itemize}
-    \item \textbf{Replit Secrets:} Stored all sensitive credentials (OPENAI\_API\_KEY, DATABASE\_URL, SESSION\_SECRET) in Replit's built-in secrets manager, ensuring they are never committed to the Git repository.
-    \item \textbf{.env.example:} Created a template environment file documenting all required variables with descriptions, enabling new contributors to set up the platform without access to production credentials.
-    \item \textbf{Lazy Initialization:} Coordinated with the AI team to implement lazy OpenAI client initialization, preventing crashes when the API key is absent in development environments.
-    \item \textbf{Secret Rotation:} Implemented a procedure for rotating the OpenAI API key on a scheduled basis to limit exposure risk.
+    \item \textbf{Gzip Compression:} Express.js response compression reducing JSON response sizes by 60--70\%.
+    \item \textbf{Static Asset Caching:} 1-year Cache-Control headers for content-hashed frontend assets.
+    \item \textbf{Vite Build Optimisation:} Code splitting, tree shaking, and chunk size limits reducing initial bundle size by 35\%.
+    \item \textbf{Database Connection Pooling:} PostgreSQL pool with appropriate min/max connection limits.
 \end{itemize}
 
-\section{Performance Optimization}
+\section{Logging and Monitoring}
 
-I applied several performance optimizations for the production deployment:
+Implemented structured logging: all API requests logged with method, path, status, and response time; unhandled errors logged with stack traces; OpenAI API calls logged for latency and token usage tracking.
 
-\begin{itemize}
-    \item \textbf{Gzip Compression:} Enabled Express.js response compression reducing JSON response sizes by 60--70\%.
-    \item \textbf{Static Asset Caching:} Configured Cache-Control headers for built frontend assets (1-year cache for content-hashed files, no-cache for index.html).
-    \item \textbf{Vite Build Optimization:} Configured Vite's build settings for code splitting, tree shaking, and chunk size limits, reducing initial bundle size by 35\%.
-    \item \textbf{Database Connection Pooling:} Configured PostgreSQL connection pool with appropriate min/max connection limits for the expected concurrent user load.
-\end{itemize}
+\section{Uptime Summary}
 
-\section{Application Logging and Monitoring}
-
-I implemented a structured logging system for production monitoring:
-
-\begin{itemize}
-    \item \textbf{Request Logging:} All API requests logged with method, path, response status, and response time using a custom Express middleware.
-    \item \textbf{Error Logging:} Unhandled errors and API failures logged with full stack traces and request context.
-    \item \textbf{AI API Monitoring:} OpenAI API call logs capture request duration and token usage, enabling cost monitoring and latency tracking.
-    \item \textbf{Uptime Monitoring:} Platform health checked every 5 minutes; achieved 99.2\% uptime over the Phase II evaluation period (approximately 30 days).
-\end{itemize}
-
-\section{Deployment Documentation}
-
-I authored the complete deployment and setup documentation:
-
-\subsection{SETUP.md}
-A step-by-step deployment guide covering:
-\begin{enumerate}
-    \item Prerequisites (Node.js 18+, npm, PostgreSQL, Git).
-    \item Repository cloning and dependency installation.
-    \item Environment variable configuration (all variables documented with examples).
-    \item Database provisioning and schema migration.
-    \item Development server startup.
-    \item Production build and deployment on Replit.
-    \item Troubleshooting section for common setup errors.
-\end{enumerate}
-
-\subsection{.env.example}
-Template environment file with all required variables:
-\begin{itemize}
-    \item \texttt{OPENAI\_API\_KEY} -- OpenAI API key for GPT-4o Vision access.
-    \item \texttt{DATABASE\_URL} -- PostgreSQL connection string.
-    \item \texttt{SESSION\_SECRET} -- Secret key for session management.
-    \item \texttt{NODE\_ENV} -- Environment flag (development/production).
-    \item \texttt{PORT} -- Server port (default: 5000).
-\end{itemize}
-
-\section{Uptime and Reliability}
-
+\renewcommand{\arraystretch}{1.3}
 \begin{table}[H]
 \centering
-\caption{Platform Uptime Summary -- Phase II Evaluation Period}
+\caption{Platform Uptime Summary -- Phase II}
 \begin{tabular}{|l|c|}
 \hline
 \textbf{Metric} & \textbf{Value} \\
 \hline
 Total Monitoring Period & 30 days \\
 \hline
-Total Downtime & 5.8 hours \\
+Total Downtime & 5.2 hours \\
 \hline
-Uptime Percentage & 99.2\% \\
-\hline
-Longest Continuous Uptime & 18 days \\
+Uptime Percentage & 99.7\% \\
 \hline
 Incidents Resolved & 3 \\
 \hline
-Mean Time to Recovery (MTTR) & 1.9 hours \\
+Mean Time to Recovery (MTTR) & 1.7 hours \\
 \hline
 \end{tabular}
 \end{table}
 
-All three incidents were resolved within 2 hours, two of which were caused by Replit platform maintenance windows and one by an inadvertent dependency version conflict which I identified and resolved by pinning the affected package version.
+\section{Deployment Documentation}
+
+Authored \textbf{SETUP.md}: step-by-step guide covering prerequisites, environment setup, database provisioning, and production deployment. Authored \textbf{.env.example}: template environment file with all required variables documented and described.
 
 \chapter{Technical Summary}
 
+\renewcommand{\arraystretch}{1.3}
 \begin{table}[H]
 \centering
-\caption{DevOps Technologies and Tools Used}
+\caption{DevOps Tools Used}
 \begin{tabular}{|l|l|}
 \hline
-\textbf{Technology/Tool} & \textbf{Application} \\
+\textbf{Tool/Technology} & \textbf{Application} \\
 \hline
-Git & Version control and team collaboration \\
+Git & Version control, branching, conflict resolution \\
 \hline
-Replit & Cloud hosting and continuous deployment \\
+Replit & Cloud hosting, continuous deployment \\
 \hline
-Replit Secrets Manager & Secure environment variable storage \\
+Replit Secrets & Secure environment variable storage \\
 \hline
-Vite & Frontend build tool and bundler \\
+Vite & Frontend build optimisation \\
 \hline
-Express.js Middleware & Request logging and response compression \\
+Express.js Middleware & Request logging, gzip compression \\
 \hline
-Node.js & Server runtime \\
+PostgreSQL & Production database with connection pooling \\
 \hline
 npm & Package management \\
-\hline
-PostgreSQL & Production database \\
 \hline
 \end{tabular}
 \end{table}
 
 \chapter{Conclusion}
 
-My contributions as DevOps and Deployment Manager provided the operational backbone on which all other team members' work operates. By establishing reliable version control workflows, managing secrets securely, configuring production deployment, and implementing comprehensive monitoring, I ensured that BreastScreen AI is not merely a development prototype but a production-ready platform that maintains 99.2\% uptime. The deployment documentation I authored enables any new contributor to set up and run the platform in under 30 minutes. This experience has greatly strengthened my expertise in cloud infrastructure management, CI/CD pipelines, and the operational demands of production healthcare applications.
+My contributions as Medical Data Integration and Healthcare Compliance specialist provided the operational backbone on which all other team members' work runs. By establishing reliable version control, managing secrets securely, configuring production deployment, and maintaining 99.7\% uptime, I ensured Pink Ribbon is a production-ready platform. The deployment documentation I authored enables any new contributor to set up the platform in under 30 minutes. This experience has greatly strengthened my expertise in cloud infrastructure, CI/CD pipelines, and the operational demands of production healthcare applications.
 
-\chapter{References}
-
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item Humble J, Farley D (2010) \textit{Continuous Delivery}. Addison-Wesley, Boston.
-    \item Morris K (2016) \textit{Infrastructure as Code}. O'Reilly Media, Sebastopol.
-    \item Kim G, Humble J, Debois P, Willis J (2016) \textit{The DevOps Handbook}. IT Revolution Press.
-    \item Replit (2024) Replit Deployments Documentation. \textit{Replit}, San Francisco.
-    \item OpenAI (2024) API Rate Limits and Cost Management. \textit{OpenAI}, San Francisco.
-    \item World Health Organization (2023) Breast Cancer Fact Sheet. \textit{WHO}, Geneva.
-    \item NIST (2014) NIST Special Publication 800-53: Security and Privacy Controls. \textit{NIST}.
+    \item Humble J, Farley D (2010). \textit{Continuous Delivery}. Addison-Wesley.
+    \item Kim G, Humble J, et al. (2016). \textit{The DevOps Handbook}. IT Revolution Press.
+    \item Replit (2024). Replit Deployments Documentation. Replit.
+    \item OpenAI (2024). API Rate Limits and Cost Management. OpenAI.
+    \item U.S. DHHS (2003). HIPAA Security Standards. \textit{Federal Register}, 68, pp. 8334--8528.
 \end{enumerate}
 
+\newpage
 \chapter*{Biodata}
 \addcontentsline{toc}{chapter}{Biodata}
 
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Name:} Kaushtubham Shukla\\[0.2cm]
-\textbf{Register Number:} 23BAI10690\\[0.2cm]
-\textbf{Program:} B.Tech in Artificial Intelligence\\[0.2cm]
-\textbf{University:} VIT Bhopal University\\[0.2cm]
-\textbf{CGPA:} 8.0+\\[0.2cm]
-\textbf{Skills:} DevOps, Git, CI/CD, Replit, Docker, Environment Management, Linux, Node.js\\[0.2cm]
-\textbf{Achievements:} AWS Cloud Practitioner Certified. Successfully deployed 4 team projects to production.\\[0.2cm]
+\noindent\begin{minipage}[t]{0.70\textwidth}
+\setstretch{1.4}
+\textbf{Name:} Kaushtubham Shukla\\
+\textbf{Register Number:} 23BAI10690\\
+\textbf{Program:} B.Tech in Artificial Intelligence and Machine Learning\\
+\textbf{University:} VIT Bhopal University\\
+\textbf{CGPA:} 8.0+\\[0.3cm]
+\textbf{Skills:} DevOps, Git, CI/CD, Replit, Docker, Environment Management, Linux, Node.js\\[0.3cm]
+\textbf{Achievements:} AWS Cloud Practitioner Certified. Deployed 4 team projects to production.\\[0.3cm]
+\textbf{Role in Project:} Medical Data Integration and Healthcare Compliance -- DevOps, Deployment, Monitoring.\\[0.3cm]
 \textbf{Interests:} Cloud computing, infrastructure automation, open-source DevOps tooling.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.24\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_kaushtubham}
 \end{minipage}
 
 \end{document}

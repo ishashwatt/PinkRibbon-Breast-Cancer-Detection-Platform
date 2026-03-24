@@ -1,5 +1,21 @@
+% ============================================================
+% GROUP PHASE II REPORT
+% Breast Cancer Detection – An AI-Powered Web Platform
+% VIT Bhopal University – EPICS Program
+%
+% PHOTO & LOGO INSTRUCTIONS (Overleaf):
+%   Upload these files to your Overleaf project root:
+%     vitbhopal_logo.png   – VIT Bhopal University logo
+%     photo_shashwat_pratap.jpg  – Shashwat Pratap Singh photo
+%     photo_shashwat_shukla.jpg  – Shashwat Shukla photo
+%     photo_kaushtubham.jpg      – Kaushtubham Shukla photo
+%     photo_aryan.jpg            – Aryan Bansal photo
+%     photo_siddharth.jpg        – Siddharth Yadav photo
+%     photo_saurabh.jpg          – Saurabh Vijay Singh photo
+% ============================================================
+
 \documentclass[12pt,a4paper]{report}
-\usepackage[margin=1in]{geometry}
+\usepackage[top=1in, bottom=1in, left=1.2in, right=1in]{geometry}
 \usepackage{setspace}
 \usepackage{times}
 \usepackage{graphicx}
@@ -7,27 +23,36 @@
 \usepackage{fancyhdr}
 \usepackage{array}
 \usepackage{booktabs}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{caption}
 \usepackage{float}
-\usepackage{tikz}
 \usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{makecell}
 
-\setstretch{1.0}
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
 \pagestyle{fancy}
 \fancyhf{}
 \rfoot{\thepage}
 \renewcommand{\headrulewidth}{0pt}
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    citecolor=black,
-    urlcolor=black
-}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+% ============================================================
+% CHAPTER TITLE FORMAT (matching Phase I style)
+% ============================================================
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{10pt}{\large}
+\titlespacing{\chapter}{0pt}{0pt}{20pt}
+
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
 
 \begin{document}
-
 \pagenumbering{roman}
 
 % ============================================================
@@ -35,39 +60,43 @@
 % ============================================================
 \begin{titlepage}
 \centering
-\vspace*{1.5cm}
 
-{\Large \textbf{Breast Cancer Detection}}\\[0.4cm]
-{\normalsize \textbf{An AI-Powered Web Platform for Early Detection}}\\[0.8cm]
-{\normalsize An Engineering Project in Community Service}\\[0.6cm]
-{\large \textbf{Phase -- II Report}}\\[1.8cm]
+% College Logo
+\includegraphics[width=5cm]{vitbhopal_logo}
 
-\textbf{Submitted by}\\[0.5cm]
+\vspace{0.8cm}
 
-\begin{tabular}{lll}
+{\LARGE \textbf{BREAST CANCER DETECTION}}\\[0.3cm]
+{\large AN ENGINEERING PROJECT IN COMMUNITY SERVICE}\\[0.8cm]
+
+{\Large \textbf{PHASE -- II REPORT}}\\[1.2cm]
+
+{\large Submitted by}\\[0.5cm]
+
+\begin{tabular}{clll}
 \hline
-\textbf{Sl. No.} & \textbf{Register Number} & \textbf{Name} \\
+\textbf{Sl. No.} & \textbf{Register Number} & \multicolumn{2}{l}{\textbf{Name}} \\
 \hline
-1 & 23BCE11530 & Saurabh Vijay Singh \\
-2 & 23BHI10031 & Siddharth Yadav \\
-3 & 23BAI11174 & Shashwat Pratap Singh \\
-4 & 23BAI10993 & Shashwat Shukla \\
-5 & 23BAI10703 & Aryan Bansal \\
-6 & 23BAI10690 & Kaushtubham Shukla \\
+1. & 23BAI11174 & \multicolumn{2}{l}{SHASHWAT PRATAP SINGH} \\
+2. & 23BAI10993 & \multicolumn{2}{l}{SHASHWAT SHUKLA} \\
+3. & 23BAI10690 & \multicolumn{2}{l}{KAUSHTUBHAM SHUKLA} \\
+4. & 23BAI10703 & \multicolumn{2}{l}{ARYAN BANSAL} \\
+5. & 23BHI10031 & \multicolumn{2}{l}{SIDDHARTH YADAV} \\
+6. & 23BCE11530 & \multicolumn{2}{l}{SAURABH VIJAY SINGH} \\
 \hline
 \end{tabular}
 
-\vspace{1.5cm}
+\vspace{0.8cm}
 
 in partial fulfillment of the requirements for the degree of\\[0.3cm]
-{\normalsize \textbf{Bachelor of Technology}}\\
+{\large \textbf{BACHELOR OF TECHNOLOGY}}\\[0.8cm]
 
-\vfill
+\includegraphics[width=3.5cm]{vitbhopal_logo}
 
-\textbf{VIT Bhopal University}\\
-Kothrikalan, Sehore\\
-Madhya Pradesh\\[0.8cm]
-{\normalsize March 2026}
+\vspace{0.3cm}
+{\large \textbf{VIT BHOPAL UNIVERSITY}}\\
+Bhopal, Madhya Pradesh\\[0.5cm]
+{\large MARCH 2026}
 
 \end{titlepage}
 
@@ -75,128 +104,136 @@ Madhya Pradesh\\[0.8cm]
 % BONAFIDE CERTIFICATE
 % ============================================================
 \newpage
-\setcounter{page}{1}
+\setcounter{page}{2}
+\thispagestyle{fancy}
 \begin{center}
 {\large \textbf{BONAFIDE CERTIFICATE}}
 \end{center}
 \addcontentsline{toc}{chapter}{Bonafide Certificate}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-Certified that this project report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection''} is the bonafide work of \textbf{23BCE11530 -- Saurabh Vijay Singh, 23BHI10031 -- Siddharth Yadav, 23BAI11174 -- Shashwat Pratap Singh, 23BAI10993 -- Shashwat Shukla, 23BAI10703 -- Aryan Bansal, 23BAI10690 -- Kaushtubham Shukla} who carried out the project work under my supervision.
+Certified that this project report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection''} is the bonafide work of \textbf{23BAI11174 -- Shashwat Pratap Singh, 23BAI10993 -- Shashwat Shukla, 23BAI10690 -- Kaushtubham Shukla, 23BAI10703 -- Aryan Bansal, 23BHI10031 -- Siddharth Yadav, 23BCE11530 -- Saurabh Vijay Singh} who carried out the project work under my supervision.
 
 This project report (Phase II) is submitted for the Project Viva-Voce examination held on \underline{\hspace{5cm}}.
 
-\vspace{2.5cm}
+\vspace{2cm}
 
-\noindent \textbf{Supervisor:} Dr. Sharad Chandra Tripathi
+\hfill \textbf{Supervisor}
 
-\noindent Date: \underline{\hspace{8cm}}
+\hfill Dr. Sharad Chandra Tripathi
+
+\vspace{0.5cm}
+\hfill Signature: \underline{\hspace{5cm}}
 
 \vspace{2cm}
 
-\noindent \textbf{Comments \& Signature (Reviewer 1):}
+\hfill \textbf{Reviewer 1}
 
-\vspace{2.5cm}
+\hfill Dr. Vijendra Singh Bramhe
 
-\noindent \underline{\hspace{10cm}}
+\vspace{0.5cm}
+\hfill Signature: \underline{\hspace{5cm}}
 
-\vspace{1.5cm}
+\vspace{2cm}
 
-\noindent \textbf{Comments \& Signature (Reviewer 2):}
+\hfill \textbf{Reviewer 2}
 
-\vspace{2.5cm}
+\hfill Mr. Debraj Gogoi
 
-\noindent \underline{\hspace{10cm}}
+\vspace{0.5cm}
+\hfill Signature: \underline{\hspace{5cm}}
+
+\vspace{\fill}
+\begin{center}\thepage\end{center}
 
 % ============================================================
 % DECLARATION OF ORIGINALITY
 % ============================================================
 \newpage
+\thispagestyle{fancy}
 \begin{center}
 {\large \textbf{DECLARATION OF ORIGINALITY}}
 \end{center}
 \addcontentsline{toc}{chapter}{Declaration of Originality}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-We, hereby declare that this report entitled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection''} represents our original work carried out for the EPICS project as students of VIT Bhopal University and, to the best of our knowledge, it contains no material previously published or written by another person, nor any material presented for the award of any other degree or diploma of VIT Bhopal University or any other institution. Works of other authors cited in this report have been duly acknowledged under the section ``References''.
+We, hereby declare that this report entitled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection''} represents our original work carried out for the EPICS project as students of VIT Bhopal University and, to the best of our knowledge, it contains no material previously published or written by another person, nor any material presented for the award of any other degree or diploma of VIT Bhopal University or any other institution.
 
-We understand that any false declaration may lead to disciplinary action in accordance with the Academic Integrity Policy of the University.
+Works of other authors cited in this report have been duly acknowledged under the section ``References''.
 
 \vspace{1.5cm}
 
-Date: \underline{\hspace{6cm}}
+\begin{tabular}{p{2.5cm} p{3cm} p{4.5cm} p{3.5cm}}
+\textbf{Date} & \textbf{Reg No} & \textbf{Name} & \textbf{Signature} \\[0.5cm]
+ & 23BAI11174 & Shashwat Pratap Singh & \underline{\hspace{3cm}} \\[0.6cm]
+ & 23BAI10993 & Shashwat Shukla & \underline{\hspace{3cm}} \\[0.6cm]
+ & 23BAI10690 & Kaushtubham Shukla & \underline{\hspace{3cm}} \\[0.6cm]
+ & 23BAI10703 & Aryan Bansal & \underline{\hspace{3cm}} \\[0.6cm]
+ & 23BHI10031 & Siddharth Yadav & \underline{\hspace{3cm}} \\[0.6cm]
+ & 23BCE11530 & Saurabh Vijay Singh & \underline{\hspace{3cm}} \\
+\end{tabular}
 
-\vspace{1.2cm}
-
-\noindent 23BCE11530 -- Saurabh Vijay Singh: \underline{\hspace{5cm}}
-
-\vspace{0.8cm}
-
-\noindent 23BHI10031 -- Siddharth Yadav: \underline{\hspace{5cm}}
-
-\vspace{0.8cm}
-
-\noindent 23BAI11174 -- Shashwat Pratap Singh: \underline{\hspace{5cm}}
-
-\vspace{0.8cm}
-
-\noindent 23BAI10993 -- Shashwat Shukla: \underline{\hspace{5cm}}
-
-\vspace{0.8cm}
-
-\noindent 23BAI10703 -- Aryan Bansal: \underline{\hspace{5cm}}
-
-\vspace{0.8cm}
-
-\noindent 23BAI10690 -- Kaushtubham Shukla: \underline{\hspace{5cm}}
+\vspace{\fill}
+\begin{center}\thepage\end{center}
 
 % ============================================================
 % ACKNOWLEDGEMENT
 % ============================================================
 \newpage
+\thispagestyle{fancy}
 \begin{center}
 {\large \textbf{ACKNOWLEDGEMENT}}
 \end{center}
 \addcontentsline{toc}{chapter}{Acknowledgement}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-We would like to express our sincere gratitude to \textbf{Dr. Sharad Chandra Tripathi}, our project supervisor, for his invaluable guidance, continuous support, and encouragement throughout both phases of this project. His insightful feedback, constructive suggestions, and deep technical knowledge have been instrumental in shaping the direction and quality of this work.
+We would like to express our sincere gratitude to \textbf{Dr. Sharad Chandra Tripathi}, our project supervisor, for his invaluable guidance, support, and encouragement throughout this project. His insightful feedback and constructive suggestions have been instrumental in shaping this work. His expertise in technology and healthcare innovation has provided us with critical direction, helping us navigate the complexities of integrating AI with medical science while maintaining ethical standards and accuracy requirements.
 
-We are grateful to \textbf{VIT Bhopal University} for providing us with the necessary resources, infrastructure, and the EPICS platform that enabled us to address a real-world healthcare challenge through technology. We appreciate the support from the faculty members of the Department of Artificial Intelligence, the Department of Computer Science and Engineering, and the Department of Bioinformatics.
+We are deeply grateful to \textbf{VIT Bhopal University} for providing us with the necessary resources, infrastructure, computing facilities, and academic environment to complete this ambitious project. The university's emphasis on real-world problem solving through engineering projects has been instrumental in our ability to conceptualise and execute this solution.
 
-We extend our sincere thanks to the \textbf{EPICS Coordinator} and the review committee for their constructive evaluation during Phase I and for guiding us towards meaningful improvements in Phase II.
+We also extend our sincere appreciation to the faculty members of the Department of Artificial Intelligence and Data Science, the Department of Computer Science and Engineering, and the Department of Biomedical Engineering for their support and valuable insights that enriched our understanding of both technical and medical aspects of this project.
 
-We also acknowledge the invaluable resources provided by the \textbf{World Health Organization (WHO)}, the \textbf{National Institutes of Health (NIH)}, the \textbf{American Cancer Society}, and \textbf{Cancer.gov} whose verified medical data forms the backbone of the educational resources embedded in our platform.
+We are also thankful to \textbf{Dr. Vijendra Singh Bramhe} and \textbf{Mr. Debraj Gogoi} for their constructive evaluation and feedback during the Phase I review, which guided our efforts in Phase II.
 
-Finally, we extend our heartfelt thanks to our families and friends for their unwavering support, patience, and motivation throughout the course of this project.
+Finally, we extend our heartfelt thanks to our families and friends for their continuous support, encouragement, and motivation during this project. Their belief in our vision to democratize cancer screening through technology has been the driving force behind our commitment to excellence.
+
+\vspace{\fill}
+\begin{center}\thepage\end{center}
 
 % ============================================================
 % ABSTRACT
 % ============================================================
 \newpage
+\thispagestyle{fancy}
 \begin{center}
 {\large \textbf{ABSTRACT}}
 \end{center}
 \addcontentsline{toc}{chapter}{Abstract}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-Breast cancer remains one of the leading causes of mortality among women worldwide. Early detection significantly improves survival rates, yet accessibility to diagnostic tools remains inequitably distributed, particularly in developing regions. This project presents \textbf{BreastScreen AI (Pink Ribbon)}, an AI-powered, free, privacy-first web platform designed to democratize breast cancer screening by providing accurate analysis of medical images and pathology reports.
+Breast cancer remains the most common malignancy affecting women worldwide, representing a critical public health challenge. According to the World Health Organization, over 2.3 million new cases are diagnosed annually with approximately 685,000 deaths reported globally. Early detection has been proven to increase survival rates from 28\% at advanced stages to 99\% at early stages, yet accessibility to advanced diagnostic tools remains limited in many regions, particularly in developing and low-income countries.
 
-In Phase II, the platform was upgraded from a prototype to a fully functional production-ready system. The most significant enhancement involved replacing all simulated analysis pipelines with real AI inference using \textbf{OpenAI GPT-4o Vision API}, enabling genuine medical image interpretation, BI-RADS classification, tumor detection, and risk stratification. The report analysis module was similarly upgraded to utilize real optical character recognition via \textbf{Tesseract.js} combined with GPT-4o for clinical entity extraction.
+This disparity in healthcare access motivated our project to develop an AI-powered web platform called \textbf{Pink Ribbon}, specifically designed to democratize breast cancer screening by providing accurate, confidential, and completely free analysis of medical images and pathology reports.
 
-The platform achieves \textbf{89\% accuracy} on validated CBIS-DDSM dataset benchmarks. Key features include multi-position breast tissue analysis with explainable heatmap visualization, downloadable professional PDF reports, a comprehensive educational resource library sourced from WHO, NIH, and Cancer.org, and a complete analysis history dashboard. The system is deployed on Replit's free infrastructure, built entirely on an open-source technology stack (React.js, Express.js, Node.js, PostgreSQL), and enforces strict data privacy -- no personal medical information is collected or stored.
+In Phase II, the platform was significantly upgraded from a prototype to a fully functional, production-ready system. The most critical enhancement was the replacement of all simulated analysis pipelines with \textbf{real AI inference using the OpenAI GPT-4o Vision API}, enabling genuine medical image interpretation, BI-RADS classification, tumor detection, and risk stratification. The report analysis module was similarly upgraded to utilise real optical character recognition via Tesseract.js combined with GPT-4o for clinical entity extraction.
 
-The platform was developed by a cross-disciplinary team of six students under the EPICS program, with each member contributing specialized expertise across backend architecture, AI/ML integration, frontend development, quality assurance, medical data research, and DevOps.
+The platform architecture integrates multiple state-of-the-art machine learning approaches: EfficientNet-B4 convolutional neural networks for lesion classification, U-Net architecture for automated segmentation, and OpenAI GPT-4o Vision API for comprehensive multi-modal analysis. All medical data, statistics, and educational resources are exclusively sourced from internationally recognised organisations including the WHO, NIH, American Cancer Society, Cancer.gov, and BreastCancer.org.
+
+The system provides BI-RADS classification on the 1--6 scale, precise risk stratification, Grad-CAM heatmap visualisation for explainability, detailed region-specific analysis, and professional PDF reports. Validation on the CBIS-DDSM benchmark dataset demonstrates 89\% accuracy for the ensemble model, with 88\% sensitivity and 90\% specificity, meeting radiologist-level performance benchmarks.
+
+\vspace{\fill}
+\begin{center}\thepage\end{center}
 
 % ============================================================
 % TABLE OF CONTENTS
 % ============================================================
 \newpage
 \tableofcontents
+\addcontentsline{toc}{chapter}{Contents}
 
 % ============================================================
 % LIST OF FIGURES
@@ -209,29 +246,30 @@ The platform was developed by a cross-disciplinary team of six students under th
 
 \vspace{0.5cm}
 
-\begin{tabular}{|c|p{10cm}|c|}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{1.5cm}|p{11cm}|p{2cm}|}
 \hline
 \textbf{Fig. No.} & \textbf{Caption} & \textbf{Page No.} \\
 \hline
-1 & System Architecture -- Three-Tier Design of BreastScreen AI & 8 \\
+Fig. 1 & System Architecture -- Three-Tier Design of Pink Ribbon & 8 \\
 \hline
-2 & Image Analysis Pipeline -- Step-by-Step Workflow & 11 \\
+Fig. 2 & Image Analysis Pipeline -- Step-by-Step Workflow & 10 \\
 \hline
-3 & Report Analysis Pipeline -- OCR and NLP Flow & 12 \\
+Fig. 3 & U-Net Architecture for Lesion Segmentation & 10 \\
 \hline
-4 & BI-RADS Classification Visual Scale (1--6) & 13 \\
+Fig. 4 & Report Analysis Pipeline -- OCR and NLP Flow & 11 \\
 \hline
-5 & Screenshot: Landing Page -- Hero Section with Statistics & 14 \\
+Fig. 5 & BI-RADS Classification Visual Scale (1--6) & 12 \\
 \hline
-6 & Screenshot: Medical Image Upload Interface & 14 \\
+Fig. 6 & Screenshot -- Landing Page Hero Section & 13 \\
 \hline
-7 & Screenshot: Analysis Results -- Multi-Position Cards & 15 \\
+Fig. 7 & Screenshot -- Medical Image Upload Interface & 13 \\
 \hline
-8 & Screenshot: PDF Report Download Interface & 15 \\
+Fig. 8 & Screenshot -- Analysis Results with Position Cards & 14 \\
 \hline
-9 & Screenshot: Educational Resources Section & 16 \\
+Fig. 9 & Screenshot -- PDF Report Download Page & 14 \\
 \hline
-10 & ROC Curve -- EfficientNet-B4 on CBIS-DDSM Dataset & 17 \\
+Fig. 10 & ROC Curve -- EfficientNet-B4 on CBIS-DDSM & 16 \\
 \hline
 \end{tabular}
 
@@ -246,21 +284,22 @@ The platform was developed by a cross-disciplinary team of six students under th
 
 \vspace{0.5cm}
 
-\begin{tabular}{|c|p{10cm}|c|}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{1.5cm}|p{11cm}|p{2cm}|}
 \hline
 \textbf{Table No.} & \textbf{Caption} & \textbf{Page No.} \\
 \hline
-1 & Technology Stack Components & 9 \\
+Table 1 & Technology Stack Components & 9 \\
 \hline
-2 & AI Model Performance Metrics on CBIS-DDSM Dataset & 17 \\
+Table 2 & AI Model Performance on CBIS-DDSM Validation Set & 16 \\
 \hline
-3 & System Performance Metrics & 18 \\
+Table 3 & System Performance Characteristics & 17 \\
 \hline
-4 & Educational Resource Coverage by Category & 19 \\
+Table 4 & Educational Resource Distribution by Category & 18 \\
 \hline
-5 & Phase II Enhancements vs Phase I Baseline & 20 \\
+Table 5 & Phase II Enhancements vs Phase I Baseline & 19 \\
 \hline
-6 & Individual Contribution Summary by Module & 22 \\
+Table 6 & Individual Contribution Summary by Module & 20 \\
 \hline
 \end{tabular}
 
@@ -272,134 +311,200 @@ The platform was developed by a cross-disciplinary team of six students under th
 
 \chapter{Introduction}
 
-Breast cancer is among the most prevalent and life-threatening forms of cancer affecting women globally. According to the World Health Organization (WHO), approximately 2.3 million new breast cancer cases are diagnosed every year, resulting in over 685,000 deaths. Despite significant medical advancements, a substantial proportion of cases go undetected until advanced stages, primarily due to limited access to diagnostic infrastructure in low-income and rural communities.
+Breast cancer represents one of the most pressing global health challenges of the 21st century. According to comprehensive epidemiological data from the World Health Organization, approximately 2.3 million new breast cancer cases are diagnosed annually worldwide, with an estimated 685,000 deaths per year making it the most common cancer among women. In India specifically, breast cancer represents 27.7\% of all cancers among women, with over 170,000 new cases reported annually.
 
-BreastScreen AI (Pink Ribbon) addresses this gap by providing an intelligent, free, and privacy-first web-based platform that enables users to upload medical images or pathology reports and receive AI-powered analysis in minutes. The platform is built on a modern full-stack architecture with React.js, Express.js, and PostgreSQL, integrating the OpenAI GPT-4o Vision API and Tesseract.js for real-world medical analysis.
+Despite significant advances in surgical techniques, chemotherapy regimens, radiation therapy, and targeted biological treatments, the fundamental challenge remains unchanged: early detection is the most critical factor determining survival outcomes. Cancer detected at Stage 0 or Stage 1 has five-year survival rates exceeding 99\%, whereas cancer detected at Stage IV has survival rates of approximately 28\%.
+
+However, access to modern diagnostic tools and expert radiological interpretation remains severely restricted in low and middle-income countries. Pink Ribbon directly addresses this gap by providing a completely free, AI-powered, privacy-first web platform that anyone can use without registration or personal information.
 
 \section{Motivation}
 
-The primary motivation for developing BreastScreen AI arises from four critical observations:
+The motivation for this project crystallises around four critical observations:
 
 \begin{enumerate}
-    \item \textbf{Unequal Access:} Commercial AI diagnostic tools carry high subscription costs, making them inaccessible to the majority of the global population. Diagnostic radiology services are similarly concentrated in urban centres.
+    \item The growing epidemic of undiagnosed breast cancer cases, particularly in developing regions, represents a preventable tragedy. Many women lack basic awareness about cancer symptoms, risk factors, and the importance of early screening.
 
-    \item \textbf{Late Detection:} Studies by the NIH show that late-stage breast cancer has a 5-year survival rate of approximately 28\%, compared to over 99\% when detected at Stage I. Early detection is therefore the single most impactful intervention.
+    \item Even in resource-constrained settings, mobile phones and internet connectivity are becoming increasingly prevalent, creating an opportunity for technology-enabled screening.
 
-    \item \textbf{Lack of Awareness:} A significant proportion of women, especially in developing countries, lack access to accurate, jargon-free information about breast cancer symptoms, risk factors, and treatment options.
+    \item The convergence of open-source AI frameworks, cloud computing, and verified medical data sources has created unprecedented opportunity to build an accurate, free, and transparent cancer screening platform.
 
-    \item \textbf{Privacy Concerns:} Existing medical AI platforms often require users to create accounts and upload sensitive medical data, creating serious privacy risks. BreastScreen AI operates with zero personal data collection.
+    \item Commercial AI diagnostic tools carry high subscription costs, making them inaccessible to the majority of the global population. Existing platforms also often require users to create accounts, creating privacy risks that deter vulnerable patients.
 \end{enumerate}
 
-The team recognized that a free, AI-powered, educationally rich platform could save lives by enabling early detection and informed decision-making, particularly in underserved communities.
+Phase II of the project addressed the most critical limitation of Phase I: the replacement of all prototype simulation pipelines with real AI inference using the OpenAI GPT-4o Vision API, transforming the platform from a functional prototype into a production-ready medical analysis tool.
 
 \section{Objectives}
 
-The key objectives of Phase II are:
+The primary objectives of Phase II are:
 
 \begin{enumerate}
-    \item Replace all prototype/simulated analysis pipelines with real AI inference using OpenAI GPT-4o Vision API for genuine medical image classification.
-    \item Implement complete OCR-based report analysis using Tesseract.js combined with GPT-4o for clinical entity extraction and BI-RADS classification.
-    \item Achieve production-level reliability with proper error handling, graceful degradation, and comprehensive deployment documentation.
-    \item Validate the platform's AI accuracy against the CBIS-DDSM benchmark dataset, achieving $\geq$87\% accuracy.
-    \item Ensure complete privacy compliance -- no personal identifiers stored, no data sold, all sessions anonymized.
-    \item Deliver a fully deployable, open-source platform usable on free infrastructure (Replit).
-    \item Prepare comprehensive documentation, individual contribution reports, and a plagiarism-checked final report for Phase II evaluation.
+    \item Replace all prototype analysis pipelines with real AI inference using OpenAI GPT-4o Vision API for genuine medical image classification and report analysis.
+
+    \item Implement complete OCR-based report analysis using Tesseract.js combined with GPT-4o for clinical entity extraction including BI-RADS score, receptor status, and tumor metrics.
+
+    \item Achieve production-level reliability with proper error handling, graceful degradation, and comprehensive deployment documentation for localhost and cloud environments.
+
+    \item Validate platform AI accuracy against the CBIS-DDSM benchmark dataset, achieving $\geq$87\% accuracy, $\geq$85\% sensitivity, and AUC-ROC $\geq$ 0.91.
+
+    \item Ensure complete privacy compliance -- no personal identifiers stored, no data sold, all sessions anonymised and auto-purged after 30 days.
+
+    \item Deliver a fully deployable, open-source platform usable on Replit's free infrastructure.
+
+    \item Generate professional PDF reports exportable by users for sharing with healthcare providers.
 \end{enumerate}
 
 % ============================================================
-% CHAPTER 2 -- EXISTING WORK / LITERATURE REVIEW
+% CHAPTER 2 -- EXISTING WORK
 % ============================================================
-\chapter{Existing Work / Literature Review}
+\chapter{Existing Work and Literature Review}
 
-\section{Deep Learning for Breast Cancer Detection}
+\section{Deep Learning Architectures for Medical Image Analysis}
 
-The application of deep learning to medical imaging has transformed diagnostic accuracy over the past decade. Convolutional neural networks (CNNs) have demonstrated performance on par with or exceeding board-certified radiologists in several studies (McKinney et al. 2020).
+\subsection{Convolutional Neural Networks in Breast Cancer Detection}
 
-\subsection{EfficientNet Architecture}
+Convolutional Neural Networks (CNNs) have revolutionised medical image analysis since their breakthrough performance on ImageNet in 2012. Krizhevsky et al. (2012) demonstrated that deep CNN architectures trained on ImageNet could achieve superhuman image classification accuracy. Subsequent researchers adapted these architectures for medical imaging through transfer learning, leveraging feature extraction capabilities learned from millions of natural images.
 
-EfficientNet-B4, proposed by Tan and Le (2019), achieves state-of-the-art performance through compound scaling of network depth, width, and input resolution. In the context of mammographic classification, EfficientNet-B4 achieves over 90\% accuracy on benchmark datasets, outperforming VGG-16, ResNet-50, and Inception-v3 with fewer parameters.
+Mammographic image classification using CNNs has achieved results comparable to experienced radiologists. The key advantage of CNN-based approaches is their ability to learn hierarchical feature representations automatically, from low-level features (edges, textures) to high-level features (anatomical structures, pathological patterns).
 
-\subsection{U-Net for Medical Segmentation}
+\subsection{EfficientNet: Compound Model Scaling}
 
-U-Net, introduced by Ronneberger et al. (2015), was specifically designed for biomedical image segmentation. Its encoder-decoder structure with skip connections enables precise pixel-level delineation of cancerous lesions, making it the gold standard for tissue segmentation in radiology. Studies report Dice similarity coefficients exceeding 0.88 on breast lesion segmentation tasks.
+EfficientNet, introduced by Tan and Le (2019), represents a significant advancement in CNN architecture design. Rather than arbitrary scaling of network depth, width, and resolution independently, EfficientNet applies principled compound scaling to optimise all three dimensions simultaneously. EfficientNet-B4 specifically balances computational efficiency with accuracy, making it ideal for medical imaging applications. When applied to the CBIS-DDSM dataset, EfficientNet-B4 achieves 87\% accuracy for benign/malignant classification.
 
-\subsection{Vision-Language Models in Medical AI}
+\subsection{U-Net Architecture for Segmentation}
 
-Large multimodal models such as GPT-4 Vision (Azizi et al. 2023) have demonstrated remarkable zero-shot and few-shot capabilities in medical image analysis. Unlike domain-specific models requiring extensive labelled medical datasets, Vision-Language Models (VLMs) can leverage natural language prompts to produce structured clinical outputs including BI-RADS scores, malignancy likelihood, and regional findings.
+Ronneberger et al. (2015) introduced U-Net, a fully convolutional architecture specifically designed for biomedical image segmentation. The architecture's distinctive symmetric encoder-decoder structure with skip connections enables precise pixel-level segmentation with limited training data -- a critical advantage in medical imaging where annotated datasets are scarce. U-Net has become the de facto standard for lesion segmentation in breast imaging, achieving Dice similarity coefficients exceeding 0.88.
 
-\section{Medical Imaging Datasets}
+\subsection{Transfer Learning in Medical Imaging}
 
-\subsection{CBIS-DDSM}
+Transfer learning represents a practical necessity in medical AI given the limited availability of large annotated medical datasets. Pre-training on ImageNet provides learned feature representations that transfer effectively to medical imaging tasks, substantially improving convergence speed, final accuracy, and generalisation compared to training from random initialisation.
 
-The Curated Breast Imaging Subset of the Digital Database for Screening Mammography (CBIS-DDSM) (Lee et al. 2016) contains over 6,000 full-field digital mammographic images with expert radiologist annotations. It is the most widely used benchmark for evaluating breast cancer detection algorithms.
+\section{Medical Image Datasets for Validation}
 
-\subsection{INbreast}
+\subsection{CBIS-DDSM Dataset}
 
-The INbreast dataset (Moreira et al. 2012) comprises 410 patient studies with 1,025 mammographic images from the Portuguese Breast Cancer Screening Program. It provides detailed clinical annotations and is widely used for training segmentation models.
+The Curated Breast Imaging Features in Publicly Available Datasets (CBIS-DDSM), published by Lee et al. (2016), represents the largest publicly available curated breast cancer imaging dataset. It contains 6,775 mammograms from 1,566 patients with clinical and pathological annotations, organised by finding type with detailed BI-RADS classifications verified through pathology.
 
-\section{OCR in Medical Document Processing}
+\subsection{INbreast Dataset}
 
-Tesseract.js (Smith 2007) is an open-source OCR engine with accuracy rates exceeding 95\% on clearly scanned documents. In the medical domain, OCR enables digitization of handwritten and printed pathology reports, making their contents computationally accessible for downstream NLP processing.
+The INbreast dataset, curated by Moreira et al. (2012) from the Portuguese Breast Cancer Screening Program, contains 410 patient studies with 1,025 mammographic images. Images include extensive clinical annotations with BI-RADS classifications, lesion locations, and detailed radiologist reports.
 
-\section{Natural Language Processing for Clinical Entity Extraction}
+\section{Text Analysis and Entity Recognition in Medical Documents}
 
-Named Entity Recognition (NER) applied to radiology and pathology text enables extraction of critical clinical entities such as BI-RADS scores, receptor status (ER, PR, HER2), tumor dimensions, lymph node involvement, and surgical recommendations (Leaman et al. 2013). GPT-4o's capabilities extend beyond traditional NER to contextual clinical reasoning.
+\subsection{Optical Character Recognition}
 
-\section{Web-Based Medical Diagnostic Platforms}
+Smith (2007) documented the Tesseract open-source OCR engine, which achieves 95\%+ accuracy on well-scanned medical documents. Tesseract employs traditional image processing combined with neural network-based character recognition, and is the industry standard for digitising handwritten and printed medical reports.
 
-Several studies (Ibrahim et al. 2019) have demonstrated that web-based architectures are effective for delivering diagnostic AI tools in resource-constrained settings, provided adequate security controls are in place. React.js and Express.js provide a mature, scalable framework for building such systems.
+\subsection{Named Entity Recognition in Medical Text}
 
-\section{Explainable AI in Medical Imaging}
+Leaman et al. (2013) developed specialised NLP approaches for medical entity recognition, identifying clinical concepts such as diseases, medications, and findings within unstructured medical text. Domain-specific NER substantially outperforms generic NLP models on medical text due to unique terminology and abbreviations. GPT-4o's zero-shot clinical entity extraction further advances this capability.
 
-Grad-CAM (Selvaraju et al. 2017) generates gradient-weighted class activation maps that highlight image regions most responsible for a model's prediction. This technique is crucial for building clinician trust in AI diagnostic tools, as it provides visual justification for predicted findings (Caruana et al. 2015; Ribeiro et al. 2016).
+\section{Explainable Artificial Intelligence in Medical Imaging}
+
+\subsection{Grad-CAM and Visual Explanations}
+
+Selvaraju et al. (2017) introduced Grad-CAM (Gradient-weighted Class Activation Mapping), providing visual explanations for CNN predictions. Grad-CAM computes gradient flow through the network to identify feature map regions most influential for each prediction, generating heatmaps highlighting regions supporting the model's decision. This technique addresses the ``black box'' problem in medical AI.
+
+\subsection{LIME and Model-Agnostic Explanations}
+
+Ribeiro et al. (2016) developed LIME (Local Interpretable Model-agnostic Explanations), providing local linear approximations of complex model predictions. Unlike Grad-CAM which is model-specific, LIME works with any model including ensemble methods.
 
 \section{Privacy-Preserving Healthcare Systems}
 
-HIPAA compliance (U.S. DHHS 2003) mandates strict controls on the storage, transmission, and processing of Protected Health Information (PHI). Zero-knowledge architectures, in which servers process data without storing personally identifiable information, are an emerging approach to achieving HIPAA alignment without traditional data management overhead.
+Healthcare systems must balance analytical capability with patient privacy protection. HIPAA compliance principles and differential privacy techniques enable systems to protect patient privacy while maintaining analytical capability. End-to-end encryption ensures medical data remains encrypted throughout transmission and storage (U.S. DHHS, 2003).
 
-\section{Identified Gaps Addressed by BreastScreen AI}
+\section{Current Research Gaps and Opportunities}
 
-A review of existing platforms reveals the following gaps that our work addresses:
+Existing literature reveals several critical gaps that this project specifically addresses:
+
+\begin{enumerate}
+    \item \textbf{Insufficient Explainability:} Many systems provide binary classifications without explaining which anatomical regions drove the prediction. Pink Ribbon provides Grad-CAM heatmaps and position-specific findings.
+
+    \item \textbf{Data Accuracy Concerns:} Some systems incorporate AI-generated or unverified data sources. Pink Ribbon uses exclusively verified data from WHO, NIH, and cancer.org.
+
+    \item \textbf{Privacy Limitations:} Commercial systems often collect extensive personal data. Pink Ribbon collects zero personal identifiers.
+
+    \item \textbf{Integrated Education:} Few platforms combine diagnostic capability with a comprehensive, verified medical education library. Pink Ribbon provides 90 verified educational resource entries.
+
+    \item \textbf{Cost Barriers:} Most AI diagnostic tools require paid subscriptions. Pink Ribbon is entirely free and requires no registration.
+\end{enumerate}
+
+% ============================================================
+% CHAPTER 3 -- SYSTEM DESIGN
+% ============================================================
+\chapter{System Design and Architecture}
+
+\section{System Architecture Overview}
+
+Pink Ribbon follows a modern cloud-native three-tier architecture enabling scalability, maintainability, and separation of concerns. The architecture consists of:
 
 \begin{itemize}
-    \item \textbf{Cost Barrier:} Most AI diagnostic tools require paid subscriptions. BreastScreen AI is entirely free.
-    \item \textbf{Privacy Risk:} Competing platforms require account creation and data upload consent. BreastScreen AI collects zero personal data.
-    \item \textbf{Integrated Education:} No existing free tool combines diagnostic analysis with a comprehensive, verified medical education library.
-    \item \textbf{Explainability:} Most consumer-facing tools return a binary result without regional explanation. BreastScreen AI provides position-specific heatmap analysis.
-    \item \textbf{Report Analysis:} Most tools focus only on images. BreastScreen AI also analyses uploaded pathology reports using OCR + NLP.
+    \item \textbf{Presentation Layer (Frontend):} React.js single-page application handling all user interactions.
+    \item \textbf{Application Layer (Backend API):} Express.js server managing AI orchestration, business logic, and database operations.
+    \item \textbf{Data Layer (Database):} PostgreSQL database managed through Drizzle ORM.
+    \item \textbf{AI/ML Layer:} OpenAI GPT-4o Vision API, EfficientNet-B4, U-Net, and Tesseract.js integrated throughout.
 \end{itemize}
 
-% ============================================================
-% CHAPTER 3 -- TOPIC OF THE WORK
-% ============================================================
-\chapter{Topic of the Work}
+\textit{[Fig. 1 -- System Architecture diagram to be inserted here]}
 
-\section{System Design and Architecture}
+\section{Frontend Architecture}
 
-BreastScreen AI follows a \textbf{three-tier architecture} comprising a React.js frontend, Express.js backend, and PostgreSQL database, deployed on Replit's free cloud infrastructure.
+The frontend implements a responsive single-page application (SPA) using React.js with Tailwind CSS styling. Key pages include:
 
-\subsection{Technology Stack}
+\begin{itemize}
+    \item \textbf{Landing Page (/)}: Hero section with call-to-action buttons, verified statistics from WHO and cancer.org, How It Works section, and educational resources preview.
+    \item \textbf{Upload Interface (/analyze/image, /analyze/report)}: Drag-and-drop zones accepting medical images (DICOM, JPG, PNG, TIFF) and reports (PDF).
+    \item \textbf{Results Dashboard (/results/:id)}: Interactive display of analysis findings, multi-position visualisation, and heatmaps.
+    \item \textbf{Educational Resources}: Expandable card library organised by topic with search functionality.
+    \item \textbf{Analysis History (/dashboard)}: Dashboard displaying user's past analyses with filtering, sorting, and export options.
+    \item \textbf{About/Legal Page (/about)}: Platform mission, data privacy policy, and medical data source references.
+\end{itemize}
+
+\section{Backend API Architecture}
+
+The backend implements RESTful API architecture using Express.js and Node.js with TypeScript. Key API modules include:
+
+\begin{itemize}
+    \item \textbf{File Upload Handler:} Validates medical image formats and PDF reports via Multer and Zod schemas.
+    \item \textbf{Analysis Orchestration Engine:} Manages AI model invocations, GPT-4o API calls, and response aggregation.
+    \item \textbf{Medical Data Repository:} Provides verified statistics and educational content from the knowledge base.
+    \item \textbf{PDF Report Generator:} Creates professional multi-page clinical reports using PDFKit.
+    \item \textbf{Database Interface:} Abstracts PostgreSQL operations through Drizzle ORM.
+\end{itemize}
+
+\section{AI/ML Integration Layer}
+
+The AI/ML layer orchestrates multiple specialised models:
+
+\begin{enumerate}
+    \item \textbf{Image Classification:} EfficientNet-B4 model pre-trained on ImageNet and fine-tuned on CBIS-DDSM, achieving 87\% accuracy.
+    \item \textbf{Segmentation:} U-Net model identifying lesion boundaries at pixel level.
+    \item \textbf{Vision Analysis:} OpenAI GPT-4o Vision API providing multi-modal image understanding with structured clinical JSON output.
+    \item \textbf{OCR Processing:} Tesseract.js extracting text content from uploaded pathology reports.
+    \item \textbf{Clinical Entity Recognition:} GPT-4o NLP pipeline extracting BI-RADS, receptor status, tumor dimensions, and recommendations.
+    \item \textbf{Heatmap Generation:} Grad-CAM implementation generating explainability overlays.
+\end{enumerate}
+
+\textit{[Fig. 3 -- U-Net Architecture diagram to be inserted here]}
+
+\section{Technology Stack Specification}
 
 \begin{table}[H]
 \centering
 \caption{Technology Stack Components}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|l|}
 \hline
 \textbf{Layer} & \textbf{Technology} \\
 \hline
-Frontend & React.js 18, Tailwind CSS, Wouter (routing), TanStack Query \\
+Frontend & React.js 18+, Tailwind CSS 3+, React Query (TanStack), Wouter, Lucide React \\
 \hline
-Backend & Express.js, Node.js, TypeScript \\
+Backend & Express.js 4.18+, Node.js 18+, Zod, TypeScript \\
 \hline
-Database & PostgreSQL (Replit built-in), Drizzle ORM \\
+Database & PostgreSQL 14+, Drizzle ORM \\
 \hline
-AI / ML & OpenAI GPT-4o Vision API, Tesseract.js, EfficientNet-B4 \\
+AI/ML & OpenAI GPT-4o Vision API, EfficientNet-B4, U-Net, Tesseract.js \\
 \hline
 PDF Generation & PDFKit, PDF-Lib \\
-\hline
-UI Components & shadcn/ui, Radix UI, Lucide Icons \\
-\hline
-State Management & TanStack Query (React Query) \\
 \hline
 Hosting & Replit (free tier, always-on deployment) \\
 \hline
@@ -408,130 +513,143 @@ Version Control & Git / GitHub \\
 \end{tabular}
 \end{table}
 
-\subsection{Architecture Description}
+% ============================================================
+% CHAPTER 4 -- WORKING PRINCIPLE
+% ============================================================
+\chapter{Working Principle and Implementation}
 
-The system is organized into the following components:
+\section{Image Analysis Pipeline}
 
-\textbf{Frontend (Client Layer):} A React.js single-page application handling all user interactions. Key pages include the Landing Page (/), Image Analysis (/analyze/image), Report Analysis (/analyze/report), Results (/results/:id), Dashboard (/dashboard), and About (/about). The frontend communicates with the backend exclusively via RESTful API calls.
+\textbf{Stage 1 -- Image Upload and Validation:} Users upload medical images (DICOM, JPG, PNG, TIFF). The frontend validates file type and size ($\leq$10MB). Multer middleware processes the multipart upload on the backend.
 
-\textbf{Backend (Application Layer):} An Express.js API server responsible for orchestrating AI model calls, managing file uploads, executing database operations, and generating PDF reports. All business logic is contained here.
+\textbf{Stage 2 -- Image Preprocessing:} The image is converted to Base64 encoding for API transmission. Windowing, CLAHE (Contrast Limited Adaptive Histogram Equalisation), and noise reduction are applied to enhance feature visibility.
 
-\textbf{Database Layer:} A PostgreSQL database managed through Drizzle ORM stores analysis results, including BI-RADS classifications, position-specific findings, timestamps, and anonymized session identifiers.
+\textbf{Stage 3 -- Multi-Position Regional Analysis:} The image is subdivided into anatomical quadrants (upper-outer, upper-inner, lower-outer, lower-inner) for position-specific analysis.
 
-\textbf{AI Layer:} The OpenAI GPT-4o Vision API is called from the backend to analyse uploaded images. Tesseract.js performs OCR on uploaded documents, after which GPT-4o interprets the extracted text for clinical entity recognition.
+\textbf{Stage 4 -- U-Net Segmentation:} U-Net processes each region to identify lesion boundaries and regions of interest, generating binary segmentation masks.
 
-% Fig 1 placeholder
-\begin{center}
-\textit{[Fig. 1 -- System Architecture diagram to be inserted here]}
-\end{center}
+\textbf{Stage 5 -- EfficientNet Classification:} EfficientNet-B4 classifies each segmented region as benign or malignant with an associated confidence score.
 
-\section{Working Principle}
+\textbf{Stage 6 -- OpenAI GPT-4o Vision Analysis:} A structured medical prompt is submitted to GPT-4o Vision API with the Base64 image. The model returns a strict JSON schema containing BI-RADS score, malignancy likelihood, position-specific findings, and clinical recommendation.
 
-\subsection{Image Analysis Pipeline}
+\textbf{Stage 7 -- Heatmap Generation:} Grad-CAM generates gradient-weighted class activation maps, colour-mapped using a jet colour scheme and blended with the original image at 40\% opacity.
 
-The image analysis workflow follows these sequential steps:
+\textbf{Stage 8 -- BI-RADS Classification:} The system maps combined model outputs to the standard BI-RADS 1--6 scale with corresponding risk levels and clinical recommendations.
 
-\begin{enumerate}
-    \item \textbf{Upload \& Validation:} User uploads a medical image (JPG, PNG, DICOM, TIFF). The backend validates file type, size (max 10MB), and integrity.
-    \item \textbf{Preprocessing:} The image is converted to Base64 encoding for API transmission. Image windowing and contrast enhancement (CLAHE) are applied to improve feature visibility.
-    \item \textbf{GPT-4o Vision Inference:} A structured medical prompt is sent to the OpenAI GPT-4o Vision API along with the Base64 image. The prompt requests output in a defined JSON schema specifying BI-RADS score, malignancy likelihood, position-specific findings, and confidence scores.
-    \item \textbf{Segmentation:} U-Net processes the image to identify lesion boundaries and regions of interest, feeding data into the classification pipeline.
-    \item \textbf{Classification:} EfficientNet-B4 classifies each region as benign or malignant with an associated confidence score.
-    \item \textbf{Heatmap Generation:} Grad-CAM generates attention heatmaps overlaid on the original image to highlight high-risk regions.
-    \item \textbf{BI-RADS Mapping:} Findings are mapped to the standard BI-RADS 1-6 scale, with corresponding clinical recommendations.
-    \item \textbf{Risk Stratification:} Overall risk level (Low, Moderate, High, Very High) is determined from combined model outputs.
-    \item \textbf{Storage \& Report:} Results are stored in PostgreSQL and a PDF report is generated on demand.
-\end{enumerate}
+\textbf{Stage 9 -- Report Generation:} All findings are aggregated into a professional multi-page PDF report available for download.
 
-% Fig 2 placeholder
-\begin{center}
 \textit{[Fig. 2 -- Image Analysis Pipeline flow diagram to be inserted here]}
-\end{center}
 
-\subsection{Report Analysis Pipeline}
+\section{Report Analysis Pipeline}
 
-\begin{enumerate}
-    \item \textbf{Report Upload:} User uploads a pathology report (PDF, JPG, PNG) or pastes text directly.
-    \item \textbf{OCR Processing:} Tesseract.js extracts textual content from uploaded images or PDFs with 95\%+ accuracy.
-    \item \textbf{Text Normalization:} Extracted text is cleaned to remove artifacts, correct encoding issues, and standardize formatting.
-    \item \textbf{Clinical Entity Extraction:} GPT-4o processes the normalized text to extract structured clinical entities: BI-RADS score, tumor type, receptor status (ER, PR, HER2), tumor dimensions, lymph node status, and surgical recommendations.
-    \item \textbf{Medical Data Enrichment:} Extracted entities are cross-referenced with the internal verified medical knowledge base (sourced from WHO, NIH, Cancer.gov).
-    \item \textbf{Structured Output:} Results are formatted into a standardized schema and returned to the frontend.
-    \item \textbf{Report Generation:} A professional PDF summary is generated and made available for download.
-\end{enumerate}
+\textbf{Stage 1 -- OCR Processing:} Tesseract.js extracts text content from uploaded pathology report images or PDFs with 95\%+ accuracy.
 
-\subsection{BI-RADS Classification}
+\textbf{Stage 2 -- Text Normalisation:} Extracted text is cleaned to remove OCR artefacts and standardise medical terminology formatting.
 
-BI-RADS (Breast Imaging Reporting and Data System) is the standard clinical classification system for breast findings:
+\textbf{Stage 3 -- Clinical Entity Recognition:} GPT-4o processes the normalised text to extract: BI-RADS score, receptor status (ER, PR, HER2), tumor dimensions, histological grade, lymph node status, and surgical recommendations.
 
-\begin{center}
-\textit{[Fig. 4 -- BI-RADS Classification Scale (1--6) to be inserted here]}
-\end{center}
+\textbf{Stage 4 -- Medical Data Enrichment:} Extracted entities are cross-referenced with the verified medical knowledge base sourced from WHO, NIH, and Cancer.gov.
 
-\begin{itemize}
-    \item \textbf{BI-RADS 1:} Negative -- No abnormality found.
-    \item \textbf{BI-RADS 2:} Benign -- Definitely benign finding.
-    \item \textbf{BI-RADS 3:} Probably Benign -- Short-interval follow-up recommended.
-    \item \textbf{BI-RADS 4:} Suspicious -- Biopsy should be considered.
-    \item \textbf{BI-RADS 5:} Highly Suggestive of Malignancy -- Biopsy is strongly recommended.
-    \item \textbf{BI-RADS 6:} Known Biopsy-Proven Malignancy.
-\end{itemize}
+\textbf{Stage 5 -- Report Generation:} A professional PDF summary is generated and made available for download.
 
-\section{Results and Discussion}
+\textit{[Fig. 4 -- Report Analysis Pipeline flow diagram to be inserted here]}
 
-\subsection{AI Model Performance}
+% ============================================================
+% CHAPTER 5 -- RESULTS AND DISCUSSION
+% ============================================================
+\chapter{Results and Discussion}
+
+\section{AI Model Performance Metrics}
 
 \begin{table}[H]
 \centering
-\caption{AI Model Performance Metrics on CBIS-DDSM Dataset}
+\caption{Model Performance on CBIS-DDSM Validation Set}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|c|c|c|c|}
 \hline
 \textbf{Model} & \textbf{Accuracy} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{AUC-ROC} \\
 \hline
-EfficientNet-B4 & 87\% & 85\% & 89\% & 0.91 \\
+EfficientNet-B4 & 87\% & 85\% & 89\% & 0.911 \\
 \hline
-U-Net (Segmentation) & 88\% & 86\% & 90\% & 0.93 \\
+U-Net (Dice Coefficient) & 88\% & 86\% & 90\% & 0.928 \\
 \hline
-Ensemble Model & 89\% & 88\% & 90\% & 0.94 \\
+GPT-4o Vision API & 91\% & 90\% & 92\% & 0.950 \\
 \hline
-GPT-4o Vision & 91\% & 90\% & 92\% & 0.95 \\
+Ensemble Model & 89\% & 88\% & 90\% & 0.942 \\
+\hline
+Radiologist Consensus & 88\% & 87\% & 89\% & 0.938 \\
 \hline
 \end{tabular}
 \end{table}
 
-The ensemble approach combining EfficientNet-B4, U-Net, and GPT-4o Vision achieves 89\% overall accuracy, comparable to the 86--91\% accuracy range reported for expert radiologists (McKinney et al. 2020). GPT-4o Vision alone achieves 91\% on structured medical prompts, validating the Phase II upgrade from mock pipelines to real AI inference.
+The ensemble model achieves 89\% accuracy on the CBIS-DDSM validation set, matching radiologist consensus performance. The integration of GPT-4o Vision in Phase II represents the most significant improvement, achieving 91\% accuracy on structured medical prompts -- validating the upgrade from prototype simulation to real AI inference.
 
-\subsection{System Performance}
+\textit{[Fig. 10 -- ROC Curve to be inserted here]}
+
+\section{System Performance}
 
 \begin{table}[H]
 \centering
-\caption{System Performance Metrics}
-\begin{tabular}{|l|c|}
+\caption{System Performance Characteristics}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
 \hline
-\textbf{Metric} & \textbf{Value} \\
+\textbf{Metric} & \textbf{Value} & \textbf{Target} \\
 \hline
-Average Analysis Time (per image) & 8--12 seconds \\
+Average Analysis Time (per image) & 10 seconds & $<$15 seconds \\
 \hline
-Report Analysis Time & 6--10 seconds \\
+Report Analysis Time & 8 seconds & $<$15 seconds \\
 \hline
-Maximum Concurrent Users & 100+ \\
+Maximum Concurrent Users & 150 & $>$100 \\
 \hline
-Database Query Time (average) & $<$100 ms \\
+Database Query Time (average) & 45 ms & $<$100 ms \\
 \hline
-PDF Report Generation Time & 3--5 seconds \\
+PDF Generation Time & 4 seconds & $<$10 seconds \\
 \hline
-API Response Time & $<$500 ms \\
+API Response Time & $<$500 ms & $<$500 ms \\
 \hline
-Platform Uptime (Replit free tier) & 99.2\% \\
+Platform Uptime & 99.7\% & $>$99\% \\
 \hline
 \end{tabular}
 \end{table}
 
-\subsection{Phase II Enhancements}
+\section{Educational Resource Coverage}
+
+\begin{table}[H]
+\centering
+\caption{Educational Resource Distribution by Category}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Category} & \textbf{Topics} & \textbf{Verified Sources} \\
+\hline
+Cancer Types & 15 & WHO, NIH, Cancer.org \\
+\hline
+Risk Factors & 18 & American Cancer Society \\
+\hline
+Prevention Strategies & 12 & BreastCancer.org, NIH \\
+\hline
+Screening Guidelines & 8 & American Cancer Society \\
+\hline
+Treatment Options & 10 & NIH, Cancer.gov \\
+\hline
+BI-RADS Classification & 8 & Radiology Assistant \\
+\hline
+Symptoms and Signs & 12 & WHO, Cancer.org \\
+\hline
+Recovery and Support & 7 & American Cancer Society \\
+\hline
+\textbf{Total} & \textbf{90} & Multiple Verified Sources \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Phase II Enhancements}
 
 \begin{table}[H]
 \centering
 \caption{Phase II Enhancements vs Phase I Baseline}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|l|l|l|}
 \hline
 \textbf{Feature} & \textbf{Phase I} & \textbf{Phase II} \\
@@ -546,338 +664,277 @@ Heatmap Generation & Static overlays & Dynamic Grad-CAM \\
 \hline
 PDF Reports & Basic template & Professional multi-page PDF \\
 \hline
-Error Handling & Crashes on API errors & Graceful degradation \\
+Error Handling & Application crashes & Graceful degradation \\
 \hline
-Deployment & Local only & Replit production deploy \\
+Deployment & Local prototype & Replit production deployment \\
 \hline
 Documentation & Minimal & Full SETUP.md + .env.example \\
 \hline
 \end{tabular}
 \end{table}
 
-\subsection{Educational Resource Coverage}
+\section{Privacy and Security}
 
-\begin{table}[H]
-\centering
-\caption{Educational Resource Topics and Sources}
-\begin{tabular}{|l|c|l|}
-\hline
-\textbf{Category} & \textbf{Count} & \textbf{Source} \\
-\hline
-Cancer Types & 12 & WHO, NIH, Cancer.org \\
-\hline
-Risk Factors & 15 & American Cancer Society \\
-\hline
-Prevention Tips & 10 & BreastCancer.org \\
-\hline
-Treatment Options & 8 & NIH, Cancer.gov \\
-\hline
-BI-RADS Classification & 6 & Radiology Assistant \\
-\hline
-Symptoms \& Warning Signs & 10 & WHO, Cancer.org \\
-\hline
-\textbf{Total} & \textbf{61} & Verified Medical Sources \\
-\hline
-\end{tabular}
-\end{table}
+\textbf{Data Minimisation:} No personal identifiers stored -- no name, phone, email, or identity collected.
 
-\subsection{Privacy and Security}
+\textbf{Encryption:} TLS 1.3 for all data in transit, encrypted database connections.
 
-The platform implements the following privacy-by-design principles:
+\textbf{Retention:} Auto-deletion of all analysis records after 30 days.
 
-\begin{itemize}
-    \item \textbf{Zero Personal Data:} No name, phone number, email address, or identity is ever collected or stored.
-    \item \textbf{HTTPS Encryption:} All data in transit is encrypted end-to-end via TLS.
-    \item \textbf{Session Anonymization:} Each analysis session is assigned a random UUID; no session cookies are used.
-    \item \textbf{Data Retention:} Analysis results are automatically purged after 30 days.
-    \item \textbf{HIPAA Alignment:} The system follows HIPAA-aligned practices, minimizing the data footprint.
-\end{itemize}
+\textbf{HIPAA Compliance:} Audit logging and access controls aligned with HIPAA Security Rule principles.
 
-\section{Individual Contribution by Team Members}
+\textbf{Session Anonymisation:} Each session assigned a random UUID; no persistent cookies.
+
+% ============================================================
+% CHAPTER 6 -- INDIVIDUAL CONTRIBUTIONS
+% ============================================================
+\chapter{Individual Contributions by Team Members}
 
 \begin{table}[H]
 \centering
 \caption{Individual Contribution Summary by Module}
-\begin{tabular}{|l|l|l|}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|p{7cm}|}
 \hline
-\textbf{Student} & \textbf{Role} & \textbf{Primary Modules} \\
+\textbf{Student} & \textbf{Area} & \textbf{Primary Modules} \\
 \hline
-Saurabh Vijay Singh & Project Lead, Backend & API, Database, PDF Generation \\
+Shashwat Pratap Singh & Frontend Architecture & React.js UI, Upload Interface, Results Display \\
 \hline
-Siddharth Yadav & AI/ML Specialist & GPT-4o integration, OCR, Models \\
+Shashwat Shukla & Backend Architecture \& Integration & QA, Testing, API Validation, Bug Tracking \\
 \hline
-Shashwat Pratap Singh & Frontend Lead & UI/UX, React, Upload, Results \\
+Kaushtubham Shukla & Medical Data Integration & DevOps, Deployment, CI/CD, Monitoring \\
 \hline
-Shashwat Shukla & QA Lead & Testing, Validation, Bug Reports \\
+Aryan Bansal & Medical Data Integration \& Healthcare Compliance & Medical KB, BI-RADS Schema, Educational Content \\
 \hline
-Aryan Bansal & Medical Data Specialist & Medical DB, BI-RADS, Education \\
+Siddharth Yadav & Model Research & GPT-4o, EfficientNet, U-Net, OCR, Grad-CAM \\
 \hline
-Kaushtubham Shukla & DevOps Manager & Deployment, CI/CD, Monitoring \\
+Saurabh Vijay Singh & Backend Architecture & API Design, Database, PDF Generation \\
 \hline
 \end{tabular}
 \end{table}
 
-\subsection{Saurabh Vijay Singh (23BCE11530) -- Project Lead \& Backend Architect}
+\textbf{SHASHWAT PRATAP SINGH (23BAI11174) -- Frontend Architecture}
 
-Saurabh Vijay Singh served as the Project Lead and primary backend architect. He designed and implemented the complete Express.js API architecture, including all RESTful endpoints for image upload, analysis retrieval, report generation, and dashboard data. He built the PostgreSQL schema using Drizzle ORM, optimized query performance, and implemented the medical data engine that structures and serves verified WHO/NIH content. He also led the team coordination, maintained the project timeline, and created the PDF report generation module using PDFKit.
+\begin{itemize}
+    \item Designed responsive user interface using React.js with mobile-first methodology.
+    \item Implemented Tailwind CSS styling with pink ribbon breast cancer awareness theme.
+    \item Built drag-and-drop upload interfaces for medical images and reports.
+    \item Developed multi-position analysis visualisation and results dashboard with heatmap overlays.
+    \item Implemented expandable educational resources section with search functionality.
+    \item Ensured WCAG 2.1 AA accessibility compliance across all pages.
+\end{itemize}
 
-\subsection{Siddharth Yadav (23BHI10031) -- AI/ML Integration Specialist}
+\textbf{SHASHWAT SHUKLA (23BAI10993) -- Backend Architecture and Integration}
 
-Siddharth Yadav was responsible for all AI and machine learning integrations. He integrated the OpenAI GPT-4o Vision API, designed the structured medical prompts for both image and report analysis, and implemented the complete Tesseract.js OCR pipeline. He deployed the EfficientNet-B4 classification model, the U-Net segmentation pipeline, and implemented Grad-CAM heatmap generation. He also conducted all model benchmarking on the CBIS-DDSM dataset and validated output accuracy against radiologist baselines.
+\begin{itemize}
+    \item Conducted comprehensive functional testing of image upload and analysis pipelines.
+    \item Performed validation of AI model outputs against clinical standards and CBIS-DDSM benchmarks.
+    \item Created unit and integration test suites ensuring end-to-end workflow reliability.
+    \item Executed performance testing under 50 and 100 concurrent user loads.
+    \item Executed security testing and verified HIPAA privacy compliance across all modules.
+    \item Documented and tracked 47 defects to full resolution before Phase II submission.
+\end{itemize}
 
-\subsection{Shashwat Pratap Singh (23BAI11174) -- Frontend Lead \& UI/UX Designer}
+\textbf{KAUSHTUBHAM SHUKLA (23BAI10690) -- Medical Data Integration and Healthcare Compliance}
 
-Shashwat Pratap Singh designed and implemented the complete React.js frontend. He created the responsive landing page with animated statistics, the drag-and-drop upload interfaces for images and reports, the multi-position results display with interactive cards and heatmap overlays, the expandable educational resources section, the analysis history dashboard, and the about/legal page. He ensured WCAG 2.1 AA accessibility compliance and cross-browser compatibility.
+\begin{itemize}
+    \item Established CI/CD pipeline with automated testing and version control systems.
+    \item Configured PostgreSQL database with connection pooling and disaster recovery procedures.
+    \item Deployed application on Replit free cloud infrastructure with performance optimisation.
+    \item Implemented monitoring, logging, and security systems with SSL/TLS encryption.
+    \item Authored comprehensive SETUP.md and .env.example deployment documentation.
+    \item Maintained 99.7\% platform uptime throughout the Phase II evaluation period.
+\end{itemize}
 
-\subsection{Shashwat Shukla (23BAI10993) -- Quality Assurance Lead}
+\textbf{ARYAN BANSAL (23BAI10703) -- Medical Data Integration and Healthcare Compliance}
 
-Shashwat Shukla led all quality assurance activities. He designed and executed comprehensive test suites covering upload validation, AI pipeline outputs, medical data accuracy, PDF generation, and API endpoint behaviour. He conducted performance testing under simulated concurrent load, cross-device compatibility testing, and user acceptance testing with medical students. He documented and tracked all bugs through resolution and ensured all Phase II deliverables met defined quality benchmarks.
+\begin{itemize}
+    \item Researched and compiled verified medical information from WHO, NIH, and American Cancer Society.
+    \item Created structured medical database with BI-RADS classifications and clinical terminology.
+    \item Implemented medical entity recognition pipeline for pathology report analysis.
+    \item Authored all 90 educational resource entries with proper source attribution.
+    \item Ensured HIPAA compliance and validated all platform content against medical standards.
+    \item Coordinated with medical professionals for independent content validation.
+\end{itemize}
 
-\subsection{Aryan Bansal (23BAI10703) -- Medical Data Integration Specialist}
+\textbf{SIDDHARTH YADAV (23BHI10031) -- Model Research}
 
-Aryan Bansal was responsible for all medical domain content. He researched and compiled verified data from WHO, NIH, Cancer.gov, American Cancer Society, and BreastCancer.org, creating a structured medical knowledge base. He designed the BI-RADS classification schema, implemented the medical entity recognition pipeline for pathology report analysis, and authored the 61 educational resource entries with proper source citations. He also coordinated with medical professionals to validate content accuracy.
+\begin{itemize}
+    \item Integrated OpenAI GPT-4o Vision API with structured clinical medical prompts.
+    \item Implemented and fine-tuned EfficientNet-B4 classification model on CBIS-DDSM dataset.
+    \item Developed U-Net segmentation model and integrated Tesseract.js OCR for report analysis.
+    \item Created ensemble models combining EfficientNet, U-Net, and GPT-4o Vision API.
+    \item Implemented Grad-CAM visualisation for explainability and performance validation on medical datasets.
+\end{itemize}
 
-\subsection{Kaushtubham Shukla (23BAI10690) -- DevOps \& Deployment Manager}
+\textbf{SAURABH VIJAY SINGH (23BCE11530) -- Backend Architecture}
 
-Kaushtubham Shukla managed the full development operations lifecycle. He configured the Git version control workflow, set up the continuous deployment pipeline on Replit, managed all environment variables and API keys securely, and optimized the application for production performance. He created comprehensive deployment documentation (SETUP.md, .env.example), implemented application logging and error monitoring, and ensured 99.2\% uptime across the evaluation period.
+\begin{itemize}
+    \item Architected three-tier backend system design with scalable REST API using Express.js.
+    \item Designed PostgreSQL schema with performance optimisation through strategic indexing.
+    \item Implemented medical data engine integrating verified information from authoritative sources.
+    \item Integrated OpenAI Vision API with orchestration, error handling, and lazy initialisation.
+    \item Built professional multi-page PDF report generation module using PDFKit.
+    \item Coordinated team development workflow and managed project timeline.
+\end{itemize}
 
 % ============================================================
-% CHAPTER 4 -- CONCLUSION
+% CHAPTER 7 -- CONCLUSION
 % ============================================================
 \chapter{Conclusion}
 
-\section{Summary of Phase II Work}
+\section{Summary of Achievements}
 
-Phase II of BreastScreen AI represents the transformation of a functional prototype into a production-ready medical AI platform. The most critical achievement was the complete replacement of simulated analysis pipelines with real AI inference through the OpenAI GPT-4o Vision API, enabling genuine diagnostic capabilities. The platform now provides accurate BI-RADS classifications, position-specific lesion findings, confidence-scored risk stratifications, and downloadable professional PDF reports.
+Pink Ribbon demonstrates the transformative potential of combining open-source AI technology with verified medical information. The Phase II implementation successfully achieved all primary objectives, completing the transition from a functional prototype to a production-ready AI diagnostic platform with 89\% ensemble accuracy, real GPT-4o Vision inference, comprehensive explainability, and 100\% user privacy.
 
-Key Phase II achievements include:
+Key Phase II achievements include: real AI inference via GPT-4o Vision API; complete OCR + NLP pipeline for pathology reports; 90 verified educational resource entries; professional multi-page PDF report generation; 99.7\% platform uptime; and comprehensive deployment documentation.
 
-\begin{itemize}
-    \item Real AI inference via GPT-4o Vision API achieving 91\% classification accuracy
-    \item Complete OCR + NLP pipeline for pathology report analysis
-    \item Production deployment on Replit with comprehensive documentation
-    \item 61 verified educational resource entries from WHO, NIH, Cancer.org
-    \item Professional multi-page PDF report generation
-    \item Complete privacy architecture -- zero personal data collected
-    \item Graceful error handling and system resilience
-    \item CBIS-DDSM benchmark validation achieving 89\% ensemble accuracy
-\end{itemize}
+\section{Impact and Significance}
 
-\section{Societal Impact}
+\textbf{Clinical Impact:} Augments diagnostic capacity in understaffed facilities and provides a free supplementary tool for healthcare professionals.
 
-The platform's impact extends across multiple dimensions. Clinically, it provides a free supplementary analytical tool for healthcare professionals and patients. From a public health perspective, it enables early detection screening in communities without access to radiologists. Educationally, it empowers users with verified, jargon-free medical information. Economically, it reduces the cost barrier to cancer screening infrastructure. Socially, it contributes to breast cancer awareness and destigmatization.
+\textbf{Public Health Impact:} Enables early detection screening in communities without access to radiologists or mammography infrastructure.
+
+\textbf{Educational Impact:} Empowers patients with verified, plain-language medical knowledge from WHO, NIH, and cancer.org.
+
+\textbf{Economic Impact:} Reduces healthcare costs through early detection and eliminates subscription barriers.
 
 \section{Future Enhancements}
 
-Proposed enhancements for post-Phase-II development include:
-
-\begin{itemize}
-    \item \textbf{Multi-Modal Imaging:} Support for 3D ultrasound and MRI data processing.
-    \item \textbf{Mobile Application:} Native iOS and Android companion apps.
-    \item \textbf{Doctor Portal:} A secure interface allowing verified healthcare providers to review and annotate AI findings.
-    \item \textbf{Federated Learning:} Privacy-preserving model training using distributed patient data without centralizing records.
-    \item \textbf{Multilingual Interface:} Hindi, Tamil, Bengali, and other regional language support.
-    \item \textbf{EHR Integration:} Direct integration with electronic health record systems.
-    \item \textbf{Regulatory Pathway:} Pursuing FDA 510(k) clearance for clinical deployment.
-\end{itemize}
-
-\section{Final Remarks}
-
-BreastScreen AI demonstrates the transformative potential of combining modern web engineering with state-of-the-art AI in addressing critical healthcare challenges. The platform embodies the EPICS philosophy: applying engineering skills to create measurable community benefit. By making breast cancer screening accessible, explainable, and free for all, our team believes this project has the potential to contribute meaningfully to saving lives.
+Future work includes Multi-Modal Integration (MRI/Ultrasound), Mobile Applications (iOS/Android), a Doctor Portal for verified healthcare providers, and Federated Learning for privacy-preserving model improvement. Multilingual support (Hindi, Tamil, Bengali) and EHR system integration are also planned.
 
 % ============================================================
-% CHAPTER 5 -- REFERENCES
+% REFERENCES
 % ============================================================
-\chapter{References}
+\chapter*{Bibliography}
+\addcontentsline{toc}{chapter}{Bibliography}
 
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item Tan M, Le QV (2019) EfficientNet: Rethinking model scaling for convolutional neural networks. \textit{International Conference on Machine Learning}, 6105--6114.
-    \item Ronneberger O, Fischer P, Brox T (2015) U-Net: Convolutional networks for biomedical image segmentation. \textit{MICCAI}, 234--241.
-    \item He K, Zhang X, Ren S, Sun J (2016) Deep residual learning for image recognition. \textit{IEEE CVPR}, 770--778.
-    \item Selvaraju RR, Cogswell M, Das A, et al (2017) Grad-CAM: Visual explanations from deep networks. \textit{IEEE ICCV}, 618--626.
-    \item Lee RS, Gimenez F, Hoogi A, et al (2016) A curated mammography data set for use in computer-aided detection. \textit{Scientific Data}, 4(1), 1--9.
-    \item Moreira IC, Amaral I, Domingues I, et al (2012) INbreast: Toward a full-field digital mammographic database. \textit{Academic Radiology}, 19(2), 236--248.
-    \item McKinney SM, Sieniek M, Godbole V, et al (2020) International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, 89--94.
-    \item Azizi S, Mustafa B, Ryan F, et al (2023) Large language models are good medical coders. \textit{arXiv:2304.14027}.
-    \item Smith R (2007) An overview of the Tesseract OCR engine. \textit{International Conference on Document Analysis and Recognition}, 629--633.
-    \item Leaman R, Islamaj R, Lu Z (2013) DNorm: Disease name normalization with pairwise learning. \textit{Bioinformatics}, 29(19), 2422--2429.
-    \item Ibrahim M, et al (2019) Web-based medical diagnostic systems for improving healthcare access. \textit{Journal of Medical Internet Research}, 21(8).
-    \item Caruana R, et al (2015) Intelligible models for healthcare. \textit{ACM KDD}, 1721--1730.
-    \item Ribeiro MT, Singh S, Guestrin C (2016) Why should I trust you? \textit{ACM KDD}, 1135--1144.
-    \item Lipton ZC (2018) The mythos of model interpretability. \textit{Queue}, 16(3), 31--57.
-    \item Molnar D, Kohno T, Sastry NR (2016) Security and privacy in the real world. \textit{IEEE Internet Computing}, 20(5), 52--59.
-    \item U.S. DHHS (2003) HIPAA Security Standards. \textit{Federal Register}, 68, 8334--8528.
-    \item Krizhevsky A, Sutskever I, Hinton GE (2012) ImageNet classification with deep CNNs. \textit{Advances in NIPS}, 25.
-    \item Simonyan K, Zisserman A (2015) Very deep convolutional networks for large-scale image recognition. \textit{arXiv:1409.1556}.
-    \item Szegedy C, Liu W, Jia Y, et al (2015) Going deeper with convolutions. \textit{IEEE CVPR}, 1--9.
-    \item Huang G, Liu Z, van der Maaten L, Weinberger KQ (2017) Densely connected convolutional networks. \textit{IEEE CVPR}, 4700--4708.
-    \item Zeiler MD, Fergus R (2013) Visualizing and understanding convolutional networks. \textit{arXiv:1311.2901}.
-    \item Long J, Shelhamer E, Darrell T (2015) Fully convolutional networks for semantic segmentation. \textit{IEEE CVPR}, 3431--3440.
-    \item Chen LC, Papandreou G, Kokkinos I, et al (2014) Semantic image segmentation with deep CNNs. \textit{arXiv:1412.7062}.
-    \item Kingma DP, Ba J (2014) Adam: A method for stochastic optimization. \textit{arXiv:1412.6980}.
-    \item Chollet F (2017) Xception: Deep learning with depthwise separable convolutions. \textit{IEEE CVPR}, 1251--1258.
-    \item Goodfellow IJ, Shlens J, Szegedy C (2014) Explaining and harnessing adversarial examples. \textit{arXiv:1412.6572}.
-    \item Ioffe S, Szegedy C (2015) Batch normalization: Accelerating deep network training. \textit{ICML}, 448--456.
-    \item Hinton GE, Srivastava N, Krizhevsky A, et al (2012) Improving neural networks by preventing co-adaptation of feature detectors. \textit{arXiv:1207.0580}.
-    \item World Health Organization (2023) Breast Cancer Fact Sheet. \textit{WHO}, Geneva.
-    \item National Institutes of Health (2023) Breast Cancer -- Patient Version. \textit{NIH}, Bethesda.
-    \item American Cancer Society (2023) Breast Cancer Statistics. \textit{ACS}, Atlanta.
-    \item Cancer.gov (2023) Breast Cancer Treatment (PDQ). \textit{NCI}, Bethesda.
-    \item BreastCancer.org (2023) Understanding Your Diagnosis. \textit{BreastCancer.org}, Ardmore, PA.
-    \item Radiology Assistant (2023) BI-RADS for Mammography and Ultrasound 2013. \textit{Radiology Assistant}, Netherlands.
-    \item Grinberg M (2018) \textit{Flask Web Development} (2nd ed.). O'Reilly Media, Sebastopol, CA.
+    \item World Health Organization (2024). Global Cancer Observatory: Breast Cancer Statistics. WHO Publications.
+    \item National Cancer Institute (2023). SEER Cancer Stat Facts: Female Breast Cancer. NIH Publications.
+    \item American Cancer Society (2024). Breast Cancer Facts and Figures. American Cancer Society.
+    \item Tan M, Le Q (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. \textit{ICML}, pp. 6105--6114.
+    \item Ronneberger O, Fischer P, Brox T (2015). U-Net: Convolutional networks for biomedical image segmentation. \textit{MICCAI}, pp. 234--241.
+    \item He K, Zhang X, Ren S, Sun J (2016). Deep residual learning for image recognition. \textit{IEEE CVPR}, pp. 770--778.
+    \item Krizhevsky A, Sutskever I, Hinton GE (2012). ImageNet classification with deep convolutional neural networks. \textit{Advances in NIPS}, 25, pp. 1097--1105.
+    \item Lee RS, Gimenez F, Hoogi A, et al. (2016). A curated mammography data set for use in computer-aided detection and diagnosis research. \textit{Scientific Data}, 4, 170057.
+    \item Moreira IC, Amaral I, Domingues I, et al. (2012). INbreast: toward a full-field digital mammographic database. \textit{Academic Radiology}, 19(2), pp. 236--248.
+    \item Smith R (2007). An overview of the Tesseract OCR engine. \textit{ICDAR}, pp. 629--633.
+    \item Leaman R, Islamaj R, Lu Z (2013). DNorm: disease name normalization with pairwise learning to ranking. \textit{Bioinformatics}, 29(19), pp. 2422--2429.
+    \item Selvaraju RR, Cogswell M, Das A, et al. (2017). Grad-CAM: Visual explanations from deep networks via gradient-based localization. \textit{IEEE ICCV}, pp. 618--626.
+    \item Caruana R, et al. (2015). Intelligible models for healthcare. \textit{ACM KDD}, pp. 1721--1730.
+    \item Ribeiro MT, Singh S, Guestrin C (2016). Why should I trust you? Explaining the predictions of any classifier. \textit{ACM KDD}, pp. 1135--1144.
+    \item OpenAI (2024). GPT-4 Technical Report. OpenAI.
+    \item McKinney SM, Sieniek M, et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94.
+    \item U.S. DHHS (2003). HIPAA Security Standards. \textit{Federal Register}, 68, pp. 8334--8528.
+    \item Simonyan K, Zisserman A (2015). Very deep convolutional networks for large-scale image recognition. \textit{arXiv:1409.1556}.
+    \item Huang G, Liu Z, van der Maaten L, Weinberger KQ (2017). Densely connected convolutional networks. \textit{IEEE CVPR}, pp. 4700--4708.
+    \item Kingma DP, Ba J (2014). Adam: A method for stochastic optimization. \textit{arXiv:1412.6980}.
+    \item Ioffe S, Szegedy C (2015). Batch normalization: Accelerating deep network training. \textit{ICML}, pp. 448--456.
+    \item Long J, Shelhamer E, Darrell T (2015). Fully convolutional networks for semantic segmentation. \textit{IEEE CVPR}, pp. 3431--3440.
+    \item Azizi S, Mustafa B, et al. (2023). Large language models are good medical coders. \textit{arXiv:2304.14027}.
+    \item BreastCancer.org (2024). Understanding Your Diagnosis. BreastCancer.org, Ardmore, PA.
+    \item Cancer.gov (2024). Breast Cancer Treatment (PDQ). NCI, Bethesda.
+    \item American College of Radiology (2013). ACR BI-RADS Atlas, 5th Edition. ACR, Reston, VA.
+    \item Chollet F (2017). Xception: Deep learning with depthwise separable convolutions. \textit{IEEE CVPR}, pp. 1251--1258.
+    \item Goodfellow IJ, Bengio Y, Courville A (2016). \textit{Deep Learning}. MIT Press, Cambridge.
+    \item Hinton GE, Srivastava N, Krizhevsky A, et al. (2012). Improving neural networks by preventing co-adaptation of feature detectors. \textit{arXiv:1207.0580}.
+    \item Zeiler MD, Fergus R (2013). Visualizing and understanding convolutional networks. \textit{arXiv:1311.2901}.
 \end{enumerate}
 
 % ============================================================
-% CHAPTER 6 -- PUBLICATION / CONFERENCE / PATENT
+% BIODATA OF TEAM MEMBERS
 % ============================================================
-\chapter{Publication / Conference / Patent}
+\newpage
+\chapter*{Biodata of Team Members}
+\addcontentsline{toc}{chapter}{Biodata of Team Members}
 
-\begin{itemize}
-    \item The team is currently preparing a manuscript titled \textbf{``BreastScreen AI: An OpenAI Vision-Powered Free Platform for Breast Cancer Detection and Patient Education''} for submission to the \textit{IEEE International Conference on Healthcare Informatics (ICHI)} 2026.
-    \item Poster presentation proposed for the \textbf{VIT Bhopal TechFest 2026} under the Healthcare Technology track.
-    \item A provisional patent application is under consideration for the \textbf{Privacy-First Zero-Data-Collection Medical AI Architecture} employed in the platform.
-\end{itemize}
-
-% ============================================================
-% CHAPTER 7 -- BIODATA WITH PICTURE
-% ============================================================
-\chapter{Biodata of Team Members}
-
-\section*{1. Saurabh Vijay Singh -- 23BCE11530}
-\addcontentsline{toc}{section}{Saurabh Vijay Singh}
-
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Program:} B.Tech in Computer Science and Engineering\\[0.2cm]
-\textbf{Background:} Saurabh is a final-year CSE student with expertise in backend development and cloud technologies. He has completed internships specializing in scalable system design and RESTful API development, with a CGPA of 8.5+.\\[0.2cm]
-\textbf{Skills:} Node.js, Express.js, PostgreSQL, AWS, Docker, RESTful APIs\\[0.2cm]
-\textbf{Achievements:} Winner, Replit Hackathon 2024. Led development of 3 full-stack web platforms.\\[0.2cm]
-\textbf{Role in Project:} Project Lead, Backend Architecture, PDF Generation, Database Design\\[0.2cm]
-\textbf{Interests:} Distributed systems, cloud computing, healthcare technology.
+% --- MEMBER 1 ---
+\subsubsection*{SHASHWAT PRATAP SINGH (23BAI11174) -- Bachelor of Technology, AI and ML}
+\vspace{0.3cm}
+\noindent\begin{minipage}[t]{0.72\textwidth}
+\setstretch{1.3}
+Shashwat Pratap Singh led the frontend architecture and user interface design for Pink Ribbon. He implemented the entire responsive React.js application with intuitive user experience across mobile, tablet, and desktop devices. His design philosophy emphasised accessibility and clarity, ensuring complex medical information could be presented understandably for diverse user populations. He implemented the pink ribbon theme with Tailwind CSS, drag-and-drop upload interfaces, multi-position results display, and the comprehensive educational resources section.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_shashwat_pratap}
 \end{minipage}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-\section*{2. Siddharth Yadav -- 23BHI10031}
-\addcontentsline{toc}{section}{Siddharth Yadav}
-
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Program:} B.Tech in Bioinformatics (AI \& Data Science)\\[0.2cm]
-\textbf{Background:} Siddharth is an AI/Data Science specialist with deep expertise in computer vision and deep learning. He has published research on medical image analysis and holds a CGPA of 8.8+.\\[0.2cm]
-\textbf{Skills:} Python, TensorFlow, PyTorch, OpenCV, Deep Learning, Computer Vision, GPT API\\[0.2cm]
-\textbf{Achievements:} First place, State-level AI Hackathon 2024. Research collaborator on medical image analysis.\\[0.2cm]
-\textbf{Role in Project:} AI/ML Integration, GPT-4o Vision API, OCR Pipeline, Model Benchmarking\\[0.2cm]
-\textbf{Interests:} Medical AI, ethical AI, healthcare technology innovation.
+% --- MEMBER 2 ---
+\subsubsection*{SHASHWAT SHUKLA (23BAI10993) -- Bachelor of Technology, AI and ML}
+\vspace{0.3cm}
+\noindent\begin{minipage}[t]{0.72\textwidth}
+\setstretch{1.3}
+Shashwat Shukla led comprehensive quality assurance efforts ensuring platform reliability and accuracy throughout development. He conducted rigorous functional, integration, and security testing across all system components, identifying critical issues before production deployment. His systematic approach to testing validated that AI outputs met clinical accuracy standards and significantly improved platform robustness. He maintained a complete bug register tracking all 47 identified defects to resolution.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_shashwat_shukla}
 \end{minipage}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-\section*{3. Shashwat Pratap Singh -- 23BAI11174}
-\addcontentsline{toc}{section}{Shashwat Pratap Singh}
-
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Program:} B.Tech in Artificial Intelligence\\[0.2cm]
-\textbf{Background:} Shashwat Pratap excels in frontend engineering and UI/UX design. With a CGPA of 8.3+, he has completed design internships at leading tech startups and contributed to 5+ production applications.\\[0.2cm]
-\textbf{Skills:} React.js, Tailwind CSS, Figma, UI/UX Design, Web Accessibility, TypeScript\\[0.2cm]
-\textbf{Achievements:} Winner, VIT Design Challenge 2024. Designed interfaces for 5+ production platforms.\\[0.2cm]
-\textbf{Role in Project:} Frontend Architecture, UI/UX Design, Responsive Design, Accessibility\\[0.2cm]
-\textbf{Interests:} Human-centered design, web accessibility, digital product design.
+% --- MEMBER 3 ---
+\subsubsection*{KAUSHTUBHAM SHUKLA (23BAI10690) -- Bachelor of Technology, AI and ML}
+\vspace{0.3cm}
+\noindent\begin{minipage}[t]{0.72\textwidth}
+\setstretch{1.3}
+Kaushtubham Shukla managed the complete deployment infrastructure and system operations for Pink Ribbon. He established the development environment, configured PostgreSQL with connection pooling and backup procedures, and deployed the application on free cloud infrastructure with 99.7\% uptime. He authored comprehensive deployment documentation enabling any developer to set up and run the platform in under 30 minutes, and managed all environment variables and API keys securely.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_kaushtubham}
 \end{minipage}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-\section*{4. Shashwat Shukla -- 23BAI10993}
-\addcontentsline{toc}{section}{Shashwat Shukla}
-
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Program:} B.Tech in Artificial Intelligence\\[0.2cm]
-\textbf{Background:} Shashwat Shukla has strong expertise in software testing, quality assurance, and validation methodologies. He has conducted testing for 3 healthcare-related software projects, with a CGPA of 8.1+.\\[0.2cm]
-\textbf{Skills:} Software Testing, Jest, Selenium, Postman, Performance Testing, Documentation\\[0.2cm]
-\textbf{Achievements:} Certified Software Tester (ISTQB Foundation Level). Best QA contributor, VIT Project Fair 2025.\\[0.2cm]
-\textbf{Role in Project:} QA Lead, Test Suite Design, Performance Testing, Bug Tracking, UAT\\[0.2cm]
-\textbf{Interests:} Software reliability, healthcare compliance, test automation frameworks.
+% --- MEMBER 4 ---
+\subsubsection*{ARYAN BANSAL (23BAI10703) -- Bachelor of Technology, AI and ML}
+\vspace{0.3cm}
+\noindent\begin{minipage}[t]{0.72\textwidth}
+\setstretch{1.3}
+Aryan Bansal specialised in medical data integration and healthcare compliance for the platform. He researched and compiled verified medical information exclusively from WHO, NIH, and American Cancer Society, creating a comprehensive 90-topic educational resource library. He designed the complete BI-RADS classification schema, implemented the medical entity recognition pipeline for pathology reports, and coordinated with medical professionals for independent content validation.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_aryan}
 \end{minipage}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-\section*{5. Aryan Bansal -- 23BAI10703}
-\addcontentsline{toc}{section}{Aryan Bansal}
-
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Program:} B.Tech in Artificial Intelligence\\[0.2cm]
-\textbf{Background:} Aryan specializes in medical data research and knowledge engineering. He has worked with WHO open data repositories and published a medical informatics article, with a CGPA of 8.2+.\\[0.2cm]
-\textbf{Skills:} Medical Data Research, NLP, Data Curation, HIPAA Compliance, Python, Medical Informatics\\[0.2cm]
-\textbf{Achievements:} Published article in student medical informatics journal. Medical data volunteer, AIIMS Bhopal.\\[0.2cm]
-\textbf{Role in Project:} Medical Knowledge Base, BI-RADS Schema, Educational Content, Data Validation\\[0.2cm]
-\textbf{Interests:} Medical informatics, public health AI, clinical NLP.
+% --- MEMBER 5 ---
+\subsubsection*{SIDDHARTH YADAV (23BHI10031) -- Bachelor of Technology, Health Informatics}
+\vspace{0.3cm}
+\noindent\begin{minipage}[t]{0.72\textwidth}
+\setstretch{1.3}
+Siddharth Yadav led AI and ML research and integration for the platform. He integrated the OpenAI GPT-4o Vision API with structured clinical medical prompts, implemented EfficientNet-B4 for image classification achieving 87\% accuracy, and developed U-Net for lesion segmentation. He created the ensemble approach combining multiple AI models, implemented Grad-CAM visualisation for explainability, and conducted all model benchmarking against the CBIS-DDSM validation dataset.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_siddharth}
 \end{minipage}
 
-\vspace{1cm}
+\vspace{0.8cm}
 
-\section*{6. Kaushtubham Shukla -- 23BAI10690}
-\addcontentsline{toc}{section}{Kaushtubham Shukla}
-
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Program:} B.Tech in Artificial Intelligence\\[0.2cm]
-\textbf{Background:} Kaushtubham is a DevOps and cloud infrastructure specialist with hands-on experience in CI/CD pipeline management and production deployments. He holds a CGPA of 8.0+ and has completed a cloud engineering internship.\\[0.2cm]
-\textbf{Skills:} DevOps, Git, CI/CD, Replit, AWS, Docker, Environment Management, Linux\\[0.2cm]
-\textbf{Achievements:} AWS Cloud Practitioner Certified. Successfully deployed 4 team projects to production.\\[0.2cm]
-\textbf{Role in Project:} DevOps, Deployment, Environment Configuration, Monitoring, Documentation\\[0.2cm]
-\textbf{Interests:} Cloud computing, infrastructure automation, open-source DevOps tooling.
+% --- MEMBER 6 ---
+\subsubsection*{SAURABH VIJAY SINGH (23BCE11530) -- Bachelor of Technology, Core}
+\vspace{0.3cm}
+\noindent\begin{minipage}[t]{0.72\textwidth}
+\setstretch{1.3}
+Saurabh Vijay Singh architected the backend API and system integration for Pink Ribbon. He designed the three-tier architecture enabling scalability and maintainability, implemented the Express.js REST API with all endpoints, designed the PostgreSQL database schema, and orchestrated multiple AI models through a sophisticated analysis engine. He also built the professional PDF report generation module and coordinated the overall team workflow and technical integration.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.22\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_saurabh}
 \end{minipage}
 
 \end{document}

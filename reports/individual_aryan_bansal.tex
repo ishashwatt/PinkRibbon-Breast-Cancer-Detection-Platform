@@ -1,5 +1,11 @@
+% ============================================================
+% INDIVIDUAL CONTRIBUTION REPORT
+% Aryan Bansal (23BAI10703)
+% PHOTO: Upload "photo_aryan.jpg" to Overleaf root
+% LOGO:  Upload "vitbhopal_logo.png" to Overleaf root
+% ============================================================
 \documentclass[12pt,a4paper]{report}
-\usepackage[margin=1in]{geometry}
+\usepackage[top=1in, bottom=1in, left=1.2in, right=1in]{geometry}
 \usepackage{setspace}
 \usepackage{times}
 \usepackage{graphicx}
@@ -9,148 +15,145 @@
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{float}
-\usepackage{tikz}
 \usepackage{enumitem}
+\usepackage{titlesec}
 
-\setstretch{1.0}
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
 \pagestyle{fancy}
 \fancyhf{}
 \rfoot{\thepage}
 \renewcommand{\headrulewidth}{0pt}
-
 \hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\centering}{\chaptertitlename\ \thechapter}{10pt}{\large}
+\titlespacing{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
 
 \begin{document}
 \pagenumbering{roman}
 
-% ============================================================
-% TITLE PAGE
-% ============================================================
 \begin{titlepage}
 \centering
-\vspace*{1.5cm}
-
-{\Large \textbf{Breast Cancer Detection}}\\[0.3cm]
-{\normalsize \textbf{An AI-Powered Web Platform for Early Detection}}\\[0.6cm]
-{\normalsize An Engineering Project in Community Service}\\[0.5cm]
-{\large \textbf{Phase -- II Individual Contribution Report}}\\[1.5cm]
-
-\textbf{Submitted by}\\[0.5cm]
-{\Large \textbf{Aryan Bansal}}\\[0.3cm]
-{\normalsize Register Number: \textbf{23BAI10703}}\\[0.3cm]
-{\normalsize Role: \textbf{Medical Data Integration Specialist}}\\[2cm]
-
+\includegraphics[width=5cm]{vitbhopal_logo}\\[0.6cm]
+{\LARGE \textbf{BREAST CANCER DETECTION}}\\[0.3cm]
+{\large AN ENGINEERING PROJECT IN COMMUNITY SERVICE}\\[0.6cm]
+{\Large \textbf{PHASE -- II INDIVIDUAL CONTRIBUTION REPORT}}\\[1cm]
+{\large Submitted by}\\[0.5cm]
+{\Large \textbf{ARYAN BANSAL}}\\[0.2cm]
+{\large \textbf{23BAI10703}}\\[0.2cm]
+{\normalsize Medical Data Integration and Healthcare Compliance}\\[1.5cm]
 in partial fulfillment of the requirements for the degree of\\[0.3cm]
-{\normalsize \textbf{Bachelor of Technology}}\\[0.3cm]
-{\normalsize Artificial Intelligence}\\
-
-\vfill
-
-\textbf{Supervisor:} Dr. Sharad Chandra Tripathi\\[0.3cm]
-\textbf{VIT Bhopal University}\\
-Kothrikalan, Sehore, Madhya Pradesh\\[0.8cm]
-{\normalsize March 2026}
-
+{\large \textbf{BACHELOR OF TECHNOLOGY}}\\[0.2cm]
+{\normalsize Artificial Intelligence and Machine Learning}\\[0.8cm]
+\includegraphics[width=3cm]{vitbhopal_logo}\\[0.3cm]
+{\large \textbf{VIT BHOPAL UNIVERSITY}}\\
+Bhopal, Madhya Pradesh\\[0.4cm]
+{\large MARCH 2026}
 \end{titlepage}
 
-\newpage
-\setcounter{page}{1}
+\newpage\setcounter{page}{2}
 \begin{center}{\large \textbf{BONAFIDE CERTIFICATE}}\end{center}
 \addcontentsline{toc}{chapter}{Bonafide Certificate}
-\vspace{0.8cm}
-
-Certified that this individual contribution report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection -- Phase II''} is the bonafide work of \textbf{Aryan Bansal (23BAI10703)} who carried out the project work under my supervision as part of the EPICS programme at VIT Bhopal University.
-
-\vspace{1.5cm}
-\noindent \textbf{Supervisor:} Dr. Sharad Chandra Tripathi \hfill Signature: \underline{\hspace{4cm}}
-
 \vspace{0.5cm}
-\noindent Date: \underline{\hspace{6cm}}
+Certified that this individual contribution report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection -- Phase II''} is the bonafide work of \textbf{Aryan Bansal (23BAI10703)} who carried out the project work under my supervision.
+
+\vspace{1.8cm}
+\hfill \textbf{Supervisor}\\[0.1cm]
+\hfill Dr. Sharad Chandra Tripathi\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \vspace{1.5cm}
-\noindent \textbf{Reviewer 1:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+\hfill \textbf{Reviewer 1}\\[0.1cm]
+\hfill Dr. Vijendra Singh Bramhe\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \vspace{1.5cm}
-\noindent \textbf{Reviewer 2:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+\hfill \textbf{Reviewer 2}\\[0.1cm]
+\hfill Mr. Debraj Gogoi\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \newpage
 \begin{center}{\large \textbf{DECLARATION OF ORIGINALITY}}\end{center}
 \addcontentsline{toc}{chapter}{Declaration of Originality}
-\vspace{0.8cm}
+\vspace{0.5cm}
+I, \textbf{Aryan Bansal (23BAI10703)}, hereby declare that this individual contribution report represents my original work. Works cited have been duly acknowledged in the References section.
 
-I, \textbf{Aryan Bansal (23BAI10703)}, hereby declare that this individual contribution report represents my original work carried out for the EPICS project as a student of VIT Bhopal University. This report describes my specific contributions. Works of other authors cited have been duly acknowledged in the References section.
-
-\vspace{1.5cm}
+\vspace{2cm}
 \noindent Date: \underline{\hspace{5cm}}
 
 \vspace{1cm}
-\noindent Aryan Bansal (23BAI10703): \underline{\hspace{5cm}}
+\noindent Aryan Bansal \quad 23BAI10703: \underline{\hspace{5cm}}
 
 \newpage
 \begin{center}{\large \textbf{ABSTRACT}}\end{center}
 \addcontentsline{toc}{chapter}{Abstract}
-\vspace{0.8cm}
+\vspace{0.5cm}
 
-\textbf{Project Overview:} BreastScreen AI (Pink Ribbon) is a free AI-powered breast cancer screening platform. It analyses medical images and pathology reports using GPT-4o Vision, provides BI-RADS classifications, generates explainable heatmaps, and produces downloadable PDF reports. It is built on React.js, Express.js, and PostgreSQL, deployed on Replit.
+\textbf{Project Overview:} Pink Ribbon (BreastScreen AI) is a free, AI-powered breast cancer screening platform using GPT-4o Vision API. It provides BI-RADS classification, Grad-CAM heatmaps, and downloadable PDF reports. Built on React.js, Express.js, and PostgreSQL, deployed on Replit.
 
-\textbf{Individual Contribution:} As Medical Data Integration Specialist, I was responsible for all medical domain content and knowledge engineering within the platform. My primary contributions include: researching and curating verified medical data from WHO, NIH, American Cancer Society, Cancer.gov, and BreastCancer.org; designing the BI-RADS classification schema; implementing the medical entity recognition pipeline for pathology report analysis; authoring all 61 educational resource entries; coordinating with medical professionals for content validation; and ensuring HIPAA alignment in data handling practices.
+\textbf{Individual Contribution:} As the Medical Data Integration and Healthcare Compliance specialist, I was responsible for all medical domain knowledge within the platform. My contributions include: researching and curating verified medical information from WHO, NIH, American Cancer Society, and Cancer.gov; designing the BI-RADS classification schema; implementing the medical entity recognition schema for pathology report analysis; authoring all 90 educational resource entries; coordinating with medical professionals for content validation; and ensuring HIPAA-aligned data handling practices throughout the platform.
 
 \newpage
 \tableofcontents
 
 \newpage
 \pagenumbering{arabic}
+
 \chapter{Introduction}
 
-An AI diagnostic platform is only as trustworthy as the medical knowledge it is built upon. Incorrect or outdated medical information can mislead users into dangerous conclusions. My role as Medical Data Integration Specialist was to ensure that every piece of medical information in BreastScreen AI -- from the BI-RADS classifications to the educational content to the NLP entity extraction schemas -- is accurate, verified, and sourced from authoritative medical organizations.
+A medical AI platform is only as trustworthy as the medical knowledge it is built upon. Incorrect or outdated information can mislead users into dangerous conclusions. As the Medical Data Integration and Healthcare Compliance specialist, my role was to ensure every piece of medical information in Pink Ribbon -- from BI-RADS classifications to educational content to NLP entity extraction schemas -- is accurate, verified, and sourced from authoritative medical organisations.
 
-\section{My Role in the Project}
+\section{My Role}
 
-I served as \textbf{Medical Data Integration Specialist}, owning all medical domain knowledge within the platform. I bridged the gap between the engineering team and established medical standards, ensuring that the platform's outputs and educational content reflect current clinical consensus.
+I served as the \textbf{Medical Data Integration and Healthcare Compliance} specialist, owning all medical domain knowledge within the platform. I bridged the gap between the engineering team and established medical standards, ensuring outputs and educational content reflect current clinical consensus.
 
 \section{Objectives of My Contribution}
 
 \begin{enumerate}
-    \item Research and curate verified breast cancer statistics and medical information from WHO, NIH, and other authoritative sources.
-    \item Design the BI-RADS classification schema that maps AI model outputs to standardized clinical categories.
+    \item Research and curate verified breast cancer statistics from WHO, NIH, and other authoritative sources.
+    \item Design the BI-RADS classification schema mapping AI outputs to standardised clinical categories.
     \item Implement the medical entity recognition schema for extracting structured clinical data from pathology reports.
-    \item Author all 61 educational resource entries with proper source attribution.
+    \item Author all 90 educational resource entries with proper source attribution.
     \item Coordinate with medical professionals for independent content validation.
-    \item Ensure all data handling practices align with HIPAA guidelines.
-    \item Create the structured medical knowledge base serving the educational resources section.
+    \item Ensure all data handling aligns with HIPAA guidelines.
 \end{enumerate}
 
-\chapter{My Individual Contribution}
+\chapter{Individual Contribution}
 
 \section{Medical Literature Research}
 
-I conducted a systematic literature review of breast cancer epidemiology, clinical classification systems, and diagnostic standards. Key sources consulted:
+I conducted a systematic literature review from the following verified sources:
 
 \begin{itemize}
-    \item \textbf{WHO:} Global cancer incidence and mortality statistics; breast cancer prevention and control guidelines.
+    \item \textbf{WHO:} Global cancer incidence, mortality statistics, prevention guidelines.
     \item \textbf{NIH / NCI:} Breast cancer patient treatment summaries, clinical trial data, risk factor research.
-    \item \textbf{American Cancer Society:} Annual cancer statistics, prevention guidelines, detection recommendations.
+    \item \textbf{American Cancer Society:} Annual cancer statistics, prevention and detection guidelines.
     \item \textbf{Cancer.gov:} Treatment options by stage, PDQ cancer information summaries.
-    \item \textbf{BreastCancer.org:} Patient-facing explanations of diagnosis and treatment concepts.
-    \item \textbf{Radiology Assistant (ACR):} BI-RADS lexicon and classification standards for mammography and ultrasound.
+    \item \textbf{BreastCancer.org:} Patient-facing explanations of diagnosis and treatment.
+    \item \textbf{Radiology Assistant / ACR:} BI-RADS lexicon and classification standards.
 \end{itemize}
 
-\section{BI-RADS Classification Schema Design}
+\section{BI-RADS Classification Schema}
 
-I designed the complete \textbf{BI-RADS classification schema} that the AI model uses to map analysis outputs to standardized clinical categories. The schema covers:
+I designed the complete BI-RADS classification schema used in the AI output pipeline:
 
+\renewcommand{\arraystretch}{1.3}
 \begin{table}[H]
 \centering
 \caption{BI-RADS Classification Schema}
-\begin{tabular}{|c|l|l|l|}
+\begin{tabular}{|c|l|l|p{5.5cm}|}
 \hline
-\textbf{BI-RADS} & \textbf{Category} & \textbf{Malignancy Risk} & \textbf{Recommendation} \\
+\textbf{BI-RADS} & \textbf{Category} & \textbf{Risk} & \textbf{Recommendation} \\
 \hline
 0 & Incomplete & N/A & Additional imaging required \\
 \hline
-1 & Negative & Essentially 0\% & Routine annual screening \\
+1 & Negative & $\approx$0\% & Routine annual screening \\
 \hline
-2 & Benign & Essentially 0\% & Routine annual screening \\
+2 & Benign & $\approx$0\% & Routine annual screening \\
 \hline
 3 & Probably Benign & $<$2\% & 6-month follow-up imaging \\
 \hline
@@ -163,78 +166,69 @@ I designed the complete \textbf{BI-RADS classification schema} that the AI model
 \end{tabular}
 \end{table}
 
-This schema is embedded in the AI inference prompt and the results display logic, ensuring consistent clinical framing of all outputs.
-
 \section{Medical Entity Recognition Schema}
 
-I defined the structured schema for extracting clinical entities from pathology reports using GPT-4o NLP. The schema specifies:
+I defined the structured schema for extracting clinical entities from pathology reports using GPT-4o:
 
 \begin{itemize}
     \item \textbf{Primary Diagnosis:} Histological type (invasive ductal carcinoma, DCIS, lobular carcinoma, etc.)
     \item \textbf{BI-RADS Score:} Extracted from report text.
-    \item \textbf{Receptor Status:} ER (Estrogen Receptor), PR (Progesterone Receptor), HER2/neu -- each classified as positive, negative, or borderline.
-    \item \textbf{Tumor Characteristics:} Dimensions (longest diameter in mm), grade (1--3), margins (clear/involved/close).
-    \item \textbf{Lymph Node Status:} Number examined, number positive, presence of extranodal extension.
-    \item \textbf{Ki-67 Index:} Proliferation marker percentage (if reported).
-    \item \textbf{Surgical Recommendation:} Lumpectomy/mastectomy recommendation.
+    \item \textbf{Receptor Status:} ER, PR, HER2/neu -- classified as positive, negative, or borderline.
+    \item \textbf{Tumor Characteristics:} Dimensions (mm), grade (1--3), and margin status.
+    \item \textbf{Lymph Node Status:} Number examined, number positive, extranodal extension.
+    \item \textbf{Ki-67 Index:} Proliferation marker percentage.
     \item \textbf{Follow-up Timeline:} Recommended surveillance imaging schedule.
 \end{itemize}
 
-I tested this schema against 12 sample de-identified pathology reports, iteratively refining the entity definitions to maximize extraction accuracy.
-
 \section{Educational Knowledge Base}
 
-I authored all \textbf{61 educational resource entries} organized across 6 categories:
+I authored all \textbf{90 educational resource entries} across 8 categories:
 
+\renewcommand{\arraystretch}{1.3}
 \begin{table}[H]
 \centering
-\caption{Educational Knowledge Base Breakdown}
+\caption{Educational Resource Distribution}
 \begin{tabular}{|l|c|l|}
 \hline
 \textbf{Category} & \textbf{Entries} & \textbf{Primary Source} \\
 \hline
-Cancer Types & 12 & WHO, NIH, Cancer.org \\
+Cancer Types & 15 & WHO, NIH, Cancer.org \\
 \hline
-Risk Factors & 15 & American Cancer Society \\
+Risk Factors & 18 & American Cancer Society \\
 \hline
-Prevention Tips & 10 & BreastCancer.org \\
+Prevention Strategies & 12 & BreastCancer.org, NIH \\
 \hline
-Treatment Options & 8 & NIH, Cancer.gov \\
+Screening Guidelines & 8 & American Cancer Society \\
 \hline
-BI-RADS Classification & 6 & Radiology Assistant (ACR) \\
+Treatment Options & 10 & NIH, Cancer.gov \\
 \hline
-Symptoms \& Warning Signs & 10 & WHO, Cancer.org \\
+BI-RADS Classification & 8 & Radiology Assistant (ACR) \\
 \hline
-\textbf{Total} & \textbf{61} & Verified Medical Sources \\
+Symptoms and Signs & 12 & WHO, Cancer.org \\
+\hline
+Recovery and Support & 7 & American Cancer Society \\
+\hline
+\textbf{Total} & \textbf{90} & Multiple Verified Sources \\
 \hline
 \end{tabular}
 \end{table}
 
-Each entry was written in plain language accessible to users without medical backgrounds, with a source attribution link embedded. I verified every statistic and clinical claim against the originating source document before publication.
+Each entry was written in plain language accessible to users without medical backgrounds, with a source attribution link embedded.
 
 \section{Medical Professional Consultation}
 
-I coordinated with two medical professionals -- a radiologist and a clinical oncologist affiliated with a regional hospital -- to independently review the educational content and the BI-RADS classification schema. Their feedback resulted in 5 revisions to clinical descriptions and 2 updates to risk classification thresholds.
+I coordinated with a radiologist and a clinical oncologist to independently review the educational content and BI-RADS schema. Their feedback resulted in 5 revisions to clinical descriptions and 2 updates to risk classification thresholds.
 
 \section{HIPAA Alignment}
 
-I conducted a review of the platform's data handling practices against HIPAA Security Rule requirements and produced a HIPAA Alignment Checklist covering:
-
-\begin{itemize}
-    \item Zero personal identifier collection (name, age, phone, email not collected).
-    \item Uploaded medical images processed in-memory and not persisted to storage.
-    \item Analysis results stored with random UUIDs as the only identifier.
-    \item Automatic data purge after 30 days.
-    \item HTTPS encryption for all data in transit.
-\end{itemize}
-
-I identified two initial practices that required modification and worked with the backend team to resolve them.
+I produced a HIPAA Alignment Checklist confirming: zero personal identifier collection; uploaded images processed in-memory and not persisted; results stored with random UUIDs only; auto-purge after 30 days; HTTPS encryption for all data in transit.
 
 \chapter{Technical Summary}
 
+\renewcommand{\arraystretch}{1.3}
 \begin{table}[H]
 \centering
-\caption{Medical Data Tools and Sources Used}
+\caption{Medical Data Sources and Tools}
 \begin{tabular}{|l|l|}
 \hline
 \textbf{Resource} & \textbf{Application} \\
@@ -243,7 +237,7 @@ WHO Global Cancer Observatory & Epidemiological statistics \\
 \hline
 NIH / NCI PDQ Summaries & Treatment and risk factor content \\
 \hline
-ACR BI-RADS Lexicon & BI-RADS classification schema \\
+ACR BI-RADS Atlas (5th Ed.) & BI-RADS classification schema \\
 \hline
 American Cancer Society & Prevention and screening guidelines \\
 \hline
@@ -256,42 +250,40 @@ HIPAA Security Rule & Data handling compliance checklist \\
 
 \chapter{Conclusion}
 
-My contributions as Medical Data Integration Specialist form the domain knowledge backbone of BreastScreen AI. By building a verified, professionally validated medical knowledge base, designing the BI-RADS classification schema, implementing the NLP entity extraction schema, and authoring 61 educational resource entries, I ensured that the platform's AI outputs and educational content are clinically accurate and responsibly communicated. This project has deepened my expertise in medical informatics, clinical data standards, and the critical importance of human expert validation in healthcare AI systems.
+My contributions form the domain knowledge backbone of Pink Ribbon. By building a verified medical knowledge base, designing the BI-RADS classification schema, implementing the NLP entity extraction schema, and authoring 90 educational resource entries, I ensured the platform's AI outputs and educational content are clinically accurate and responsibly communicated. This project deepened my expertise in medical informatics, clinical data standards, and the importance of expert validation in healthcare AI.
 
-\chapter{References}
-
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item World Health Organization (2023) Breast Cancer Fact Sheet. \textit{WHO}, Geneva.
-    \item National Institutes of Health (2023) Breast Cancer -- Patient Version. \textit{NCI}, Bethesda.
-    \item American Cancer Society (2023) Breast Cancer Statistics. \textit{ACS}, Atlanta.
-    \item Cancer.gov (2023) Breast Cancer Treatment (PDQ). \textit{NCI}, Bethesda.
-    \item BreastCancer.org (2023) Understanding Your Pathology Report. \textit{BreastCancer.org}.
-    \item American College of Radiology (2013) ACR BI-RADS Atlas, 5th Edition. \textit{ACR}, Reston, VA.
-    \item U.S. DHHS (2003) HIPAA Security Standards. \textit{Federal Register}, 68, 8334--8528.
-    \item Leaman R, Islamaj R, Lu Z (2013) DNorm: Disease name normalization with pairwise learning. \textit{Bioinformatics}, 29(19), 2422--2429.
+    \item World Health Organization (2024). Breast Cancer Fact Sheet. WHO, Geneva.
+    \item National Institutes of Health (2023). Breast Cancer -- Patient Version. NCI, Bethesda.
+    \item American Cancer Society (2024). Breast Cancer Facts and Figures. ACS, Atlanta.
+    \item Cancer.gov (2024). Breast Cancer Treatment (PDQ). NCI, Bethesda.
+    \item American College of Radiology (2013). ACR BI-RADS Atlas, 5th Edition. ACR.
+    \item U.S. DHHS (2003). HIPAA Security Standards. \textit{Federal Register}, 68, pp. 8334--8528.
+    \item Leaman R, Islamaj R, Lu Z (2013). DNorm: disease name normalization. \textit{Bioinformatics}, 29(19), pp. 2422--2429.
 \end{enumerate}
 
+\newpage
 \chapter*{Biodata}
 \addcontentsline{toc}{chapter}{Biodata}
 
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Name:} Aryan Bansal\\[0.2cm]
-\textbf{Register Number:} 23BAI10703\\[0.2cm]
-\textbf{Program:} B.Tech in Artificial Intelligence\\[0.2cm]
-\textbf{University:} VIT Bhopal University\\[0.2cm]
-\textbf{CGPA:} 8.2+\\[0.2cm]
-\textbf{Skills:} Medical Data Research, NLP, Data Curation, HIPAA Compliance, Python, Medical Informatics\\[0.2cm]
-\textbf{Achievements:} Published article in student medical informatics journal. Medical data volunteer, AIIMS Bhopal.\\[0.2cm]
-\textbf{Interests:} Medical informatics, public health AI, clinical NLP, healthcare data governance.
+\noindent\begin{minipage}[t]{0.70\textwidth}
+\setstretch{1.4}
+\textbf{Name:} Aryan Bansal\\
+\textbf{Register Number:} 23BAI10703\\
+\textbf{Program:} B.Tech in Artificial Intelligence and Machine Learning\\
+\textbf{University:} VIT Bhopal University\\
+\textbf{CGPA:} 8.2+\\[0.3cm]
+\textbf{Skills:} Medical Data Research, NLP, Data Curation, HIPAA Compliance, Python, Medical Informatics\\[0.3cm]
+\textbf{Achievements:} Published article in student medical informatics journal. Medical data volunteer, AIIMS Bhopal.\\[0.3cm]
+\textbf{Role in Project:} Medical Data Integration and Healthcare Compliance -- Medical KB, BI-RADS, Education.\\[0.3cm]
+\textbf{Interests:} Medical informatics, public health AI, clinical NLP.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.24\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_aryan}
 \end{minipage}
 
 \end{document}

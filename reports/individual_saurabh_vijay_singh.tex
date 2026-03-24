@@ -1,5 +1,11 @@
+% ============================================================
+% INDIVIDUAL CONTRIBUTION REPORT
+% Saurabh Vijay Singh (23BCE11530)
+% PHOTO: Upload "photo_saurabh.jpg" to Overleaf root
+% LOGO:  Upload "vitbhopal_logo.png" to Overleaf root
+% ============================================================
 \documentclass[12pt,a4paper]{report}
-\usepackage[margin=1in]{geometry}
+\usepackage[top=1in, bottom=1in, left=1.2in, right=1in]{geometry}
 \usepackage{setspace}
 \usepackage{times}
 \usepackage{graphicx}
@@ -9,202 +15,176 @@
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{float}
-\usepackage{tikz}
 \usepackage{enumitem}
+\usepackage{titlesec}
 
-\setstretch{1.0}
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
 \pagestyle{fancy}
 \fancyhf{}
 \rfoot{\thepage}
 \renewcommand{\headrulewidth}{0pt}
-
 \hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\titleformat{\chapter}[display]
+  {\normalfont\large\bfseries\centering}{\chaptertitlename\ \thechapter}{10pt}{\large}
+\titlespacing{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
 
 \begin{document}
 \pagenumbering{roman}
 
-% ============================================================
-% TITLE PAGE
-% ============================================================
 \begin{titlepage}
 \centering
-\vspace*{1.5cm}
-
-{\Large \textbf{Breast Cancer Detection}}\\[0.3cm]
-{\normalsize \textbf{An AI-Powered Web Platform for Early Detection}}\\[0.6cm]
-{\normalsize An Engineering Project in Community Service}\\[0.5cm]
-{\large \textbf{Phase -- II Individual Contribution Report}}\\[1.5cm]
-
-\textbf{Submitted by}\\[0.5cm]
-{\Large \textbf{Saurabh Vijay Singh}}\\[0.3cm]
-{\normalsize Register Number: \textbf{23BCE11530}}\\[0.3cm]
-{\normalsize Role: \textbf{Project Lead \& Backend Architecture Designer}}\\[2cm]
-
+\includegraphics[width=5cm]{vitbhopal_logo}\\[0.6cm]
+{\LARGE \textbf{BREAST CANCER DETECTION}}\\[0.3cm]
+{\large AN ENGINEERING PROJECT IN COMMUNITY SERVICE}\\[0.6cm]
+{\Large \textbf{PHASE -- II INDIVIDUAL CONTRIBUTION REPORT}}\\[1cm]
+{\large Submitted by}\\[0.5cm]
+{\Large \textbf{SAURABH VIJAY SINGH}}\\[0.2cm]
+{\large \textbf{23BCE11530}}\\[0.2cm]
+{\normalsize Backend Architecture}\\[1.5cm]
 in partial fulfillment of the requirements for the degree of\\[0.3cm]
-{\normalsize \textbf{Bachelor of Technology}}\\[0.3cm]
-{\normalsize Computer Science and Engineering}\\
-
-\vfill
-
-\textbf{Supervisor:} Dr. Sharad Chandra Tripathi\\[0.3cm]
-\textbf{VIT Bhopal University}\\
-Kothrikalan, Sehore, Madhya Pradesh\\[0.8cm]
-{\normalsize March 2026}
-
+{\large \textbf{BACHELOR OF TECHNOLOGY}}\\[0.2cm]
+{\normalsize Core (Computer Science and Engineering)}\\[0.8cm]
+\includegraphics[width=3cm]{vitbhopal_logo}\\[0.3cm]
+{\large \textbf{VIT BHOPAL UNIVERSITY}}\\
+Bhopal, Madhya Pradesh\\[0.4cm]
+{\large MARCH 2026}
 \end{titlepage}
 
-% ============================================================
-% BONAFIDE CERTIFICATE
-% ============================================================
-\newpage
-\setcounter{page}{1}
+\newpage\setcounter{page}{2}
 \begin{center}{\large \textbf{BONAFIDE CERTIFICATE}}\end{center}
 \addcontentsline{toc}{chapter}{Bonafide Certificate}
-\vspace{0.8cm}
-
-Certified that this individual contribution report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection -- Phase II''} is the bonafide work of \textbf{Saurabh Vijay Singh (23BCE11530)} who carried out the project work under my supervision as part of the EPICS programme at VIT Bhopal University.
-
-\vspace{1.5cm}
-\noindent \textbf{Supervisor:} Dr. Sharad Chandra Tripathi \hfill Signature: \underline{\hspace{4cm}}
-
 \vspace{0.5cm}
-\noindent Date: \underline{\hspace{6cm}}
+Certified that this individual contribution report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection -- Phase II''} is the bonafide work of \textbf{Saurabh Vijay Singh (23BCE11530)} who carried out the project work under my supervision.
+
+\vspace{1.8cm}
+\hfill \textbf{Supervisor}\\[0.1cm]
+\hfill Dr. Sharad Chandra Tripathi\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \vspace{1.5cm}
-\noindent \textbf{Reviewer 1:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+\hfill \textbf{Reviewer 1}\\[0.1cm]
+\hfill Dr. Vijendra Singh Bramhe\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
 \vspace{1.5cm}
-\noindent \textbf{Reviewer 2:} \underline{\hspace{6cm}} \hfill Signature: \underline{\hspace{3cm}}
+\hfill \textbf{Reviewer 2}\\[0.1cm]
+\hfill Mr. Debraj Gogoi\\[0.4cm]
+\hfill Signature: \underline{\hspace{5cm}}
 
-% ============================================================
-% DECLARATION
-% ============================================================
 \newpage
 \begin{center}{\large \textbf{DECLARATION OF ORIGINALITY}}\end{center}
 \addcontentsline{toc}{chapter}{Declaration of Originality}
-\vspace{0.8cm}
+\vspace{0.5cm}
+I, \textbf{Saurabh Vijay Singh (23BCE11530)}, hereby declare that this individual contribution report represents my original work. Works cited have been duly acknowledged in the References section.
 
-I, \textbf{Saurabh Vijay Singh (23BCE11530)}, hereby declare that this individual contribution report represents my original work carried out for the EPICS project as a student of VIT Bhopal University. The content describes my specific contributions to the team project and, to the best of my knowledge, contains no material previously published by another person. Works of other authors cited have been duly acknowledged in the References section.
-
-\vspace{1.5cm}
+\vspace{2cm}
 \noindent Date: \underline{\hspace{5cm}}
 
 \vspace{1cm}
-\noindent Saurabh Vijay Singh (23BCE11530): \underline{\hspace{5cm}}
+\noindent Saurabh Vijay Singh \quad 23BCE11530: \underline{\hspace{5cm}}
 
-% ============================================================
-% ABSTRACT
-% ============================================================
 \newpage
 \begin{center}{\large \textbf{ABSTRACT}}\end{center}
 \addcontentsline{toc}{chapter}{Abstract}
-\vspace{0.8cm}
+\vspace{0.5cm}
 
-\textbf{Project Overview:} BreastScreen AI (Pink Ribbon) is a free, AI-powered web platform for breast cancer detection that enables users to upload medical images and pathology reports for automated analysis using the OpenAI GPT-4o Vision API. The platform provides BI-RADS classification, risk stratification, explainable heatmaps, and downloadable professional PDF reports. It is built on React.js, Express.js, PostgreSQL, and deployed on Replit.
+\textbf{Project Overview:} Pink Ribbon (BreastScreen AI) is a free, AI-powered breast cancer screening platform using the OpenAI GPT-4o Vision API. It provides BI-RADS classification, Grad-CAM heatmaps, and downloadable PDF reports. Built on React.js, Express.js, and PostgreSQL, deployed on Replit.
 
-\textbf{Individual Contribution:} As Project Lead and Backend Architecture Designer, I was responsible for the complete design, implementation, and integration of the server-side infrastructure. My primary contributions include: architecting the Express.js RESTful API, designing the PostgreSQL database schema with Drizzle ORM, building the medical data engine, implementing the PDF report generation module using PDFKit, managing team coordination and timeline, and creating production deployment documentation. My work formed the foundational backend layer on which all other team members' contributions operate.
+\textbf{Individual Contribution:} As the Backend Architecture lead, I was responsible for the complete server-side infrastructure. My primary contributions include: architecting the Express.js RESTful API, designing the PostgreSQL database schema with Drizzle ORM, building the medical data engine, implementing the professional multi-page PDF report generation module, integrating OpenAI Vision API with orchestration and error handling, and coordinating team workflow and managing the project timeline.
 
 \newpage
 \tableofcontents
 
-% ============================================================
 \newpage
 \pagenumbering{arabic}
+
 \chapter{Introduction}
 
-BreastScreen AI is a community service engineering project developed under the EPICS (Engineering Projects in Community Service) programme at VIT Bhopal University. The project addresses the global healthcare challenge of limited access to breast cancer screening by providing a free, AI-powered, privacy-first diagnostic platform.
+Pink Ribbon is a community service engineering project developed under the EPICS programme at VIT Bhopal University, addressing the global healthcare challenge of limited access to breast cancer screening. As Backend Architecture lead and overall project coordinator, I was responsible for the central infrastructure on which every other team member's contribution operates. My work ensured that the AI capabilities, the medical knowledge base, the frontend UI, and the DevOps infrastructure could all communicate reliably and efficiently.
 
-Breast cancer is the most common cancer among women globally. The World Health Organization reports 2.3 million new diagnoses per year and 685,000 deaths annually. Early detection dramatically improves survival rates, yet radiological services are concentrated in urban centres and available only to those who can afford them. BreastScreen AI removes these barriers by making AI-powered screening freely accessible through a web browser.
+\section{My Role}
 
-\section{My Role in the Project}
-
-I served as \textbf{Project Lead and Backend Architecture Designer}. In this dual role, I was responsible for both technical leadership of the backend infrastructure and organizational coordination of the six-member team. My technical work spans API design, database engineering, PDF generation, and deployment documentation.
+I served as \textbf{Backend Architecture} lead. In this role, I designed and implemented the complete Express.js API, the PostgreSQL database schema, the medical data engine, the PDF generation module, and the OpenAI API integration. I also served as the project coordinator, managing the team workflow and technical integration between all six modules.
 
 \section{Objectives of My Contribution}
 
 \begin{enumerate}
     \item Design a scalable, maintainable Express.js API architecture for all platform operations.
-    \item Implement a robust PostgreSQL database schema to store analysis results, educational content, and session data.
-    \item Build the medical data engine that structures and serves verified WHO/NIH medical information.
-    \item Develop the PDF report generation module that creates professional downloadable reports from analysis results.
-    \item Coordinate team workflow, maintain project timeline, and resolve technical dependencies between modules.
-    \item Produce comprehensive deployment documentation enabling other developers to set up and run the platform.
+    \item Implement a robust PostgreSQL database schema to store analysis results and session data.
+    \item Build the medical data engine serving verified WHO/NIH educational content.
+    \item Develop the PDF report generation module creating professional downloadable reports.
+    \item Integrate the OpenAI Vision API with orchestration, validation, and error handling.
+    \item Coordinate team workflow, maintain project timeline, and resolve technical dependencies.
+    \item Produce comprehensive deployment documentation enabling reproducible platform setup.
 \end{enumerate}
 
-\chapter{My Individual Contribution}
+\chapter{Individual Contribution}
 
 \section{Backend API Architecture}
 
-I designed and implemented the complete RESTful API backend using \textbf{Express.js} and \textbf{TypeScript}. The API follows a clean architecture pattern with separation between routes, storage, and business logic. Key endpoints implemented include:
+I designed and implemented the complete RESTful API backend using \textbf{Express.js} and \textbf{TypeScript}. Key endpoints implemented:
 
 \begin{itemize}
-    \item \texttt{POST /api/analyze/image} -- Accepts multipart/form-data image uploads, validates file type and size, calls the AI analysis pipeline, stores results, and returns structured findings.
-    \item \texttt{POST /api/analyze/report} -- Accepts uploaded medical report files or raw text, triggers OCR and NLP processing, and returns extracted clinical entities.
+    \item \texttt{POST /api/analyze/image} -- Accepts multipart image uploads, validates file type/size, calls AI pipeline, stores results, returns structured findings.
+    \item \texttt{POST /api/analyze/report} -- Accepts medical report files or raw text, triggers OCR and NLP, returns extracted clinical entities.
     \item \texttt{GET /api/results/:id} -- Retrieves a specific analysis result by UUID from the database.
-    \item \texttt{GET /api/analyses} -- Returns the user's analysis history with filtering and sorting support.
-    \item \texttt{POST /api/export/pdf/:id} -- Triggers PDF generation for a specific analysis and streams the file to the client.
+    \item \texttt{GET /api/analyses} -- Returns user's analysis history with filtering and sorting support.
+    \item \texttt{POST /api/export/pdf/:id} -- Triggers PDF generation and streams the file to the client.
     \item \texttt{DELETE /api/analyses/:id} -- Deletes an analysis record and purges associated data.
-    \item \texttt{GET /api/medical-info} -- Serves educational medical resource content from the verified knowledge base.
+    \item \texttt{GET /api/medical-info} -- Serves educational medical resource content.
 \end{itemize}
 
-I implemented middleware for request validation using \textbf{Zod schemas} and \textbf{Multer} for file handling, ensuring that only valid file types (JPG, PNG, DICOM, PDF) within acceptable size limits reach the analysis pipeline.
+I implemented middleware for request validation using \textbf{Zod schemas} and \textbf{Multer} for file handling, ensuring only valid file types within acceptable size limits reach the analysis pipeline.
 
-\section{Database Design and ORM Integration}
+\section{Database Design}
 
-I designed the \textbf{PostgreSQL} database schema using \textbf{Drizzle ORM}, defining the following primary tables:
+I designed the PostgreSQL schema using Drizzle ORM:
 
 \begin{itemize}
-    \item \texttt{analyses} -- Stores each analysis session with UUID, timestamp, analysis type (image/report), overall risk level, BI-RADS score, and status.
-    \item \texttt{findings} -- Stores position-specific findings linked to an analysis, including region label, malignancy likelihood, confidence score, and description.
-    \item \texttt{medical\_resources} -- Stores verified educational content categorized by topic, with source attribution.
-    \item \texttt{sessions} -- Manages anonymous session identifiers for dashboard history without personal data.
+    \item \texttt{analyses} -- Stores each analysis session with UUID, timestamp, type, BI-RADS score, risk level, and status.
+    \item \texttt{findings} -- Stores position-specific findings linked to an analysis.
+    \item \texttt{medical\_resources} -- Stores verified educational content categorised by topic with source attribution.
+    \item \texttt{sessions} -- Manages anonymous session identifiers for history without personal data.
 \end{itemize}
 
-I optimized query performance by defining appropriate indexes on frequently queried columns (timestamp, session\_id, analysis\_type). I also implemented data retention logic that automatically marks records for deletion after 30 days, aligned with the platform's privacy policy.
+I optimised query performance with appropriate indexes on frequently queried columns. I also implemented auto-purge logic deleting records older than 30 days, aligned with the platform's privacy policy.
 
 \section{Medical Data Engine}
 
-I built a structured medical data engine that organizes and serves 61 verified educational resource entries sourced from WHO, NIH, American Cancer Society, and Cancer.gov. The engine supports:
+I built the medical data engine organising and serving 90 verified educational resource entries from WHO, NIH, American Cancer Society, and Cancer.gov. The engine supports category-based filtering, keyword search, and source attribution for each entry.
+
+\section{PDF Report Generation}
+
+I implemented a professional multi-page PDF generation module using PDFKit:
 
 \begin{itemize}
-    \item Category-based filtering (cancer types, risk factors, symptoms, treatment options, prevention tips).
-    \item Search by keyword across resource titles and content.
-    \item Source attribution for each entry, ensuring factual accountability.
-    \item BI-RADS classification descriptions cross-referenced with findings output.
+    \item \textbf{Page 1 -- Executive Summary:} Analysis date, BI-RADS score, risk level, key findings overview.
+    \item \textbf{Page 2 -- Detailed Findings:} Position-by-position breakdown with malignancy likelihood and confidence scores.
+    \item \textbf{Page 3 -- Educational Content:} Relevant medical information based on detected risk level.
+    \item \textbf{Page 4 -- Disclaimer:} Medical and legal disclaimer.
 \end{itemize}
 
-\section{PDF Report Generation Module}
+The PDF generation uses a Promise-based asynchronous approach to avoid blocking the event loop during generation, supporting concurrent requests.
 
-I implemented a professional multi-page PDF generation module using \textbf{PDFKit}. The generated reports include:
+\section{OpenAI Vision API Integration}
 
-\begin{itemize}
-    \item \textbf{Page 1 -- Executive Summary:} Analysis date, overall BI-RADS score, risk level, number of positions analysed, key findings overview.
-    \item \textbf{Page 2 -- Detailed Findings:} Position-by-position breakdown with malignancy likelihood, confidence scores, and descriptive findings.
-    \item \textbf{Page 3 -- Educational Content:} Relevant medical information based on the detected risk level.
-    \item \textbf{Page 4 -- Disclaimer:} Medical and legal disclaimer, recommendation to consult a healthcare professional.
-\end{itemize}
-
-The PDF generation uses a \textbf{Promise-based} asynchronous approach to avoid blocking the event loop during generation, supporting concurrent requests.
-
-\section{Deployment Documentation}
-
-I authored the complete deployment documentation for the platform:
-
-\begin{itemize}
-    \item \textbf{SETUP.md:} Step-by-step guide covering prerequisites, environment setup, API key configuration, database provisioning, and running the application locally and on Replit.
-    \item \textbf{.env.example:} Template environment file documenting all required environment variables with descriptions.
-    \item \textbf{API Documentation:} Inline code comments and a structured API reference document for all endpoints.
-\end{itemize}
+I integrated the OpenAI GPT-4o Vision API call chain within the analysis orchestration engine, implementing: lazy client initialisation (only when API key is present), structured prompt submission with Base64 image data, JSON response parsing and validation, and comprehensive error handling with graceful degradation when the API key is absent.
 
 \section{Project Coordination}
 
-As Project Lead, I maintained weekly synchronization meetings with all six team members, defined module interfaces and data contracts to enable parallel development, resolved integration conflicts, and managed the Git repository workflow. I created the project's technical architecture diagram and enforced code quality standards across all contributions.
+As project coordinator, I maintained weekly synchronisation meetings with all six team members, defined module interfaces and data contracts enabling parallel development, resolved integration conflicts, managed the Git repository workflow, and enforced code quality standards.
 
 \chapter{Technical Summary}
 
+\renewcommand{\arraystretch}{1.3}
 \begin{table}[H]
 \centering
-\caption{Technologies Used in My Contribution}
+\caption{Backend Technologies Used}
 \begin{tabular}{|l|l|}
 \hline
 \textbf{Technology} & \textbf{Application} \\
@@ -223,51 +203,46 @@ PDFKit & PDF report generation \\
 \hline
 Node.js & Server runtime environment \\
 \hline
-Git & Version control and branch management \\
+OpenAI SDK & GPT-4o Vision API integration \\
 \hline
 \end{tabular}
 \end{table}
 
 \chapter{Conclusion}
 
-My contributions as Project Lead and Backend Architecture Designer formed the central infrastructure on which the entire BreastScreen AI platform operates. From designing the API contracts and database schema to building the PDF generation module and writing deployment documentation, my work ensured that all other team members had a reliable, well-documented backend to integrate with. This project has deepened my expertise in full-stack architecture design, asynchronous Node.js development, and technical project management. The experience of delivering a real-world healthcare platform within a multidisciplinary team has been profoundly rewarding.
+My contributions as Backend Architecture lead formed the central infrastructure on which the entire Pink Ribbon platform operates. From the API contracts and database schema to the PDF generation module and OpenAI integration, my work ensured a reliable, well-documented backend that all team members could depend on. This project deepened my expertise in full-stack architecture design, asynchronous Node.js development, and technical project management for healthcare applications.
 
-\chapter{References}
-
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item Tan M, Le QV (2019) EfficientNet: Rethinking model scaling for convolutional neural networks. \textit{ICML}, 6105--6114.
-    \item OpenAI (2024) GPT-4 Technical Report. \textit{OpenAI}, San Francisco, CA.
-    \item World Health Organization (2023) Breast Cancer Fact Sheet. \textit{WHO}, Geneva.
-    \item National Institutes of Health (2023) Breast Cancer -- Patient Version. \textit{NIH}, Bethesda.
-    \item Molnar D, Kohno T, Sastry NR (2016) Security and privacy in the real world. \textit{IEEE Internet Computing}, 20(5), 52--59.
-    \item U.S. DHHS (2003) HIPAA Security Standards. \textit{Federal Register}, 68, 8334--8528.
-    \item McKinney SM, Sieniek M, et al (2020) International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, 89--94.
+    \item OpenAI (2024). GPT-4 Technical Report. OpenAI.
+    \item World Health Organization (2024). Breast Cancer Fact Sheet. WHO, Geneva.
+    \item National Institutes of Health (2023). Breast Cancer -- Patient Version. NCI, Bethesda.
+    \item U.S. DHHS (2003). HIPAA Security Standards. \textit{Federal Register}, 68, pp. 8334--8528.
+    \item Tan M, Le Q (2019). EfficientNet: Rethinking model scaling for CNNs. \textit{ICML}, pp. 6105--6114.
+    \item McKinney SM, et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94.
 \end{enumerate}
 
-% ============================================================
-% BIODATA
-% ============================================================
+\newpage
 \chapter*{Biodata}
 \addcontentsline{toc}{chapter}{Biodata}
 
-\noindent\begin{minipage}{0.65\textwidth}
-\textbf{Name:} Saurabh Vijay Singh\\[0.2cm]
-\textbf{Register Number:} 23BCE11530\\[0.2cm]
-\textbf{Program:} B.Tech in Computer Science and Engineering\\[0.2cm]
-\textbf{University:} VIT Bhopal University\\[0.2cm]
-\textbf{CGPA:} 8.5+\\[0.2cm]
-\textbf{Skills:} Node.js, Express.js, PostgreSQL, AWS, Docker, RESTful APIs, TypeScript\\[0.2cm]
-\textbf{Achievements:} Winner, Replit Hackathon 2024. Led 3 full-stack web platform builds.\\[0.2cm]
+\noindent\begin{minipage}[t]{0.70\textwidth}
+\setstretch{1.4}
+\textbf{Name:} Saurabh Vijay Singh\\
+\textbf{Register Number:} 23BCE11530\\
+\textbf{Program:} B.Tech in Core (Computer Science and Engineering)\\
+\textbf{University:} VIT Bhopal University\\
+\textbf{CGPA:} 8.5+\\[0.3cm]
+\textbf{Skills:} Node.js, Express.js, PostgreSQL, AWS, Docker, RESTful APIs, TypeScript\\[0.3cm]
+\textbf{Achievements:} Winner, Replit Hackathon 2024. Led 3 full-stack web platform builds.\\[0.3cm]
+\textbf{Role in Project:} Backend Architecture -- API Design, Database, PDF Generation, Project Lead.\\[0.3cm]
 \textbf{Interests:} Distributed systems, cloud computing, backend engineering, healthcare technology.
 \end{minipage}
 \hfill
-\begin{minipage}{0.28\textwidth}
-\begin{center}
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3,4);
-\node at (1.5,2) {\textit{[Photo]}};
-\end{tikzpicture}
-\end{center}
+\begin{minipage}[t]{0.24\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_saurabh}
 \end{minipage}
 
 \end{document}
