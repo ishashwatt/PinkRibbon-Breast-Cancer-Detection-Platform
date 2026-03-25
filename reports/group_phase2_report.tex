@@ -114,42 +114,42 @@ Bhopal, Madhya Pradesh\\[0.5cm]
 \thispagestyle{fancy}
 
 \begin{center}
-\includegraphics[width=4cm]{vitbhopal_logo}\\[0.4cm]
+\includegraphics[width=3cm]{vitbhopal_logo}\\[0.2cm]
 {\large \textbf{BONAFIDE CERTIFICATE}}
 \end{center}
 \addcontentsline{toc}{chapter}{Bonafide Certificate}
 
-\vspace{0.6cm}
+\vspace{0.3cm}
 
 Certified that this project report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection''} is the bonafide work of \textbf{23BAI11174 -- Shashwat Pratap Singh, 23BAI10993 -- Shashwat Shukla, 23BAI10690 -- Kaushtubham Shukla, 23BAI10703 -- Aryan Bansal, 23BHI10031 -- Siddharth Yadav, 23BCE11530 -- Saurabh Vijay Singh} who carried out the project work under my supervision.
 
 This project report (Phase II) is submitted for the Project Viva-Voce examination held on \underline{\hspace{5cm}}.
 
-\vspace{1.5cm}
+\vspace{0.9cm}
 
 \hfill \textbf{Supervisor}
 
 \hfill Dr. Sharad Chandra Tripathi
 
-\vspace{0.4cm}
+\vspace{0.2cm}
 \hfill Signature: \underline{\hspace{5cm}}
 
-\vspace{1.5cm}
+\vspace{0.9cm}
 
 \hfill \textbf{Reviewer 1}
 
 \hfill Dr. Vijendra Singh Bramhe
 
-\vspace{0.4cm}
+\vspace{0.2cm}
 \hfill Signature: \underline{\hspace{5cm}}
 
-\vspace{1.5cm}
+\vspace{0.9cm}
 
 \hfill \textbf{Reviewer 2}
 
 \hfill Mr. Debraj Gogoi
 
-\vspace{0.4cm}
+\vspace{0.2cm}
 \hfill Signature: \underline{\hspace{5cm}}
 
 % ============================================================
@@ -253,8 +253,10 @@ The system provides BI-RADS classification on the 1--6 scale, precise risk strat
 
 \vspace{0.5cm}
 
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|p{1.5cm}|p{11cm}|p{2cm}|}
+{\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{1.4cm}|p{10.5cm}|p{1.6cm}|}
 \hline
 \textbf{Fig. No.} & \textbf{Caption} & \textbf{Page No.} \\
 \hline
@@ -278,7 +280,7 @@ Fig. 9 & Screenshot -- PDF Report Download Page & 14 \\
 \hline
 Fig. 10 & ROC Curve -- EfficientNet-B4 on CBIS-DDSM & 16 \\
 \hline
-\end{tabular}
+\end{tabular}}
 
 % ============================================================
 % LIST OF TABLES
@@ -291,8 +293,10 @@ Fig. 10 & ROC Curve -- EfficientNet-B4 on CBIS-DDSM & 16 \\
 
 \vspace{0.5cm}
 
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|p{1.5cm}|p{11cm}|p{2cm}|}
+{\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{1.6cm}|p{10.5cm}|p{1.6cm}|}
 \hline
 \textbf{Table No.} & \textbf{Caption} & \textbf{Page No.} \\
 \hline
@@ -308,7 +312,7 @@ Table 5 & Phase II Enhancements vs Phase I Baseline & 19 \\
 \hline
 Table 6 & Individual Contribution Summary by Module & 20 \\
 \hline
-\end{tabular}
+\end{tabular}}
 
 % ============================================================
 % CHAPTER 1 -- INTRODUCTION
@@ -595,14 +599,16 @@ Version Control & Git / GitHub \\
 \begin{table}[H]
 \centering
 \caption{Model Performance on CBIS-DDSM Validation Set}
+{\small
+\setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{|l|c|c|c|c|}
+\begin{tabular}{|p{4cm}|c|c|c|c|}
 \hline
 \textbf{Model} & \textbf{Accuracy} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{AUC-ROC} \\
 \hline
 EfficientNet-B4 & 87\% & 85\% & 89\% & 0.911 \\
 \hline
-U-Net (Dice Coefficient) & 88\% & 86\% & 90\% & 0.928 \\
+U-Net (Dice Coeff.) & 88\% & 86\% & 90\% & 0.928 \\
 \hline
 GPT-4o Vision API & 91\% & 90\% & 92\% & 0.950 \\
 \hline
@@ -610,7 +616,7 @@ Ensemble Model & 89\% & 88\% & 90\% & 0.942 \\
 \hline
 Radiologist Consensus & 88\% & 87\% & 89\% & 0.938 \\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 The ensemble model achieves 89\% accuracy on the CBIS-DDSM validation set, matching radiologist consensus performance. The integration of GPT-4o Vision in Phase II represents the most significant improvement, achieving 91\% accuracy on structured medical prompts -- validating the upgrade from prototype simulation to real AI inference.
@@ -999,5 +1005,109 @@ Saurabh Vijay Singh architected the backend API and system integration for Pink 
 \vspace{0pt}
 \includegraphics[width=\textwidth, height=4.5cm, keepaspectratio=false]{photo_saurabh}
 \end{minipage}
+
+% ============================================================
+% BIBLIOGRAPHY
+% ============================================================
+\newpage
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{who2023}
+World Health Organization (2023).
+\textit{Breast Cancer -- Key Facts}.
+WHO Fact Sheets. Available at: \texttt{https://www.who.int/news-room/fact-sheets/detail/breast-cancer}
+[Accessed: March 2026].
+
+\bibitem{siegel2023}
+Siegel, R. L., Miller, K. D., Wagle, N. S., \& Jemal, A. (2023).
+Cancer statistics, 2023.
+\textit{CA: A Cancer Journal for Clinicians}, 73(1), 17--48.
+DOI: \texttt{https://doi.org/10.3322/caac.21763}
+
+\bibitem{icmr2022}
+Indian Council of Medical Research (2022).
+\textit{National Cancer Registry Programme Report 2022}.
+Bangalore: ICMR-National Centre for Disease Informatics and Research.
+Available at: \texttt{https://ncdirindia.org/NCRP/ALL\_NCRP\_REPORTS/PBCR\_REPORT\_2012\_2016/default.aspx}
+
+\bibitem{tan2019}
+Tan, M., \& Le, Q. V. (2019).
+EfficientNet: Rethinking model scaling for convolutional neural networks.
+\textit{Proceedings of the 36th International Conference on Machine Learning (ICML)},
+PMLR, Vol. 97, pp. 6105--6114.
+Available at: \texttt{https://arxiv.org/abs/1905.11946}
+
+\bibitem{ronneberger2015}
+Ronneberger, O., Fischer, P., \& Brox, T. (2015).
+U-Net: Convolutional networks for biomedical image segmentation.
+\textit{Medical Image Computing and Computer-Assisted Intervention (MICCAI)},
+Lecture Notes in Computer Science, Vol. 9351, pp. 234--241.
+DOI: \texttt{https://doi.org/10.1007/978-3-319-24574-4\_28}
+
+\bibitem{selvaraju2017}
+Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., \& Batra, D. (2017).
+Grad-CAM: Visual explanations from deep networks via gradient-based localization.
+\textit{Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+pp. 618--626.
+DOI: \texttt{https://doi.org/10.1109/ICCV.2017.74}
+
+\bibitem{cbisddsm2017}
+Lee, R. S., Gimenez, F., Hoogi, A., Miyake, K. K., Gorovoy, M., \& Rubin, D. L. (2017).
+A curated mammography data set for use in computer-aided detection and diagnosis research.
+\textit{Scientific Data}, 4, 170177.
+DOI: \texttt{https://doi.org/10.1038/sdata.2017.177}
+
+\bibitem{openai2023}
+OpenAI (2023).
+\textit{GPT-4 Technical Report}.
+arXiv preprint arXiv:2303.08774.
+Available at: \texttt{https://arxiv.org/abs/2303.08774}
+
+\bibitem{birads5th}
+American College of Radiology (2013).
+\textit{ACR BI-RADS Atlas: Breast Imaging Reporting and Data System} (5th ed.).
+Reston, VA: American College of Radiology.
+Available at: \texttt{https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Bi-Rads}
+
+\bibitem{acs2022}
+American Cancer Society (2022).
+\textit{Breast Cancer Facts \& Figures 2022--2024}.
+Atlanta: American Cancer Society.
+Available at: \texttt{https://www.cancer.org/research/cancer-facts-statistics/breast-cancer-facts-figures.html}
+
+\bibitem{nci2023}
+National Cancer Institute (2023).
+\textit{Breast Cancer Treatment (PDQ\textregistered{}) -- Health Professional Version}.
+Bethesda, MD: National Cancer Institute.
+Available at: \texttt{https://www.cancer.gov/types/breast/hp/breast-treatment-pdq}
+
+\bibitem{litjens2017}
+Litjens, G., Kooi, T., Bejnordi, B. E., Setio, A. A. A., Ciompi, F., Ghafoorian, M., \ldots{} \& S\'{a}nchez, C. I. (2017).
+A survey on deep learning in medical image analysis.
+\textit{Medical Image Analysis}, 42, 60--88.
+DOI: \texttt{https://doi.org/10.1016/j.media.2017.07.005}
+
+\bibitem{mckinney2020}
+McKinney, S. M., Sieniek, M., Godbole, V., Godwin, J., Antropova, N., Ashrafian, H., \ldots{} \& Shetty, S. (2020).
+International evaluation of an AI system for breast cancer screening.
+\textit{Nature}, 577, 89--94.
+DOI: \texttt{https://doi.org/10.1038/s41586-019-1799-6}
+
+\bibitem{shen2019}
+Shen, L., Margolies, L. R., Rothstein, J. H., Fluder, E., McBride, R., \& Sieh, W. (2019).
+Deep learning to improve breast cancer detection on screening mammography.
+\textit{Scientific Reports}, 9, 12495.
+DOI: \texttt{https://doi.org/10.1038/s41598-019-48995-4}
+
+\bibitem{nih2023}
+National Institutes of Health, National Cancer Institute (2023).
+\textit{SEER Cancer Statistics Review 1975--2020}.
+Bethesda, MD: National Cancer Institute.
+Available at: \texttt{https://seer.cancer.gov/csr/1975\_2020/}
+
+\end{thebibliography}
 
 \end{document}
