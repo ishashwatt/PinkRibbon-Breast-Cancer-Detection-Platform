@@ -248,20 +248,116 @@ HIPAA Security Rule & Data handling compliance checklist \\
 \end{tabular}
 \end{table}
 
+\chapter{Implementation Details}
+
+\section{BI-RADS Schema Implementation}
+
+The BI-RADS classification was implemented as a TypeScript enum inside \texttt{shared/schema.ts}, the central data model file. Each BI-RADS level was mapped to four attributes: numeric code, descriptive category, malignancy risk percentage range, and a standardised clinical recommendation string. This ensured the GPT-4o Vision API's free-text output was normalised into a consistent, machine-readable structure before reaching the frontend display layer.
+
+\section{Medical Entity Extraction Schema}
+
+I designed the JSON extraction schema that instructs GPT-4o to parse pathology report text into 12 structured fields. The schema was tested against 15 sample de-identified pathology reports obtained from publicly available datasets. Key design decisions included:
+
+\begin{itemize}
+    \item Using \texttt{null} (not empty string) for missing fields, so the frontend could distinguish ``not reported'' from ``not applicable''.
+    \item Treating ER/PR/HER2 receptor status as a three-value enum: \texttt{positive}, \texttt{negative}, \texttt{borderline} -- rather than a boolean -- to match clinical reporting conventions.
+    \item Including a \texttt{confidence\_level} field (high/medium/low) so the UI could flag uncertain extractions to the user with a visual warning.
+\end{itemize}
+
+\section{Educational Resource Data Structure}
+
+Each of the 90 educational resource entries was authored as a structured JSON object with the following fields: \texttt{id}, \texttt{category}, \texttt{title}, \texttt{summary} (plain language, max 120 words), \texttt{detail} (clinical detail, max 300 words), \texttt{source\_name}, \texttt{source\_url}, and \texttt{verified\_by}. A three-step review process was applied: (1) initial draft against primary source, (2) self-review for accuracy and readability, (3) medical professional review for clinical correctness.
+
+\section{HIPAA Compliance Implementation}
+
+I produced a HIPAA Alignment Checklist with 18 checkpoints spanning: data minimisation, in-memory image processing (no server-side persistence of raw uploads), UUID-only session identifiers, 30-day auto-purge of all analysis records, TLS~1.3 enforcement for data in transit, and audit logging for access events. This checklist was reviewed and approved by the project supervisor.
+
+\chapter{Challenges Faced}
+
+\section{Inconsistent Statistics Across Sources}
+
+The most significant challenge was reconciling breast cancer statistics across WHO, NIH, American Cancer Society, and ICMR -- each reporting different figures for the same metrics due to different base years, geographic scopes, and methodologies. For example, WHO reports 2.3 million new cases annually (2020 data), while ACS figures reflect US-only incidence. I resolved this by documenting the source year and geographic scope for every statistic used, and ensuring the platform displays contextually appropriate figures based on the information type.
+
+\section{Translating Clinical Language for General Users}
+
+Writing 90 educational entries that were simultaneously medically accurate and understandable to users without medical backgrounds was a significant challenge. Terms like ``invasive ductal carcinoma'', ``Ki-67 proliferation index'', and ``sentinel lymph node biopsy'' required careful simplification without misrepresenting clinical meaning. I developed a two-pass writing process: first writing the clinical description, then rewriting it as a patient-facing explanation, and comparing both for accuracy.
+
+\section{BI-RADS Edge Cases and Sub-classifications}
+
+The ACR BI-RADS 5th Edition includes sub-classifications (BI-RADS 4A, 4B, 4C) with distinct risk ranges (2--10\%, 10--50\%, 50--95\% respectively). Designing a schema that could capture this granularity while remaining compatible with GPT-4o's extraction capabilities required iterative prompt engineering. We ultimately implemented sub-classification as an optional field, with the main BI-RADS score (0--6) always required.
+
+\section{Variability in Pathology Report Formats}
+
+Pathology reports from different hospitals and laboratories use highly non-standardised terminology and formatting. Testing the entity extraction schema against 15 sample reports revealed that receptor status was expressed in at least 6 different notations (e.g., ``ER+'', ``Estrogen Receptor: Positive'', ``ER: 3+'', ``ER 90\%''). I updated the extraction schema to include synonym normalization instructions in the GPT-4o prompt, significantly improving consistency.
+
+\section{Medical Professional Availability}
+
+Coordinating independent medical review within the academic project timeline was difficult. The radiologist reviewer had limited availability, which required rescheduling two review sessions. To mitigate this, I prepared detailed review packets in advance -- compiling all content to be reviewed, the source reference, and specific questions -- so review sessions could be completed efficiently in under 45 minutes each.
+
+\chapter{Learning Outcomes}
+
+\section{Technical Skills Acquired}
+
+\begin{itemize}
+    \item \textbf{Clinical NLP Design:} Gained practical experience designing prompt-based extraction schemas for GPT-4o that handle ambiguous, variable clinical text. This required understanding both NLP fundamentals and clinical reporting conventions simultaneously.
+    \item \textbf{Medical Data Curation:} Learned systematic methods for evaluating, cross-referencing, and documenting medical information from primary authoritative sources -- a skill directly applicable to health informatics careers.
+    \item \textbf{HIPAA Compliance:} Developed a thorough understanding of the HIPAA Security Rule and Privacy Rule requirements and how they apply to web-based healthcare applications, including technical safeguards, administrative safeguards, and physical safeguards.
+    \item \textbf{Schema Design:} Gained experience designing TypeScript/JSON schemas that serve as contracts between AI model outputs and frontend display logic.
+\end{itemize}
+
+\section{Domain Knowledge Gained}
+
+This project gave me deep practical exposure to:
+
+\begin{itemize}
+    \item The full BI-RADS lexicon and how radiologists use it in practice.
+    \item Breast cancer staging (TNM system), receptor subtypes (Luminal A/B, HER2+, Triple Negative), and their clinical significance.
+    \item How pathology reports are structured and what information is clinically actionable.
+    \item The global epidemiology of breast cancer -- incidence trends, survival rates by stage, and geographic disparities in access to screening.
+\end{itemize}
+
+\section{Professional Skills Developed}
+
+\begin{itemize}
+    \item \textbf{Cross-disciplinary Communication:} Learned to communicate effectively with both software engineers (explaining clinical requirements in technical terms) and medical professionals (explaining AI limitations in clinical terms).
+    \item \textbf{Evidence-based Content Creation:} Developed rigorous habits for source attribution, version control of reference documents, and documenting the basis for every clinical claim.
+    \item \textbf{Project Ownership:} Taking full ownership of the medical knowledge layer -- from initial research through final validation -- built confidence in leading a technically complex, high-stakes domain independently.
+\end{itemize}
+
+\section{Reflection}
+
+This project fundamentally changed how I view the intersection of AI and healthcare. The technical capability of models like GPT-4o is impressive, but I learned first-hand that the quality of a medical AI system is ultimately bounded by the quality of its underlying medical knowledge. The most important engineering work I did on this project was not writing code -- it was ensuring that every piece of information the platform communicates to a user about a potentially life-threatening condition is correct, sourced, and responsibly framed.
+
 \chapter{Conclusion}
 
-My contributions form the domain knowledge backbone of Pink Ribbon. By building a verified medical knowledge base, designing the BI-RADS classification schema, implementing the NLP entity extraction schema, and authoring 90 educational resource entries, I ensured the platform's AI outputs and educational content are clinically accurate and responsibly communicated. This project deepened my expertise in medical informatics, clinical data standards, and the importance of expert validation in healthcare AI.
+My contributions form the domain knowledge backbone of Pink Ribbon. By building a verified medical knowledge base, designing the BI-RADS classification schema, implementing the NLP entity extraction schema, and authoring 90 educational resource entries, I ensured the platform's AI outputs and educational content are clinically accurate and responsibly communicated. The challenges I encountered -- from reconciling inconsistent statistics to handling variability in clinical text -- strengthened my problem-solving skills and deepened my understanding of what responsible healthcare AI development requires. This project has set a foundation for my continued work at the intersection of artificial intelligence, medical informatics, and public health.
 
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item World Health Organization (2024). Breast Cancer Fact Sheet. WHO, Geneva.
-    \item National Institutes of Health (2023). Breast Cancer -- Patient Version. NCI, Bethesda.
-    \item American Cancer Society (2024). Breast Cancer Facts and Figures. ACS, Atlanta.
-    \item Cancer.gov (2024). Breast Cancer Treatment (PDQ). NCI, Bethesda.
-    \item American College of Radiology (2013). ACR BI-RADS Atlas, 5th Edition. ACR.
-    \item U.S. DHHS (2003). HIPAA Security Standards. \textit{Federal Register}, 68, pp. 8334--8528.
-    \item Leaman R, Islamaj R, Lu Z (2013). DNorm: disease name normalization. \textit{Bioinformatics}, 29(19), pp. 2422--2429.
+
+    \item World Health Organization (2023). \textit{Breast Cancer -- Key Facts}. WHO Fact Sheets. Available at: \url{https://www.who.int/news-room/fact-sheets/detail/breast-cancer} [Accessed: March 2026].
+
+    \item Siegel, R. L., Miller, K. D., Wagle, N. S., \& Jemal, A. (2023). Cancer statistics, 2023. \textit{CA: A Cancer Journal for Clinicians}, 73(1), 17--48. DOI: \url{https://doi.org/10.3322/caac.21763}
+
+    \item American Cancer Society (2022). \textit{Breast Cancer Facts \& Figures 2022--2024}. Atlanta: American Cancer Society. Available at: \url{https://www.cancer.org/research/cancer-facts-statistics/breast-cancer-facts-figures.html}
+
+    \item National Cancer Institute (2023). \textit{Breast Cancer Treatment (PDQ\textregistered{}) -- Health Professional Version}. NCI. Available at: \url{https://www.cancer.gov/types/breast/hp/breast-treatment-pdq} [Accessed: March 2026].
+
+    \item American College of Radiology (2013). \textit{ACR BI-RADS Atlas: Breast Imaging Reporting and Data System} (5th ed.). Reston, VA: American College of Radiology. Available at: \url{https://www.acr.org/Clinical-Resources/Reporting-and-Data-Systems/Bi-Rads}
+
+    \item U.S. Department of Health and Human Services (2003). HIPAA Security Standards: Final Rule. \textit{Federal Register}, 68(34), pp. 8334--8528. Available at: \url{https://www.hhs.gov/hipaa/for-professionals/security/index.html}
+
+    \item BreastCancer.org (2024). \textit{Understanding Your Pathology Report}. Available at: \url{https://www.breastcancer.org/pathology-report} [Accessed: March 2026].
+
+    \item National Cancer Institute (2023). \textit{SEER Cancer Statistics Review 1975--2020}. Bethesda, MD: National Cancer Institute. Available at: \url{https://seer.cancer.gov/csr/1975_2020/}
+
+    \item Indian Council of Medical Research (2022). \textit{National Cancer Registry Programme Report 2022}. Bangalore: ICMR-NCDIR. Available at: \url{https://ncdirindia.org}
+
+    \item Uzuner, \"O., South, B. R., Shen, S., \& DuVall, S. L. (2011). 2010 i2b2/VA challenge on concepts, assertions, and relations in clinical text. \textit{Journal of the American Medical Informatics Association}, 18(5), 552--556. DOI: \url{https://doi.org/10.1136/amiajnl-2011-000203}
+
+    \item OpenAI (2023). \textit{GPT-4 Technical Report}. arXiv preprint arXiv:2303.08774. Available at: \url{https://arxiv.org/abs/2303.08774}
+
 \end{enumerate}
 
 \newpage
