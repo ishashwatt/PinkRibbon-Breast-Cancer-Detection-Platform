@@ -14,7 +14,7 @@
 %     photo_saurabh.jpg          – Saurabh Vijay Singh photo
 % ============================================================
 
-\documentclass[12pt,a4paper]{report}
+\documentclass[12pt,a4paper,openany]{report}
 \usepackage[top=1in, bottom=1in, left=1.2in, right=1in]{geometry}
 \usepackage{setspace}
 \usepackage{times}
@@ -112,77 +112,84 @@ Bhopal, Madhya Pradesh\\[0.5cm]
 \newpage
 \setcounter{page}{2}
 \thispagestyle{fancy}
+
 \begin{center}
+\includegraphics[width=4cm]{vitbhopal_logo}\\[0.4cm]
 {\large \textbf{BONAFIDE CERTIFICATE}}
 \end{center}
 \addcontentsline{toc}{chapter}{Bonafide Certificate}
 
-\vspace{0.8cm}
+\vspace{0.6cm}
 
 Certified that this project report titled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection''} is the bonafide work of \textbf{23BAI11174 -- Shashwat Pratap Singh, 23BAI10993 -- Shashwat Shukla, 23BAI10690 -- Kaushtubham Shukla, 23BAI10703 -- Aryan Bansal, 23BHI10031 -- Siddharth Yadav, 23BCE11530 -- Saurabh Vijay Singh} who carried out the project work under my supervision.
 
 This project report (Phase II) is submitted for the Project Viva-Voce examination held on \underline{\hspace{5cm}}.
 
-\vspace{2cm}
+\vspace{1.5cm}
 
 \hfill \textbf{Supervisor}
 
 \hfill Dr. Sharad Chandra Tripathi
 
-\vspace{0.5cm}
+\vspace{0.4cm}
 \hfill Signature: \underline{\hspace{5cm}}
 
-\vspace{2cm}
+\vspace{1.5cm}
 
 \hfill \textbf{Reviewer 1}
 
 \hfill Dr. Vijendra Singh Bramhe
 
-\vspace{0.5cm}
+\vspace{0.4cm}
 \hfill Signature: \underline{\hspace{5cm}}
 
-\vspace{2cm}
+\vspace{1.5cm}
 
 \hfill \textbf{Reviewer 2}
 
 \hfill Mr. Debraj Gogoi
 
-\vspace{0.5cm}
+\vspace{0.4cm}
 \hfill Signature: \underline{\hspace{5cm}}
-
-\vspace{\fill}
-\begin{center}\thepage\end{center}
 
 % ============================================================
 % DECLARATION OF ORIGINALITY
 % ============================================================
 \newpage
 \thispagestyle{fancy}
+
 \begin{center}
+\includegraphics[width=4cm]{vitbhopal_logo}\\[0.4cm]
 {\large \textbf{DECLARATION OF ORIGINALITY}}
 \end{center}
 \addcontentsline{toc}{chapter}{Declaration of Originality}
 
-\vspace{0.8cm}
+\vspace{0.5cm}
 
 We, hereby declare that this report entitled \textbf{``Breast Cancer Detection: An AI-Powered Web Platform for Early Detection''} represents our original work carried out for the EPICS project as students of VIT Bhopal University and, to the best of our knowledge, it contains no material previously published or written by another person, nor any material presented for the award of any other degree or diploma of VIT Bhopal University or any other institution.
 
 Works of other authors cited in this report have been duly acknowledged under the section ``References''.
 
-\vspace{1.5cm}
+\vspace{1cm}
 
-\begin{tabular}{p{2.5cm} p{3cm} p{4.5cm} p{3.5cm}}
-\textbf{Date} & \textbf{Reg No} & \textbf{Name} & \textbf{Signature} \\[0.5cm]
- & 23BAI11174 & Shashwat Pratap Singh & \underline{\hspace{3cm}} \\[0.6cm]
- & 23BAI10993 & Shashwat Shukla & \underline{\hspace{3cm}} \\[0.6cm]
- & 23BAI10690 & Kaushtubham Shukla & \underline{\hspace{3cm}} \\[0.6cm]
- & 23BAI10703 & Aryan Bansal & \underline{\hspace{3cm}} \\[0.6cm]
- & 23BHI10031 & Siddharth Yadav & \underline{\hspace{3cm}} \\[0.6cm]
- & 23BCE11530 & Saurabh Vijay Singh & \underline{\hspace{3cm}} \\
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{2.2cm}|p{2.8cm}|p{4.5cm}|p{3.2cm}|}
+\hline
+\textbf{Date} & \textbf{Reg No} & \textbf{Name} & \textbf{Signature} \\
+\hline
+ & 23BAI11174 & Shashwat Pratap Singh & \\
+\hline
+ & 23BAI10993 & Shashwat Shukla & \\
+\hline
+ & 23BAI10690 & Kaushtubham Shukla & \\
+\hline
+ & 23BAI10703 & Aryan Bansal & \\
+\hline
+ & 23BCE11530 & Saurabh Vijay Singh & \\
+\hline
+ & 23BHI10031 & Siddharth Yadav & \\
+\hline
 \end{tabular}
-
-\vspace{\fill}
-\begin{center}\thepage\end{center}
 
 % ============================================================
 % ACKNOWLEDGEMENT
@@ -206,9 +213,6 @@ We are also thankful to \textbf{Dr. Vijendra Singh Bramhe} and \textbf{Mr. Debra
 
 Finally, we extend our heartfelt thanks to our families and friends for their continuous support, encouragement, and motivation during this project. Their belief in our vision to democratize cancer screening through technology has been the driving force behind our commitment to excellence.
 
-\vspace{\fill}
-\begin{center}\thepage\end{center}
-
 % ============================================================
 % ABSTRACT
 % ============================================================
@@ -230,9 +234,6 @@ In Phase II, the platform was significantly upgraded from a prototype to a fully
 The platform architecture integrates multiple state-of-the-art machine learning approaches: EfficientNet-B4 convolutional neural networks for lesion classification, U-Net architecture for automated segmentation, and OpenAI GPT-4o Vision API for comprehensive multi-modal analysis. All medical data, statistics, and educational resources are exclusively sourced from internationally recognised organisations including the WHO, NIH, American Cancer Society, Cancer.gov, and BreastCancer.org.
 
 The system provides BI-RADS classification on the 1--6 scale, precise risk stratification, Grad-CAM heatmap visualisation for explainability, detailed region-specific analysis, and professional PDF reports. Validation on the CBIS-DDSM benchmark dataset demonstrates 89\% accuracy for the ensemble model, with 88\% sensitivity and 90\% specificity, meeting radiologist-level performance benchmarks.
-
-\vspace{\fill}
-\begin{center}\thepage\end{center}
 
 % ============================================================
 % TABLE OF CONTENTS
@@ -450,7 +451,13 @@ Pink Ribbon follows a modern cloud-native three-tier architecture enabling scala
     \item \textbf{AI/ML Layer:} OpenAI GPT-4o Vision API, EfficientNet-B4, U-Net, and Tesseract.js integrated throughout.
 \end{itemize}
 
-\textit{[Fig. 1 -- System Architecture diagram to be inserted here]}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_architecture}
+\caption{System Architecture -- Three-Tier Design of Pink Ribbon}
+\label{fig:architecture}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload your system architecture diagram as "fig_architecture.png"
 
 \section{Frontend Architecture}
 
@@ -490,7 +497,13 @@ The AI/ML layer orchestrates multiple specialised models:
     \item \textbf{Heatmap Generation:} Grad-CAM implementation generating explainability overlays.
 \end{enumerate}
 
-\textit{[Fig. 3 -- U-Net Architecture diagram to be inserted here]}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_unet}
+\caption{U-Net Architecture for Lesion Segmentation}
+\label{fig:unet}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload your U-Net architecture diagram as "fig_unet.png"
 
 \section{Technology Stack Specification}
 
@@ -544,7 +557,13 @@ Version Control & Git / GitHub \\
 
 \textbf{Stage 9 -- Report Generation:} All findings are aggregated into a professional multi-page PDF report available for download.
 
-\textit{[Fig. 2 -- Image Analysis Pipeline flow diagram to be inserted here]}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_image_pipeline}
+\caption{Image Analysis Pipeline -- Step-by-Step Workflow}
+\label{fig:imagepipeline}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload your image pipeline flowchart as "fig_image_pipeline.png"
 
 \section{Report Analysis Pipeline}
 
@@ -558,7 +577,13 @@ Version Control & Git / GitHub \\
 
 \textbf{Stage 5 -- Report Generation:} A professional PDF summary is generated and made available for download.
 
-\textit{[Fig. 4 -- Report Analysis Pipeline flow diagram to be inserted here]}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_report_pipeline}
+\caption{Report Analysis Pipeline -- OCR and NLP Flow}
+\label{fig:reportpipeline}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload your report pipeline flowchart as "fig_report_pipeline.png"
 
 % ============================================================
 % CHAPTER 5 -- RESULTS AND DISCUSSION
@@ -590,7 +615,13 @@ Radiologist Consensus & 88\% & 87\% & 89\% & 0.938 \\
 
 The ensemble model achieves 89\% accuracy on the CBIS-DDSM validation set, matching radiologist consensus performance. The integration of GPT-4o Vision in Phase II represents the most significant improvement, achieving 91\% accuracy on structured medical prompts -- validating the upgrade from prototype simulation to real AI inference.
 
-\textit{[Fig. 10 -- ROC Curve to be inserted here]}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_roc_curve}
+\caption{ROC Curve -- Ensemble Model on CBIS-DDSM Validation Set}
+\label{fig:roc}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload your ROC curve plot as "fig_roc_curve.png"
 
 \section{System Performance}
 
@@ -690,6 +721,32 @@ Documentation & Minimal & Full SETUP.md + .env.example \\
 \textbf{HIPAA Compliance:} Audit logging and access controls aligned with HIPAA Security Rule principles.
 
 \textbf{Session Anonymisation:} Each session assigned a random UUID; no persistent cookies.
+
+\section{Platform Screenshots}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{fig_screenshot_landing}
+\caption{Pink Ribbon Landing Page -- Hero Section and Statistics}
+\label{fig:screenlanding}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload a screenshot of the landing page as "fig_screenshot_landing.png"
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{fig_screenshot_upload}
+\caption{Medical Image Upload Interface with Drag-and-Drop Zone}
+\label{fig:screenupload}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload a screenshot of the upload interface as "fig_screenshot_upload.png"
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{fig_screenshot_results}
+\caption{Analysis Results Page with BI-RADS Classification and Heatmap}
+\label{fig:screenresults}
+\end{figure}
+% NOTE FOR OVERLEAF: Upload a screenshot of the results page as "fig_screenshot_results.png"
 
 % ============================================================
 % CHAPTER 6 -- INDIVIDUAL CONTRIBUTIONS
