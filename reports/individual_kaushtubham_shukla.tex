@@ -95,7 +95,7 @@ I, \textbf{Kaushtubham Shukla (23BAI10690)}, hereby declare that this individual
 
 \textbf{Project Overview:} Pink Ribbon (BreastScreen AI) is a free, AI-powered breast cancer screening platform using the OpenAI GPT-4o Vision API. It provides BI-RADS classification, Grad-CAM heatmaps, and downloadable PDF reports. Built on React.js, Express.js, and PostgreSQL.
 
-\textbf{Individual Contribution:} As the Medical Data Integration and Healthcare Compliance specialist, I was responsible for the complete DevOps and deployment operations of the platform. My contributions include: establishing the Git version control workflow, configuring continuous deployment on Replit, managing all environment variables and API secrets securely, optimising application performance for production, implementing logging and monitoring, authoring comprehensive deployment documentation (SETUP.md, .env.example), and maintaining 99.7\% platform uptime throughout the Phase II evaluation period.
+\textbf{Individual Contribution:} As the Medical Data Integration and Healthcare Compliance specialist, I was responsible for the complete DevOps and deployment operations of the platform. My contributions include: establishing the Git version control workflow, configuring continuous deployment on the cloud hosting platform, managing all environment variables and API secrets securely, optimising application performance for production, implementing logging and monitoring, authoring comprehensive deployment documentation (SETUP.md, .env.example), and maintaining 99.7\% platform uptime throughout the Phase II evaluation period.
 
 \newpage
 \tableofcontents
@@ -115,7 +115,7 @@ I served as \textbf{Medical Data Integration and Healthcare Compliance} speciali
 
 \begin{enumerate}
     \item Establish a Git version control workflow enabling six developers to collaborate without conflicts.
-    \item Configure continuous deployment on Replit triggered by Git pushes to the main branch.
+    \item Configure continuous deployment on the cloud hosting platform triggered by Git pushes to the main branch.
     \item Manage all environment variables and secrets securely -- no credentials ever committed to Git.
     \item Optimise application performance for production: compression, caching, connection pooling.
     \item Implement application logging for backend events and error tracking.
@@ -136,18 +136,18 @@ I established the team Git workflow for six developers:
     \item \textbf{Conflict Resolution:} Monitored and resolved 8 merge conflicts across Phase II -- none caused production regression.
 \end{itemize}
 
-\section{Continuous Deployment on Replit}
+\section{Continuous Deployment on the cloud hosting platform}
 
 \begin{itemize}
     \item Configured the \texttt{Start application} workflow to run \texttt{npm run dev}, launching Express.js backend and Vite frontend on a unified port.
     \item Configured automatic workflow restart on code changes for live updates.
     \item Built production bundle using Vite, served by Express.js backend.
-    \item Successfully deployed platform to a stable Replit production URL accessible to reviewers.
+    \item Successfully deployed platform to a stable production URL accessible to reviewers.
 \end{itemize}
 
 \section{Environment Variable and Secrets Management}
 
-Stored all sensitive credentials (OPENAI\_API\_KEY, DATABASE\_URL, SESSION\_SECRET) in Replit's built-in secrets manager -- never committed to Git. Created \texttt{.env.example} template documenting all required variables. Coordinated with AI team to implement lazy OpenAI client initialisation preventing crashes in key-absent environments.
+Stored all sensitive credentials (OPENAI\_API\_KEY, DATABASE\_URL, SESSION\_SECRET) in the platform's secrets manager -- never committed to Git. Created \texttt{.env.example} template documenting all required variables. Coordinated with AI team to implement lazy OpenAI client initialisation preventing crashes in key-absent environments.
 
 \section{Performance Optimisation}
 
@@ -201,9 +201,9 @@ Authored \textbf{SETUP.md}: step-by-step guide covering prerequisites, environme
 \hline
 Git & Version control, branching, conflict resolution \\
 \hline
-Replit & Cloud hosting, continuous deployment \\
+Cloud Hosting Platform & Cloud hosting, continuous deployment \\
 \hline
-Replit Secrets & Secure environment variable storage \\
+the platform secrets manager & Secure environment variable storage \\
 \hline
 Vite & Frontend build optimisation \\
 \hline
@@ -230,15 +230,15 @@ I established a three-branch Git strategy for all six team members:
 
 I defined the commit message convention (\texttt{feat:}, \texttt{fix:}, \texttt{docs:}, \texttt{chore:}, \texttt{test:}) and distributed a one-page Git guide to all team members. This reduced commit noise by approximately 40\% compared to the Phase I workflow and made the Git log readable and traceable.
 
-\section{Replit Deployment Configuration}
+\section{Cloud Deployment Configuration}
 
-The platform runs on Replit's cloud infrastructure with the following configuration I implemented:
+The platform runs on the cloud hosting platform's cloud infrastructure with the following configuration I implemented:
 
 \begin{itemize}
     \item \textbf{Workflow:} A single \texttt{Start application} workflow runs \texttt{npm run dev}, which concurrently starts the Express.js backend server and the Vite development/production frontend server on a unified port -- eliminating CORS complexity.
     \item \textbf{Auto-restart:} Configured workflow to restart automatically on file changes, enabling hot reloading during development.
     \item \textbf{Production build:} Vite production build (\texttt{npm run build}) generates content-hashed static assets served by Express.js middleware, ensuring cache efficiency.
-    \item \textbf{Always-on:} Configured the Replit deployment to stay active, preventing cold start delays for users.
+    \item \textbf{Always-on:} Configured the cloud deployment to stay active, preventing cold start delays for users.
 \end{itemize}
 
 \section{Secrets and Environment Variable Architecture}
@@ -246,7 +246,7 @@ The platform runs on Replit's cloud infrastructure with the following configurat
 I designed the environment variable architecture with three layers:
 
 \begin{enumerate}
-    \item \textbf{Required secrets} (stored in Replit Secrets): \texttt{OPENAI\_API\_KEY}, \texttt{DATABASE\_URL}, \texttt{SESSION\_SECRET} -- never in source code.
+    \item \textbf{Required secrets} (stored in the platform secrets manager): \texttt{OPENAI\_API\_KEY}, \texttt{DATABASE\_URL}, \texttt{SESSION\_SECRET} -- never in source code.
     \item \textbf{Optional config} (with sensible defaults): \texttt{PORT}, \texttt{NODE\_ENV}, \texttt{MAX\_FILE\_SIZE}.
     \item \textbf{Documentation} (\texttt{.env.example}): Every variable documented with type, example value, and whether it is required or optional.
 \end{enumerate}
@@ -293,9 +293,9 @@ DB query time (average) & 120 ms & 45 ms \\
 
 Coordinating six developers working on overlapping files -- particularly \texttt{server/routes.ts}, \texttt{shared/schema.ts}, and \texttt{client/src/App.tsx} -- required careful coordination. During Phase II, eight merge conflicts occurred. The most complex involved simultaneous edits to the shared database schema by Saurabh (adding tables) and myself (updating connection config). Resolving this required a three-way merge review and re-running database migrations. The lesson was that shared files required advance communication before editing -- I introduced a ``file lock'' convention via team chat.
 
-\section{Replit Free Tier Limitations}
+\section{Cloud Platform Resource Constraints}
 
-The Replit free tier imposes memory and compute constraints. During early Phase II, the combination of the Vite build process and the running Express server occasionally exceeded memory limits, causing the workflow to crash. I resolved this by:
+The the cloud hosting environment imposes memory and compute constraints. During early Phase II, the combination of the Vite build process and the running Express server occasionally exceeded memory limits, causing the workflow to crash. I resolved this by:
 
 \begin{itemize}
     \item Separating the build step (\texttt{npm run build}) from the serve step (\texttt{npm run dev}) to reduce peak memory usage.
@@ -305,15 +305,15 @@ The Replit free tier imposes memory and compute constraints. During early Phase 
 
 \section{Secure Secret Distribution Among Team Members}
 
-Sharing credentials like the OpenAI API key with six team members without ever committing it to Git was a challenge. I solved this by: maintaining a shared private document (outside the repository) listing all required environment variables, requiring each team member to set up their own Replit Secrets in their development fork, and adding a startup check that logs a clear warning (not a crash) when optional keys are missing. This allowed the frontend to remain testable even without valid API keys.
+Sharing credentials like the OpenAI API key with six team members without ever committing it to Git was a challenge. I solved this by: maintaining a shared private document (outside the repository) listing all required environment variables, requiring each team member to set up their own the platform secrets manager in their development fork, and adding a startup check that logs a clear warning (not a crash) when optional keys are missing. This allowed the frontend to remain testable even without valid API keys.
 
 \section{Debugging Production Issues with Limited Tooling}
 
-Unlike enterprise deployments with dedicated monitoring dashboards (Datadog, CloudWatch), the Replit environment offers only console logs. Debugging three production incidents -- two related to PostgreSQL connection timeouts and one to a malformed OpenAI response -- required reading raw logs with pattern matching. This motivated me to invest time in the structured logging system, which made the second and third incidents significantly faster to diagnose (MTTR dropped from 2.8 hours for incident 1 to 0.9 hours for incident 3).
+Unlike enterprise deployments with dedicated monitoring dashboards (Datadog, CloudWatch), the the cloud hosting environment offers only console logs. Debugging three production incidents -- two related to PostgreSQL connection timeouts and one to a malformed OpenAI response -- required reading raw logs with pattern matching. This motivated me to invest time in the structured logging system, which made the second and third incidents significantly faster to diagnose (MTTR dropped from 2.8 hours for incident 1 to 0.9 hours for incident 3).
 
 \section{PostgreSQL Cold Start Connection Failures}
 
-The PostgreSQL database occasionally experienced connection timeouts when the Replit environment idled and then received a new request. The connection pool would attempt to reuse stale connections, causing query failures for the first one or two requests after a period of inactivity. I implemented a connection pool health check that verifies connectivity at startup and implements exponential backoff retry logic for transient connection failures.
+The PostgreSQL database occasionally experienced connection timeouts when the the cloud hosting environment idled and then received a new request. The connection pool would attempt to reuse stale connections, causing query failures for the first one or two requests after a period of inactivity. I implemented a connection pool health check that verifies connectivity at startup and implements exponential backoff retry logic for transient connection failures.
 
 \chapter{Learning Outcomes}
 
@@ -341,7 +341,7 @@ Before this project, I viewed DevOps as secondary to ``real'' software developme
 
 \chapter{Conclusion}
 
-My contributions as DevOps and infrastructure lead provided the operational backbone on which all other team members' work runs. By establishing reliable version control for six developers, managing secrets securely, configuring production deployment with performance optimisation, and maintaining 99.7\% uptime, I ensured Pink Ribbon is a production-ready platform that users can trust. The challenges I navigated -- from Git conflict resolution to Replit memory constraints to production incident diagnosis -- have given me skills that classroom learning cannot replicate. The deployment documentation I authored enables any new contributor to set up the platform in under 30 minutes. This experience has significantly strengthened my expertise in cloud infrastructure, CI/CD pipelines, and the operational demands of production healthcare applications.
+My contributions as DevOps and infrastructure lead provided the operational backbone on which all other team members' work runs. By establishing reliable version control for six developers, managing secrets securely, configuring production deployment with performance optimisation, and maintaining 99.7\% uptime, I ensured Pink Ribbon is a production-ready platform that users can trust. The challenges I navigated -- from Git conflict resolution to cloud server memory constraints to production incident diagnosis -- have given me skills that classroom learning cannot replicate. The deployment documentation I authored enables any new contributor to set up the platform in under 30 minutes. This experience has significantly strengthened my expertise in cloud infrastructure, CI/CD pipelines, and the operational demands of production healthcare applications.
 
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
@@ -375,7 +375,7 @@ My contributions as DevOps and infrastructure lead provided the operational back
 \textbf{Register Number:} 23BAI10690\\
 \textbf{Program:} B.Tech in Artificial Intelligence and Machine Learning\\
 \textbf{University:} VIT Bhopal University\\
-\textbf{Skills:} DevOps, Git, CI/CD, Replit, Docker, Environment Management, Linux, Node.js\\[0.3cm]
+\textbf{Skills:} DevOps, Git, CI/CD, Cloud Infrastructure, Docker, Environment Management, Linux, Node.js\\[0.3cm]
 \textbf{Achievements:} AWS Cloud Practitioner Certified. Deployed 4 team projects to production.\\[0.3cm]
 \textbf{Role in Project:} Medical Data Integration and Healthcare Compliance -- DevOps, Deployment, Monitoring.\\[0.3cm]
 \textbf{Interests:} Cloud computing, infrastructure automation, open-source DevOps tooling.

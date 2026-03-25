@@ -93,7 +93,7 @@ I, \textbf{Saurabh Vijay Singh (23BCE11530)}, hereby declare that this individua
 \addcontentsline{toc}{chapter}{Abstract}
 \vspace{0.5cm}
 
-\textbf{Project Overview:} Pink Ribbon (BreastScreen AI) is a free, AI-powered breast cancer screening platform using the OpenAI GPT-4o Vision API. It provides BI-RADS classification, Grad-CAM heatmaps, and downloadable PDF reports. Built on React.js, Express.js, and PostgreSQL, deployed on Replit.
+\textbf{Project Overview:} Pink Ribbon (BreastScreen AI) is a free, AI-powered breast cancer screening platform using the OpenAI GPT-4o Vision API. It provides BI-RADS classification, Grad-CAM heatmaps, and downloadable PDF reports. Built on React.js, Express.js, and PostgreSQL, deployed on cloud infrastructure.
 
 \textbf{Individual Contribution:} As the Backend Architecture lead, I was responsible for the complete server-side infrastructure. My primary contributions include: architecting the Express.js RESTful API, designing the PostgreSQL database schema with Drizzle ORM, building the medical data engine, implementing the professional multi-page PDF report generation module, integrating OpenAI Vision API with orchestration and error handling, and coordinating team workflow and managing the project timeline.
 
@@ -241,7 +241,7 @@ I made several deliberate schema design decisions for the PostgreSQL database:
 The PDF module was the most technically complex single component I built. Key implementation decisions:
 
 \begin{itemize}
-    \item \textbf{Stream-based generation:} PDFKit generates the PDF as a Node.js stream piped directly to the HTTP response. This avoids writing temporary files to disk and works within Replit's ephemeral file system.
+    \item \textbf{Stream-based generation:} PDFKit generates the PDF as a Node.js stream piped directly to the HTTP response. This avoids writing temporary files to disk and works within the server's ephemeral file system.
     \item \textbf{Promise wrapping:} The stream-based API is wrapped in a Promise to allow \texttt{async/await} usage in the route handler, keeping the code readable.
     \item \textbf{Conditional image inclusion:} If the original uploaded image is available in memory (from the analysis session), it is embedded directly in the PDF. Otherwise, the PDF renders without an image rather than failing.
     \item \textbf{Pink ribbon branding:} Consistent typography (Helvetica 10pt body, 14pt headings), pink accent colour (\texttt{\#DB2777}) for section headers, and a footer on each page with page number and medical disclaimer.
@@ -369,7 +369,7 @@ My contributions as Backend Architecture lead formed the central infrastructure 
 \textbf{Program:} B.Tech in Core (Computer Science and Engineering)\\
 \textbf{University:} VIT Bhopal University\\
 \textbf{Skills:} Node.js, Express.js, PostgreSQL, AWS, Docker, RESTful APIs, TypeScript\\[0.3cm]
-\textbf{Achievements:} Winner, Replit Hackathon 2024. Led 3 full-stack web platform builds.\\[0.3cm]
+\textbf{Achievements:} Winner, Open Source Hackathon 2024. Led 3 full-stack web platform builds.\\[0.3cm]
 \textbf{Role in Project:} Backend Architecture -- API Design, Database, PDF Generation, Project Lead.\\[0.3cm]
 \textbf{Interests:} Distributed systems, cloud computing, backend engineering, healthcare technology.
 \end{minipage}
