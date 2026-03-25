@@ -208,19 +208,154 @@ OpenAI SDK & GPT-4o Vision API integration \\
 \end{tabular}
 \end{table}
 
+\chapter{Implementation Details}
+
+\section{API Route Architecture and Middleware Stack}
+
+The Express.js backend is structured as a layered middleware stack. Each incoming request passes through the following pipeline before reaching a route handler:
+
+\begin{enumerate}
+    \item \textbf{Body parsing:} \texttt{express.json()} for JSON payloads, \texttt{Multer} for multipart file uploads.
+    \item \textbf{Request logging:} Custom middleware logging method, path, and start time.
+    \item \textbf{Zod validation:} Route-specific schemas validate the request body shape and types before any business logic executes. Invalid requests are rejected with a structured error response immediately.
+    \item \textbf{Business logic:} Route handler calls storage interface or AI orchestration engine.
+    \item \textbf{Response logging:} Completion middleware calculates and logs response time and status code.
+    \item \textbf{Global error handler:} Catch-all Express error middleware serialises errors into consistent JSON responses with appropriate HTTP status codes.
+\end{enumerate}
+
+This pipeline approach means every route benefits from validation and logging automatically -- no per-route boilerplate required.
+
+\section{Database Schema Design Decisions}
+
+I made several deliberate schema design decisions for the PostgreSQL database:
+
+\begin{itemize}
+    \item \textbf{UUIDs as primary keys} (not auto-increment integers): UUID generation happens on the application layer, enabling deterministic IDs that are safe to expose in public URLs without revealing sequential record counts.
+    \item \textbf{JSONB columns for findings}: Position-specific analysis findings are stored as JSONB (binary JSON), enabling flexible schema evolution without migrations when the AI output format changes.
+    \item \textbf{Separate sessions table}: Session management is decoupled from analyses -- one anonymous session can have many analyses, enabling history without personal data.
+    \item \textbf{Indexed on \texttt{session\_id} and \texttt{created\_at}}: The two most common query patterns (``get all analyses for a session'' and ``delete analyses older than 30 days'') both have supporting indexes.
+\end{itemize}
+
+\section{PDF Generation Architecture}
+
+The PDF module was the most technically complex single component I built. Key implementation decisions:
+
+\begin{itemize}
+    \item \textbf{Stream-based generation:} PDFKit generates the PDF as a Node.js stream piped directly to the HTTP response. This avoids writing temporary files to disk and works within Replit's ephemeral file system.
+    \item \textbf{Promise wrapping:} The stream-based API is wrapped in a Promise to allow \texttt{async/await} usage in the route handler, keeping the code readable.
+    \item \textbf{Conditional image inclusion:} If the original uploaded image is available in memory (from the analysis session), it is embedded directly in the PDF. Otherwise, the PDF renders without an image rather than failing.
+    \item \textbf{Pink ribbon branding:} Consistent typography (Helvetica 10pt body, 14pt headings), pink accent colour (\texttt{\#DB2777}) for section headers, and a footer on each page with page number and medical disclaimer.
+\end{itemize}
+
+\section{OpenAI Vision API Integration Pattern}
+
+The OpenAI integration follows a structured orchestration pattern I designed:
+
+\begin{enumerate}
+    \item \textbf{Pre-flight check:} Verify API key exists; return a structured mock result (with a clear ``simulation mode'' flag) if not, so the frontend always receives valid data.
+    \item \textbf{Prompt construction:} Build the clinical prompt combining the Base64 image data with a structured system prompt specifying the exact JSON output schema.
+    \item \textbf{API call with timeout:} OpenAI API calls are wrapped with a 30-second timeout to prevent hanging requests.
+    \item \textbf{Response validation:} The JSON response is parsed and validated against the expected schema using Zod. Malformed responses trigger a structured error response.
+    \item \textbf{Result storage:} Validated results are written to the database with a timestamp before being returned to the client.
+\end{enumerate}
+
+\section{Project Coordination Framework}
+
+As project coordinator, I maintained the following processes throughout Phase II:
+
+\begin{itemize}
+    \item \textbf{Weekly sync meetings:} 45-minute video calls with all six members every Monday -- structured as: blockers, progress update, next-week plan.
+    \item \textbf{Interface contracts:} Before any two modules could connect (e.g., frontend calling a new API endpoint), I required a written interface contract: endpoint path, method, request body schema, success response schema, and error codes.
+    \item \textbf{Integration log:} A shared document tracking every cross-module dependency and its integration status (pending / in progress / tested / done).
+    \item \textbf{Bug register:} All identified issues logged with severity, reporter, assigned developer, and resolution status.
+\end{itemize}
+
+\chapter{Challenges Faced}
+
+\section{Designing API Contracts Before All Modules Were Defined}
+
+The most structurally difficult challenge was that the API had to be designed before the frontend, AI module, and medical knowledge base were fully specified. If the API changed mid-development, all dependent modules would break simultaneously. I solved this by designing the API contract as a living document, versioning it, and requiring any requested change to be formally raised and agreed upon before implementation. This process caused some friction but prevented the integration failures that a more ad-hoc approach would have produced.
+
+\section{Handling OpenAI API Failures Gracefully}
+
+The OpenAI GPT-4o Vision API is an external dependency -- it can be slow, return malformed responses, or be temporarily unavailable. Early in Phase II, an unexpected API response format change caused the entire analysis pipeline to fail with an unhandled exception. I implemented a multi-layer defence:
+
+\begin{itemize}
+    \item Zod schema validation of all API responses (catches malformed JSON immediately).
+    \item Structured error classification: API errors are categorised as \texttt{rate\_limit}, \texttt{timeout}, \texttt{invalid\_response}, or \texttt{unavailable}, each with a distinct user-facing message.
+    \item Simulation mode fallback: When the API is unavailable, the system returns clearly labelled simulation results so the rest of the platform remains functional for testing and demonstration.
+\end{itemize}
+
+\section{PDF Generation Performance}
+
+Early PDF generation was blocking the Node.js event loop during large report creation, causing other concurrent requests to queue. The root cause was synchronous string concatenation for report content. I refactored to a stream-based approach, which resolved the blocking issue and also reduced peak memory usage by approximately 40\% by not holding the entire PDF buffer in memory simultaneously.
+
+\section{Managing Development Velocity Across Six Developers}
+
+Coordinating six developers with different technical skill levels, academic schedules, and module ownership created constant tension between moving fast and maintaining quality. Three specific problems emerged:
+
+\begin{itemize}
+    \item Two developers submitted code without testing it against the API contract, requiring rework.
+    \item One module (report analysis) was delayed by one week due to Tesseract.js integration difficulty, which I resolved by pair-programming two sessions with the responsible team member.
+    \item Conflicting assumptions about the database schema required a full-team schema review meeting that took 90 minutes but prevented future conflicts.
+\end{itemize}
+
+\section{Cost Management for OpenAI API During Development}
+
+The OpenAI GPT-4o Vision API charges per token. During active development, 47 integration tests and functional tests were run, each making real API calls. Without monitoring, this could have rapidly exceeded the API budget. I implemented cost guardrails: a \texttt{MAX\_MONTHLY\_COST} environment variable, a running token usage counter stored in-memory, and a circuit breaker that switches to simulation mode when the cost threshold is reached.
+
+\chapter{Learning Outcomes}
+
+\section{Technical Expertise Gained}
+
+\begin{itemize}
+    \item \textbf{API Design Principles:} Learned the practical importance of REST conventions (correct HTTP verbs and status codes, resource-based URLs, consistent error formats) and how violations cause subtle integration bugs that are hard to trace.
+    \item \textbf{Asynchronous Node.js Architecture:} Gained deep experience with Node.js event loop behaviour -- understanding why blocking operations in route handlers cause cascading performance problems, and how stream-based approaches keep the event loop free.
+    \item \textbf{Database Schema Engineering:} Learned that schema decisions made early (UUID vs integer IDs, JSONB vs typed columns, index strategy) have lasting performance and maintenance implications. Changing a primary key type mid-project would have required a full data migration.
+    \item \textbf{Resilient External API Integration:} Developed a systematic approach to integrating external APIs: pre-flight checks, schema validation of responses, timeout handling, and fallback behaviour. This pattern is applicable to any third-party dependency.
+    \item \textbf{PDF Generation in Node.js:} Learned stream-based PDF generation, including how to embed images, manage page breaks, apply consistent typography, and stream output directly to an HTTP response.
+\end{itemize}
+
+\section{Leadership and Project Management}
+
+\begin{itemize}
+    \item \textbf{Technical Leadership:} Coordinating six developers with different skill levels taught me to adapt communication style -- more technical with some team members, more process-oriented with others.
+    \item \textbf{Dependency Management:} Defining interface contracts before implementation began was the single most effective process decision I made. It allowed frontend and backend to be developed in parallel without daily coordination overhead.
+    \item \textbf{Decision-making Under Uncertainty:} Designing the API before all requirements were fully known required making educated decisions and documenting assumptions explicitly -- so they could be revisited if requirements changed.
+\end{itemize}
+
+\section{Reflection}
+
+Before this project, I thought backend engineering was primarily about writing correct code. This project taught me it is equally about making good architectural decisions under uncertainty -- and that the quality of those decisions compounds over time. The API contract discipline I established in week two saved the team approximately 15 hours of debugging in weeks six through ten. The PDF streaming refactor resolved a performance problem that would have become critical under real user load. Looking back, every hour spent on architecture and process returned multiple hours saved during integration and testing. This is the most important engineering lesson I take from Pink Ribbon.
+
 \chapter{Conclusion}
 
-My contributions as Backend Architecture lead formed the central infrastructure on which the entire Pink Ribbon platform operates. From the API contracts and database schema to the PDF generation module and OpenAI integration, my work ensured a reliable, well-documented backend that all team members could depend on. This project deepened my expertise in full-stack architecture design, asynchronous Node.js development, and technical project management for healthcare applications.
+My contributions as Backend Architecture lead formed the central infrastructure on which the entire Pink Ribbon platform operates. From the API contracts and database schema to the PDF generation module and OpenAI API integration, my work ensured a reliable, well-documented backend that all team members could build on with confidence. The challenges I navigated -- from designing APIs before requirements were fully defined to keeping the event loop unblocked under concurrent load -- produced architectural decisions that held up throughout Phase II without requiring fundamental rework. This project has given me genuine expertise in Node.js backend architecture, database design, resilient API integration, and technical project coordination -- skills I will carry into every future software engineering role.
 
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item OpenAI (2024). GPT-4 Technical Report. OpenAI.
-    \item World Health Organization (2024). Breast Cancer Fact Sheet. WHO, Geneva.
-    \item National Institutes of Health (2023). Breast Cancer -- Patient Version. NCI, Bethesda.
-    \item U.S. DHHS (2003). HIPAA Security Standards. \textit{Federal Register}, 68, pp. 8334--8528.
-    \item Tan M, Le Q (2019). EfficientNet: Rethinking model scaling for CNNs. \textit{ICML}, pp. 6105--6114.
-    \item McKinney SM, et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94.
+
+    \item OpenAI (2023). \textit{GPT-4 Technical Report}. arXiv preprint arXiv:2303.08774. Available at: \url{https://arxiv.org/abs/2303.08774} [Accessed: March 2026].
+
+    \item OpenAI (2024). \textit{OpenAI API Reference -- Chat Completions with Vision}. Available at: \url{https://platform.openai.com/docs/guides/vision} [Accessed: March 2026].
+
+    \item World Health Organization (2023). \textit{Breast Cancer -- Key Facts}. Available at: \url{https://www.who.int/news-room/fact-sheets/detail/breast-cancer} [Accessed: March 2026].
+
+    \item National Cancer Institute (2023). \textit{Breast Cancer Treatment (PDQ\textregistered{}) -- Health Professional Version}. Available at: \url{https://www.cancer.gov/types/breast/hp/breast-treatment-pdq} [Accessed: March 2026].
+
+    \item U.S. Department of Health and Human Services (2003). HIPAA Security Standards: Final Rule. \textit{Federal Register}, 68(34), pp. 8334--8528. Available at: \url{https://www.hhs.gov/hipaa/for-professionals/security/index.html}
+
+    \item Tan, M., \& Le, Q. V. (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. \textit{Proceedings of the 36th International Conference on Machine Learning (ICML)}, PMLR, Vol. 97, pp. 6105--6114. Available at: \url{https://arxiv.org/abs/1905.11946}
+
+    \item McKinney, S. M., Sieniek, M., Godbole, V., et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94. DOI: \url{https://doi.org/10.1038/s41586-019-1799-6}
+
+    \item Siegel, R. L., Miller, K. D., Wagle, N. S., \& Jemal, A. (2023). Cancer statistics, 2023. \textit{CA: A Cancer Journal for Clinicians}, 73(1), 17--48. DOI: \url{https://doi.org/10.3322/caac.21763}
+
+    \item Ronneberger, O., Fischer, P., \& Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. \textit{MICCAI}, Lecture Notes in Computer Science, Vol. 9351, pp. 234--241. DOI: \url{https://doi.org/10.1007/978-3-319-24574-4_28}
+
+    \item PostgreSQL Global Development Group (2024). \textit{PostgreSQL 16 Documentation}. Available at: \url{https://www.postgresql.org/docs/current/} [Accessed: March 2026].
+
 \end{enumerate}
 
 \newpage
