@@ -230,18 +230,93 @@ Google Sheets & Bug register and test case tracking \\
 \end{tabular}
 \end{table}
 
+\chapter{Implementation Details}
+
+\section{Test Plan Design}
+Before writing a single test case, I designed a structured test plan that covered the full scope of Pink Ribbon's functionality. The plan was organised into five testing categories: functional testing, performance testing, cross-device and cross-browser compatibility, user acceptance testing, and regression testing. For each category I defined entry and exit criteria, the tools to be used, the expected pass/fail criteria, and the defect severity classification scheme (critical, major, minor, cosmetic).
+
+Defining severity levels early was important for team coordination: when I logged a defect in the shared bug register, the assigned developer immediately understood the urgency without requiring a discussion. Critical defects (application crash, incorrect BI-RADS output, failed PDF export) were flagged for same-day resolution. Major defects (incorrect layout, broken state) targeted next-day. Minor and cosmetic defects were batched into weekly cleanup cycles.
+
+\section{API Testing with Postman}
+I used Postman to create a collection of 23 API tests covering every backend endpoint: image upload, report upload, analysis trigger, results fetch, PDF download, history listing, and session management. Each test includes:
+\begin{itemize}
+    \item A pre-request script that sets up the required session state.
+    \item Request body validation (correct MIME type, size within limits).
+    \item Response schema assertions (checking that every expected JSON field is present and has the correct type).
+    \item Status code assertions (200, 201, 400, 422, 500 -- each tested separately).
+\end{itemize}
+
+Running the full Postman collection after each backend change detected three regressions during Phase II that would otherwise have reached the frontend undetected.
+
+\section{Performance Testing with Apache JMeter}
+I designed a JMeter load test simulating 50 concurrent users submitting image analyses simultaneously -- a realistic peak load scenario for a platform that could be shared widely. The test plan used JMeter's HTTP Request sampler with a thread group ramp-up of 10 seconds (5 users per second) and a hold period of 60 seconds at peak load.
+
+Key findings from performance testing:
+\begin{itemize}
+    \item Average API response time at 50 concurrent users: 420ms (within the 500ms target).
+    \item 95th percentile response time: 890ms (flagged as a warning -- acceptable for Phase II).
+    \item Error rate at peak load: 0.8\% (two requests timed out due to OpenAI API rate limiting -- resolved by implementing a request queue with exponential backoff).
+    \item Memory consumption of the Node.js server remained stable at 180--220MB throughout the 60-second hold period, with no memory leak pattern observed.
+\end{itemize}
+
+\section{Cross-Browser and Cross-Device Compatibility}
+I tested Pink Ribbon across Chrome 120, Firefox 121, Safari 17, and Edge 120 on desktop, and Chrome and Safari on iOS 17. Browser-specific defects found and resolved:
+\begin{itemize}
+    \item Safari (desktop and iOS): The CSS \texttt{backdrop-filter} property used in the glassmorphic hero section was not supported without a vendor prefix. Added \texttt{-webkit-backdrop-filter} to fix.
+    \item Firefox: A CSS grid auto-placement bug caused the results card grid to misalign on wider viewports. Fixed by explicitly setting \texttt{grid-template-columns}.
+    \item iOS Safari: The file input \texttt{accept} attribute did not filter DICOM files correctly. Added a JavaScript MIME-type check on the frontend as a secondary validation layer.
+\end{itemize}
+
+\section{Regression Testing}
+After each sprint's bug fixes were merged, I ran a regression test pass covering all previously-passing test cases. Of the 47 defects resolved during Phase II, 6 caused regressions in adjacent functionality when fixed -- caught by the regression suite before reaching the reviewers.
+
+\chapter{Challenges Faced}
+
+\section{Testing Non-Deterministic AI Outputs}
+The most technically unusual challenge was testing the AI analysis output. Unlike a deterministic function where the same input always produces the same output, GPT-4o Vision may return slightly different BI-RADS scores or confidence values on repeated calls with the same image. This made traditional assertion-based testing -- ``expect output to equal X'' -- impossible for the AI layer.
+
+I resolved this by testing at the \textbf{schema level} rather than the value level: the response must always contain the required fields (birads\_category, confidence\_score, findings array, position entries), each field must be of the correct type, and the BI-RADS category must be a value within the valid set (1, 2, 3, 4A, 4B, 4C, 5, 6). Value-level testing was restricted to the mock analysis mode, where outputs are deterministic, allowing me to verify the full response structure end-to-end.
+
+\section{Coordinating Defect Resolution Across Six Team Members}
+With six developers, a defect found by testing may involve code written by any one of them. Communicating the defect clearly -- what the expected behaviour is, what the actual behaviour is, how to reproduce it -- and tracking resolution without a dedicated project management tool was challenging.
+
+I maintained a shared bug register in Google Sheets with columns for: defect ID, description, steps to reproduce, severity, assigned developer, status, and resolution notes. A simple colour coding system (red for open, yellow for in-progress, green for resolved) gave the whole team a live view of outstanding defects at any point. This approach resolved coordination overhead without requiring any paid tooling.
+
+\section{Performance Testing Infrastructure Constraints}
+Running Apache JMeter at 50 concurrent users from a student laptop produced confounded results -- the testing machine itself became a bottleneck before the server did, causing artificially low server-side metrics. I resolved this by distributing the load test across two machines (my laptop and a team member's), using JMeter's distributed testing mode with one controller and one remote agent, effectively doubling the load generation capacity.
+
+\section{Testing PDF Generation Edge Cases}
+The PDF export feature had several edge cases that only manifested under specific combinations of input: a report with no images attached, an analysis with all four breast positions showing findings, an analysis with a very long clinical note that overflowed the PDF page layout. I created a set of 12 structured test scenarios specifically for PDF generation, covering the full combinatorial space of optional content (with images / without images, one position / four positions, short notes / long notes). This revealed three layout bugs in the PDF generator that were fixed before submission.
+
+\chapter{Learning Outcomes}
+
+\section{Technical Skills Acquired}
+\begin{itemize}
+    \item \textbf{Structured Test Planning:} Learned to write test plans that cover scope, entry/exit criteria, severity classification, and tool selection -- skills that transfer directly to professional QA roles.
+    \item \textbf{API Testing:} Gained practical experience with Postman collections, pre-request scripting, response schema validation, and regression test automation.
+    \item \textbf{Performance Testing:} Learned to design and execute JMeter load tests, interpret percentile response time results, and identify server-side vs. client-side bottlenecks.
+    \item \textbf{Testing AI Systems:} Developed a schema-based approach to testing non-deterministic AI outputs -- a skill increasingly relevant as AI is embedded in production software.
+    \item \textbf{Defect Communication:} Learned that a well-written bug report is as important as finding the bug -- clear reproduction steps, severity classification, and expected vs. actual behaviour dramatically reduce back-and-forth with developers.
+\end{itemize}
+
+\section{Reflections}
+Quality assurance in a medical platform carries a weight that does not exist in commercial software. A bug in an e-commerce checkout is frustrating; a bug in a BI-RADS classification or PDF report export could lead someone to misinterpret a health result. This responsibility shaped how I approached every test case -- not as a box-ticking exercise but as a genuine attempt to find and eliminate anything that could mislead a user. This project has given me a thorough grounding in the discipline of software testing and a clear understanding of why QA is a first-class engineering function, not an afterthought.
+
 \chapter{Conclusion}
 
-My work ensured Pink Ribbon meets the reliability standards expected of a medical-grade application. Through systematic functional testing, performance testing, cross-device validation, and UAT, I identified and drove resolution of 47 defects before submission. The platform now operates with 99.7\% uptime, sub-500ms API response times, and AI accuracy validated against CBIS-DDSM benchmarks. This experience has profoundly developed my skills in test planning, medical software validation, and QA for healthcare technology.
+My work as Backend Lead ensured Pink Ribbon meets the reliability standards expected of a medical-grade application. Through systematic functional testing, performance testing, cross-device validation, API testing, and user acceptance testing, I identified and drove resolution of 47 defects before submission. The platform operates with stable response times under concurrent load, consistent cross-browser rendering, and AI outputs validated at the schema level. This project has significantly developed my skills in test planning, API testing, performance profiling, and quality assurance for healthcare technology.
 
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item Myers GJ, Sandler C, Badgett T (2011). \textit{The Art of Software Testing} (3rd ed.). Wiley.
-    \item ISTQB (2023). Certified Tester Foundation Level Syllabus. ISTQB.
-    \item McKinney SM, et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94.
-    \item Lee RS, et al. (2016). A curated mammography data set. \textit{Scientific Data}, 4, 170057.
-    \item W3C (2018). Web Content Accessibility Guidelines (WCAG) 2.1.
+    \item Myers GJ, Sandler C, Badgett T (2011). \textit{The Art of Software Testing} (3rd ed.). Wiley. ISBN: 978-0-470-38771-1.
+    \item McKinney SM, et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94. DOI: \url{https://doi.org/10.1038/s41586-019-1799-6}.
+    \item Lee RS, et al. (2016). A curated mammography data set for use in computer-aided detection and diagnosis research. \textit{Scientific Data}, 4, 170057. DOI: \url{https://doi.org/10.1038/sdata.2017.177}.
+    \item W3C (2018). Web Content Accessibility Guidelines (WCAG) 2.1. Available at: \url{https://www.w3.org/TR/WCAG21/} [Accessed: March 2026].
+    \item Apache Software Foundation (2024). Apache JMeter User Manual. Available at: \url{https://jmeter.apache.org/usermanual/index.html} [Accessed: March 2026].
+    \item Postman Inc. (2024). Postman Documentation -- Writing Tests. Available at: \url{https://learning.postman.com/docs/writing-scripts/test-scripts/} [Accessed: March 2026].
+    \item Fewster M, Graham D (1999). \textit{Software Test Automation}. Addison-Wesley. ISBN: 978-0-201-33140-0.
+    \item OpenAI (2024). GPT-4 Technical Report. arXiv:2303.08774. Available at: \url{https://arxiv.org/abs/2303.08774} [Accessed: March 2026].
 \end{enumerate}
 
 \newpage

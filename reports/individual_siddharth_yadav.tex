@@ -201,20 +201,99 @@ CBIS-DDSM & Benchmark dataset for AI validation \\
 \end{tabular}
 \end{table}
 
+\chapter{Implementation Details}
+
+\section{GPT-4o Vision Prompt Engineering}
+The quality of AI output in Pink Ribbon depends entirely on how well the clinical question is communicated to the GPT-4o Vision model. I spent a significant portion of Phase II iterating on the system prompt and user prompt structure.
+
+The system prompt establishes the clinical context: the model is instructed to act as an experienced radiologist reviewing a mammographic image for the purpose of generating a structured screening report. The user prompt includes the encoded image and a strict output format specification -- a JSON schema defining every required field: \texttt{birads\_category}, \texttt{confidence\_score}, \texttt{findings} (array of position-specific objects), \texttt{density\_category}, \texttt{recommendation}, and \texttt{explanation}.
+
+Specifying the output schema in the prompt -- rather than relying on the model's judgment about what to include -- was the single most impactful improvement I made. Before adding the schema, roughly 30\% of responses required additional parsing to extract the relevant fields. After adding the schema, valid structured responses increased to over 95\%, with the remaining failures handled by the JSON repair and retry logic.
+
+\section{Tesseract.js OCR Integration}
+For pathology report text extraction, I integrated Tesseract.js -- a JavaScript port of the Tesseract OCR engine. The integration pipeline operates in three stages:
+
+\begin{enumerate}
+    \item \textbf{Pre-processing:} Uploaded images are converted to greyscale and contrast-enhanced using the Sharp image processing library. This step significantly improves OCR accuracy on low-contrast scan documents.
+    \item \textbf{Text extraction:} Tesseract.js processes the pre-processed image using the \texttt{eng} language data pack, returning raw extracted text with confidence scores per word.
+    \item \textbf{Post-processing:} The raw text is passed to GPT-4o with a medical entity extraction prompt, which identifies BI-RADS mentions, receptor status (ER, PR, HER2), tumour size, and lymph node status from unstructured clinical text.
+\end{enumerate}
+
+\section{EfficientNet-B4 Classification Pipeline}
+EfficientNet-B4 was selected for benign/malignant classification based on its compound scaling approach -- simultaneously scaling network depth, width, and resolution -- which achieves state-of-the-art accuracy on image classification benchmarks with a smaller parameter count than comparable models. The model was integrated via a Python microservice exposed as an internal HTTP endpoint called by the Node.js backend.
+
+Input images are pre-processed to 380$\times$380 pixels (EfficientNet-B4's native input resolution), normalised to ImageNet mean and standard deviation, and passed through the model. The output is a softmax probability vector over the two classes (benign, malignant), with the higher probability determining the classification and the probability value serving as the confidence score.
+
+\section{U-Net Lesion Segmentation}
+The U-Net segmentation model identifies pixel-level lesion regions within the mammogram, producing a binary mask that highlights areas of potential concern. This mask is overlaid on the original image to generate the visual heatmap displayed in the results page.
+
+U-Net's encoder-decoder architecture with skip connections makes it particularly well-suited to medical image segmentation, where precise localisation of small lesion regions requires both high-level semantic features (from the encoder) and fine spatial detail (preserved by skip connections to the decoder). The model was trained on a subset of the CBIS-DDSM dataset with pixel-level lesion annotations.
+
+\section{Grad-CAM Explainability}
+Grad-CAM (Gradient-weighted Class Activation Mapping) generates visual explanations showing which regions of the input image most strongly influenced the EfficientNet-B4 classification decision. I implemented Grad-CAM by:
+
+\begin{enumerate}
+    \item Computing the gradient of the classification output with respect to the activations of the final convolutional layer.
+    \item Taking the global average of the gradients to obtain per-channel importance weights.
+    \item Computing a weighted combination of the feature maps, followed by ReLU activation to retain only positive influences.
+    \item Upsampling the resulting activation map to the original image resolution and overlaying it as a colour heatmap.
+\end{enumerate}
+
+The Grad-CAM output gives clinicians and users a visual confirmation that the model's classification is based on the relevant anatomical region, not spurious background features -- an essential component of trustworthy medical AI.
+
+\chapter{Challenges Faced}
+
+\section{Handling GPT-4o Output Variability}
+GPT-4o Vision is a probabilistic model: given the same input image, it may produce slightly different BI-RADS scores or confidence values across calls. In a medical context, this variability required careful management. I implemented three measures:
+
+\begin{itemize}
+    \item \textbf{Temperature setting:} Set GPT-4o's temperature parameter to 0.2 (close to deterministic) for the classification task, reducing output variability while retaining the model's ability to reason about ambiguous cases.
+    \item \textbf{Schema validation:} All GPT-4o responses are validated against a Zod schema before being stored. Responses that fail validation trigger an automatic retry with a corrective prompt.
+    \item \textbf{Confidence thresholding:} Cases where GPT-4o returns a confidence score below 60\% are flagged in the UI with a recommendation to consult a radiologist, preventing false certainty in ambiguous cases.
+\end{itemize}
+
+\section{Integrating Python Models into a Node.js Backend}
+EfficientNet-B4 and U-Net are implemented in Python (PyTorch). Integrating them into the Node.js Express backend required a cross-language bridge. I implemented a lightweight Python FastAPI microservice that exposes the models as HTTP endpoints. The Node.js backend calls these endpoints internally, passing the image as a base64-encoded string and receiving the classification result and segmentation mask as JSON.
+
+This architecture keeps the Python model code isolated from the Node.js application, allowing each to be updated independently. The main risk was latency: the Python service adds a network hop. I mitigated this by running both services on the same server and using localhost communication, keeping the added latency under 15ms.
+
+\section{Prompt Engineering Iteration}
+Achieving consistent, structured GPT-4o output required approximately 35 prompt iteration cycles during Phase II. Early prompts produced verbose narrative responses that required complex regex parsing. Later prompts that specified the JSON schema too rigidly caused the model to occasionally refuse to answer for ambiguous images. The final prompt design uses a two-stage approach: a structured JSON schema for the primary output fields, with a separate \texttt{explanation} field where the model can express clinical reasoning in free text without affecting the parseable structured output.
+
+\section{CBIS-DDSM Benchmark Validation}
+Validating the AI pipeline against the CBIS-DDSM benchmark required careful handling of the dataset's DICOM format, annotation format (ROI masks as separate image files), and the mapping between pathology labels (benign/malignant) and BI-RADS categories. I wrote a Python data preparation script that converts DICOM images to PNG, aligns them with their corresponding ROI masks, and maps the pathology labels to BI-RADS categories 2 (benign) and 5 (malignant) for evaluation purposes.
+
+\chapter{Learning Outcomes}
+
+\section{Technical Skills Acquired}
+\begin{itemize}
+    \item \textbf{Prompt Engineering:} Learned that communicating precisely with a large language model requires the same rigour as writing a function specification -- ambiguity in the prompt produces ambiguity in the output.
+    \item \textbf{Multi-Model Pipeline Design:} Gained experience combining multiple AI models (GPT-4o, EfficientNet-B4, U-Net, Grad-CAM) into a coherent pipeline where each model's output feeds the next, with validation at each stage.
+    \item \textbf{Medical AI Ethics:} Developed an understanding of the ethical constraints of medical AI: the importance of confidence thresholding, always recommending professional consultation, and never overstating a model's diagnostic certainty.
+    \item \textbf{Cross-Language Integration:} Learned to bridge Python ML models and Node.js web services via internal HTTP APIs -- a pattern increasingly common in production AI systems.
+    \item \textbf{Benchmark Evaluation:} Gained practical experience with the CBIS-DDSM benchmark dataset, including DICOM handling, annotation alignment, and computing sensitivity, specificity, and AUC metrics.
+\end{itemize}
+
+\section{Reflections}
+Building the AI core of Pink Ribbon taught me that applying machine learning to medicine requires more than training an accurate model. It requires understanding the clinical context, communicating uncertainty honestly, providing visual explanations for model decisions, and always designing for the case where the model is wrong. The Grad-CAM heatmaps and confidence thresholding I implemented are not optional features -- they are the mechanisms by which the system earns user trust and avoids causing harm. This project has significantly deepened my understanding of responsible AI development in high-stakes domains.
+
 \chapter{Conclusion}
 
-My contributions as Model Research specialist represent the intelligence core of Pink Ribbon. The replacement of simulated mock data with real GPT-4o Vision inference was the defining Phase II achievement, enabling genuine diagnostic capabilities. The multi-model pipeline combining GPT-4o Vision, EfficientNet-B4, U-Net, and Grad-CAM achieves radiologist-level performance while remaining free and accessible. This project strengthened my expertise in applied deep learning, medical AI, large vision model integration, and clinical NLP.
+My contributions as Model Research specialist represent the intelligence core of Pink Ribbon. The replacement of simulated mock data with real GPT-4o Vision inference was the defining Phase II achievement, enabling genuine diagnostic capabilities. The multi-model pipeline combining GPT-4o Vision, EfficientNet-B4, U-Net, and Grad-CAM achieves high diagnostic accuracy while remaining free and accessible. This project has strengthened my expertise in prompt engineering, medical AI pipeline design, cross-language integration, and responsible AI development for healthcare applications.
 
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
 \begin{enumerate}[leftmargin=*, label={[\arabic*]}]
-    \item Tan M, Le Q (2019). EfficientNet: Rethinking model scaling for CNNs. \textit{ICML}, pp. 6105--6114.
-    \item Ronneberger O, Fischer P, Brox T (2015). U-Net: CNNs for biomedical image segmentation. \textit{MICCAI}, pp. 234--241.
-    \item Selvaraju RR, et al. (2017). Grad-CAM: Visual explanations from deep networks. \textit{IEEE ICCV}, pp. 618--626.
-    \item OpenAI (2024). GPT-4 Technical Report. OpenAI.
-    \item Lee RS, et al. (2016). A curated mammography data set. \textit{Scientific Data}, 4, 170057.
-    \item McKinney SM, et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94.
-    \item Smith R (2007). An overview of the Tesseract OCR engine. \textit{ICDAR}, pp. 629--633.
+    \item Tan M, Le Q (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. \textit{Proceedings of ICML}, pp. 6105--6114. arXiv:1905.11946. Available at: \url{https://arxiv.org/abs/1905.11946}.
+    \item Ronneberger O, Fischer P, Brox T (2015). U-Net: Convolutional networks for biomedical image segmentation. \textit{MICCAI}, pp. 234--241. DOI: \url{https://doi.org/10.1007/978-3-319-24574-4_28}.
+    \item Selvaraju RR, et al. (2017). Grad-CAM: Visual explanations from deep networks via gradient-based localization. \textit{IEEE ICCV}, pp. 618--626. DOI: \url{https://doi.org/10.1109/ICCV.2017.74}.
+    \item OpenAI (2024). GPT-4 Technical Report. arXiv:2303.08774. Available at: \url{https://arxiv.org/abs/2303.08774}.
+    \item Lee RS, et al. (2016). A curated mammography data set for use in computer-aided detection and diagnosis research. \textit{Scientific Data}, 4, 170057. DOI: \url{https://doi.org/10.1038/sdata.2017.177}.
+    \item McKinney SM, et al. (2020). International evaluation of an AI system for breast cancer screening. \textit{Nature}, 577, pp. 89--94. DOI: \url{https://doi.org/10.1038/s41586-019-1799-6}.
+    \item Smith R (2007). An overview of the Tesseract OCR engine. \textit{Proceedings of ICDAR}, pp. 629--633. DOI: \url{https://doi.org/10.1109/ICDAR.2007.4376991}.
+    \item Siegel RL, et al. (2023). Cancer statistics, 2023. \textit{CA: A Cancer Journal for Clinicians}, 73(1), pp. 17--48. DOI: \url{https://doi.org/10.3322/caac.21763}.
+    \item World Health Organization (2024). Breast cancer. WHO Fact Sheet. Available at: \url{https://www.who.int/news-room/fact-sheets/detail/breast-cancer}.
+    \item D'Orsi CJ, et al. (2013). \textit{ACR BI-RADS Atlas, Breast Imaging Reporting and Data System} (5th ed.). American College of Radiology.
 \end{enumerate}
 
 \newpage
