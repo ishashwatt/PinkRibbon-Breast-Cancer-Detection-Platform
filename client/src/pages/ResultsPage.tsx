@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
 import { AlertCircle, ChevronDown, ChevronUp, Loader2, Download, AlertTriangle } from "lucide-react";
 import { PositionCard } from "@/components/results/PositionCard";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, getAuthHeaders } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import {
   AlertDialog,
@@ -27,7 +27,7 @@ function ExportButton({ sessionId, size = "default" }: { sessionId: string; size
     mutationFn: async () => {
       const response = await fetch("/api/export", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...getAuthHeaders() },
         body: JSON.stringify({ id: sessionId }),
       });
       if (!response.ok) throw new Error("Export failed");
@@ -90,7 +90,15 @@ export default function ResultsPage() {
           <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <p className="text-sm text-muted-foreground">
-                Analysis Complete ✓ | Date: Nov 24, 2024 | Time: 12.3s
+                Analysis Complete ✓ | Date:{" "}
+                {new Date((session as any).uploadedAt).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+                {typeof result?.analysisTime === "number"
+                  ? ` | Time: ${(result.analysisTime / 1000).toFixed(1)}s`
+                  : ""}
               </p>
             </div>
             <div className="flex gap-2 flex-wrap">
@@ -193,6 +201,23 @@ export default function ResultsPage() {
                   </div>
                 )}
               </div>
+
+              {/* Quantitative Attention Heatmap */}
+              {isImageAnalysis && result.heatmapDataUrl && (
+                <div>
+                  <h3 className="font-semibold text-lg mb-3 pb-2 border-b">ATTENTION HEATMAP OVERLAY</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Highlights regions of elevated local tissue density and margin contrast computed during Python preprocessing.
+                  </p>
+                  <div className="rounded-2xl overflow-hidden border border-border bg-secondary/30 max-w-md">
+                    <img
+                      src={result.heatmapDataUrl}
+                      alt="Quantitative scan attention heatmap"
+                      className="w-full h-auto object-contain"
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* Methodology */}
               {isImageAnalysis && (

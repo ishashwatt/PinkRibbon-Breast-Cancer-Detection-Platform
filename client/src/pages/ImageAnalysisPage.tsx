@@ -10,9 +10,12 @@ import { UploadZone } from "@/components/analysis/UploadZone";
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import { useAuth } from "@/contexts/AuthContext";
+import { addGuestSessionId } from "@/lib/guestSessions";
 
 export default function ImageAnalysisPage() {
   const [, navigate] = useLocation();
+  const { user } = useAuth();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const analyzeImageMutation = useMutation({
@@ -29,6 +32,9 @@ export default function ImageAnalysisPage() {
       return res.json();
     },
     onSuccess: (data) => {
+      if (!user && data?.id) {
+        addGuestSessionId(data.id);
+      }
       navigate(`/results/${data.id}`);
     },
   });

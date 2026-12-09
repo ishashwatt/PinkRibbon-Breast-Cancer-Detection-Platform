@@ -13,16 +13,19 @@ import { MedicalDisclaimer } from "@/components/common/Disclaimer";
 import { FileText, AlertCircle, Loader2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { addGuestSessionId } from "@/lib/guestSessions";
 
 export default function ReportAnalysisPage() {
   const [, navigate] = useLocation();
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("file");
   const [reportText, setReportText] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const { toast } = useToast();
 
   const analyzeReportMutation = useMutation({
-    mutationFn: async (data: { filename: string; text: string }) => {
+    mutationFn: async (data: { filename: string; text?: string; base64?: string }) => {
       try {
         const res = await apiRequest("POST", "/api/analyze-report", data);
         return await res.json();
@@ -32,6 +35,9 @@ export default function ReportAnalysisPage() {
     },
     onSuccess: (data) => {
       if (data?.id) {
+        if (!user) {
+          addGuestSessionId(data.id);
+        }
         toast({ title: "Analysis complete", description: "Redirecting to results..." });
         setTimeout(() => navigate(`/results/${data.id}`), 500);
       } else {
@@ -55,15 +61,29 @@ export default function ReportAnalysisPage() {
       return;
     }
     try {
-      const text = await selectedFile.text();
-      if (!text.trim()) {
-        toast({ title: "Error", description: "File is empty", variant: "destructive" });
-        return;
+      const isPlainText = selectedFile.name.toLowerCase().endsWith(".txt");
+      if (isPlainText) {
+        const text = await selectedFile.text();
+        if (!text.trim()) {
+          toast({ title: "Error", description: "File is empty", variant: "destructive" });
+          return;
+        }
+        analyzeReportMutation.mutate({
+          filename: selectedFile.name,
+          text,
+        });
+      } else {
+        const base64 = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target?.result as string);
+          reader.onerror = () => reject(new Error("Failed to read file"));
+          reader.readAsDataURL(selectedFile);
+        });
+        analyzeReportMutation.mutate({
+          filename: selectedFile.name,
+          base64,
+        });
       }
-      analyzeReportMutation.mutate({
-        filename: selectedFile.name,
-        text: text,
-      });
     } catch (err) {
       toast({ title: "Error reading file", description: err instanceof Error ? err.message : "Unknown error", variant: "destructive" });
     }

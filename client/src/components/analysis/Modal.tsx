@@ -1,6 +1,6 @@
 import { X, ZoomIn, ZoomOut, RotateCcw, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AnalysisPosition } from "@shared/schema";
+import { AnalysisPosition } from "@/types/analysis";
 
 interface ModalProps {
   position: AnalysisPosition;

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { AnalysisPosition } from "@shared/schema";
+import { AnalysisPosition } from "@/types/analysis";
 
 interface PositionCardProps {
   position: AnalysisPosition;
