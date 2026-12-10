@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { MedicalDisclaimer } from "@/components/common/Disclaimer";
 import { AlertCircle, ChevronDown, ChevronUp, Loader2, Download, AlertTriangle } from "lucide-react";
 import { PositionCard } from "@/components/results/PositionCard";
-import { apiRequest, getAuthHeaders } from "@/lib/queryClient";
+import { apiRequest, apiUrl, getAuthHeaders } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import {
   AlertDialog,
@@ -25,7 +25,7 @@ function ExportButton({ sessionId, size = "default" }: { sessionId: string; size
   const { toast } = useToast();
   const exportMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch("/api/export", {
+      const response = await fetch(apiUrl("/api/export"), {
         method: "POST",
         headers: { "Content-Type": "application/json", ...getAuthHeaders() },
         body: JSON.stringify({ id: sessionId }),

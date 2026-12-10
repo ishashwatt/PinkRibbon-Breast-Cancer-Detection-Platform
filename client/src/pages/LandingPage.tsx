@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { apiUrl } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -64,7 +65,7 @@ export default function LandingPage() {
   const fetchQuote = useCallback(async () => {
     try {
       setQuoteLoading(true);
-      const res = await fetch("/api/quote");
+      const res = await fetch(apiUrl("/api/quote"));
       if (res.ok) {
         const data = await res.json();
         if (data?.text) {
